@@ -56,7 +56,7 @@ pv_strings:
     entity: sensor.pv_string_2_power
 ```
 
-In the dashboard editor → **Edit**: every card opens its matching visual editor.
+In the dashboard editor → **Edit**: every card opens its matching visual editor, which only shows the fields that card actually reads.
 
 ![Editor](docs/editor.png)
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 – 2026-12-05
+
+- **New:** the visual editor only offers the fields the selected card actually reads – the year card no longer asks for live sensors, the consumer card only for the device list, and so on.
+- Switching the **card type** re-filters the field list immediately. Hidden values stay in your config – nothing is deleted.
+- Removed the two fields that no card ever displayed (`backup_soc`, `safety_soc`).
+- The details card now offers **plant figures** (PV and battery capacity) for its “von X kWp / kWh” hints.
+
 ## 1.1.0 – 2026-12-05
 
 - **New:** language switch – German and English, following the Home Assistant language by default, overridable per card with `language: de | en`. Numbers and dates follow the language.
