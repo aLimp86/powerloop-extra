@@ -1,46 +1,46 @@
 # PowerLoop Extra Cards
 
-**Die fünf optionalen Begleitkarten zu [PowerLoop Card](https://github.com/aLimp86/powerloop-card)** – Verlaufsgrafen, Kostenbilanz, Jahresvergleich, Anlagendaten und Verbraucherliste.
+**The five optional companion cards to [PowerLoop Card](https://github.com/aLimp86/powerloop-card)** – history charts, cost balance, year comparison, plant data and the consumer list.
 
-Der Star ist der Ring. Diese Karten sind für alle gedacht, die mehr sehen wollen: woher die Energie kam, was sie gekostet hat und wie das Jahr läuft.
+The ring is the star. These cards are for everyone who wants more: where the energy came from, what it cost, and how the year is going.
 
 ![PowerLoop Extra Cards](docs/preview.png)
 
-> Die Beschriftungen sind deutsch. `locale` steuert nur Zahlen- und Datumsformatierung.
+German and English are built in; every card follows your Home Assistant language or its own `language: de | en`.
 
 ---
 
-## Enthalten
+## Included
 
-| Tag | `section` | Inhalt |
+| Tag | `section` | Content |
 |---|---|---|
-| `custom:powerloop-details-card` | `details` | Verlaufsgrafen für PV (Strings), Netz und Batterie |
-| `custom:powerloop-money-card` | `money` | Kosten- und Vergütungsbilanz |
-| `custom:powerloop-year-card` | `year` | Jahresvergleich mit Monatsbalken |
-| `custom:powerloop-tech-card` | `tech` | Technische Anlagendaten inkl. Amortisation |
-| `custom:powerloop-consumer-card` | `cons` | Geräteliste mit eigenem Verbrauchsgrafen |
+| `custom:powerloop-details-card` | `details` | history charts for PV (strings), grid and battery |
+| `custom:powerloop-money-card` | `money` | cost and feed-in balance |
+| `custom:powerloop-year-card` | `year` | year comparison with monthly bars |
+| `custom:powerloop-tech-card` | `tech` | technical plant data incl. payback |
+| `custom:powerloop-consumer-card` | `cons` | device list with its own consumption chart |
 
-Alle Karten teilen denselben visuellen Editor und dieselbe Konfigurationssprache wie der Ring.
+All cards share the same visual editor and configuration language as the ring.
 
 ## Installation
 
-### HACS (empfohlen)
+### HACS (recommended)
 
-1. HACS → **Frontend** → Menü oben rechts → **Benutzerdefinierte Repositories**.
-2. URL eintragen: `https://github.com/aLimp86/powerloop-extra`, Kategorie **Dashboard**.
-3. „PowerLoop Extra Cards“ installieren und Home Assistant neu laden (Browser-Cache leeren).
+1. HACS → **Frontend** → top-right menu → **Custom repositories**.
+2. URL: `https://github.com/aLimp86/powerloop-extra`, category **Dashboard**.
+3. Install “PowerLoop Extra Cards” and reload Home Assistant (clear the browser cache).
 
-### Manuell
+### Manual
 
-1. `dist/powerloop-extra.js` nach `config/www/powerloop-extra.js` kopieren.
-2. Einstellungen → Dashboards → **Ressourcen** → Ressource hinzufügen:
+1. Copy `dist/powerloop-extra.js` to `config/www/powerloop-extra.js`.
+2. Settings → Dashboards → **Resources** → add a resource:
    - URL: `/local/powerloop-extra.js`
-   - Typ: **JavaScript-Modul**
-3. Seite neu laden.
+   - Type: **JavaScript module**
+3. Reload the page.
 
-> Die Extra-Karten funktionieren **ohne** das Haupt-Paket. Wer beides installiert, bekommt den Ring und die Zusatzkarten nebeneinander.
+> The extra cards work **without** the main package. Install both and you get the ring and the extra cards side by side.
 
-## Schnellstart
+## Quick start
 
 ```yaml
 type: custom:powerloop-details-card
@@ -56,33 +56,33 @@ pv_strings:
     entity: sensor.pv_string_2_power
 ```
 
-Im Dashboard-Editor auf **Bearbeiten** → jede Karte öffnet den passenden visuellen Editor.
+In the dashboard editor → **Edit**: every card opens its matching visual editor.
 
 ![Editor](docs/editor.png)
 
-### Aus dem Energie-Dashboard übernehmen
+### Import from the Energy dashboard
 
-Der Button *„Aus Energie-Dashboard übernehmen“* im Editor füllt alles, was im offiziellen Energie-Dashboard hinterlegt ist:
+The *“Import from Energy dashboard”* button fills in everything the official Energy dashboard knows:
 
-| Feld | Quelle |
+| Field | Source |
 |---|---|
-| `price` / `feed_in_price` | Netzbezug und Einspeisung → Preis-Entitäten |
-| `pv_total_entities` | alle Solarquellen (Summe für die Anlagenkarte) |
-| `year.pv` | alle Solarquellen |
-| `year.buy` / `year.sell` | Netzbezug / Einspeisung |
-| `year.charge` / `year.discharge` | Batterie laden / entladen |
+| `price` / `feed_in_price` | grid import and export → price entities |
+| `pv_total_entities` | all solar sources (sum for the plant card) |
+| `year.pv` | all solar sources |
+| `year.buy` / `year.sell` | grid import / export |
+| `year.charge` / `year.discharge` | battery charge / discharge |
 
-Nur leere Felder werden gefüllt, nichts wird überschrieben. Der Editor listet danach auf, was gesetzt wurde – jede Zuweisung bleibt frei änderbar.
+Only empty fields are filled, nothing is overwritten. The editor then lists what was set – and every assignment stays editable.
 
 ## Details
 
-Braucht Langzeitstatistiken oder Recorder-Historie. Zeigt PV-Strings einzeln, Netzbezug, Einspeisung und Batteriefluss; ohne Statistik fällt die Karte auf die normalen Sensoren zurück.
+Needs long-term statistics or recorder history. Shows PV strings individually, grid import, export and battery flow; without statistics the card falls back to the plain sensors.
 
-## Kosten
+## Cost
 
-Zwei Wege: eigene Kosten- und Vergütungs-Entitäten (`cost_saved_*`, `feed_in_*`) oder die Berechnung aus Verbrauch × Preis. Die Aufteilung der Last zeigt, welcher Anteil aus PV, Batterie und Netz kam.
+Two ways: your own cost and feed-in entities (`cost_saved_*`, `feed_in_*`) or the calculation from consumption × price. The load breakdown shows which share came from PV, battery and grid.
 
-## Jahresvergleich
+## Year comparison
 
 ```yaml
 type: custom:powerloop-year-card
@@ -95,35 +95,35 @@ year:
   start_year: 2023
 ```
 
-Balken je Monat und Jahr, ausschließlich aus Langzeitstatistiken.
+Bars per month and year, built purely from long-term statistics.
 
-## Anlage
+## Plant
 
-Technische Fakten als Kartenblöcke: Inbetriebnahme, Kosten, kWp, Speicher, Wechselrichter, Seriennummern, Versionen – und die Amortisation, sobald Kosten und Vergütung bekannt sind.
+Technical facts as blocks: commissioning, cost, kWp, storage, inverter, serial numbers, versions – and the payback once cost and yield are known.
 
-Braucht keine Live-Sensoren, nur die hinterlegten Werte und optional `pv_total_entities` für die Erzeugungssumme.
+It needs no live sensors, only the stored values and optionally `pv_total_entities` for the total yield.
 
-## Verbraucher
+## Consumers
 
 ```yaml
 type: custom:powerloop-consumer-card
 devices:
-  - name: Wärmepumpe
+  - name: Heat pump
     entity: sensor.heatpump_power
     icon: mdi:heat-pump
-  - name: Waschmaschine
+  - name: Washing machine
     entity: sensor.washer_power
     icon: mdi:washing-machine
 ```
 
-Geräteliste, sortiert nach aktueller Leistung, mit selbst gezeichnetem Verbrauchsgrafen über 24 Stunden oder 7 Tage.
+Device list sorted by current power, with its own consumption chart over 24 hours or 7 days.
 
-## Voraussetzungen und Grenzen
+## Requirements and limits
 
-- Home Assistant 2024.6 oder neuer (Sections-Ansicht).
-- Details und Jahresvergleich brauchen Langzeitstatistiken; ohne sie bleiben sie leer.
-- Werte werden nur gelesen, die Karten schreiben nichts.
+- Home Assistant 2024.6 or newer (sections view).
+- Details and year comparison need long-term statistics; without them they stay empty.
+- Values are read only, the cards never write.
 
-## Lizenz
+## License
 
-MIT – siehe [LICENSE](LICENSE).
+MIT – see [LICENSE](LICENSE).

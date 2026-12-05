@@ -1,8 +1,10 @@
 # PowerLoop Extra Cards
 
-Die fünf optionalen Begleitkarten zum [PowerLoop Card](https://github.com/aLimp86/powerloop-card) Ring: Verlaufsgrafen, Kostenbilanz, Jahresvergleich, Anlagendaten und Verbraucherliste.
+The five optional companion cards to the [PowerLoop Card](https://github.com/aLimp86/powerloop-card) ring: history charts, cost balance, year comparison, plant data and the consumer list.
 
-Gleicher Editor, gleiche Konfigurationssprache, gleiche Optik – nur mehr Tiefe. Der Ring bleibt der Star.
+Same editor, same configuration language, same look – just more depth. The ring stays the star.
+
+German and English are built in.
 
 ![PowerLoop Extra Cards](docs/preview.png)
 
@@ -15,6 +17,6 @@ grid_export: sensor.grid_export
 battery: sensor.battery_power
 ```
 
-Enthalten: `powerloop-details-card`, `powerloop-money-card`, `powerloop-year-card`, `powerloop-tech-card`, `powerloop-consumer-card`.
+Included: `powerloop-details-card`, `powerloop-money-card`, `powerloop-year-card`, `powerloop-tech-card`, `powerloop-consumer-card`.
 
-Vollständige Dokumentation im [README](README.md).
+Full documentation in the [README](README.md).

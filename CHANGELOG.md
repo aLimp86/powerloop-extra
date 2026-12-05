@@ -1,13 +1,18 @@
 # Changelog
 
+## 1.1.0 – 2026-12-05
+
+- **New:** language switch – German and English, following the Home Assistant language by default, overridable per card with `language: de | en`. Numbers and dates follow the language.
+- **New:** the visual editor has a **Language** field and is fully translated.
+
 ## 1.0.0 – 2026-12-05
 
-Erste Veröffentlichung der Begleitkarten.
+First release of the companion cards.
 
-- Detailansicht mit Verlaufsgrafen (Statistiken, Fallback auf Recorder-Historie)
-- Kosten- und Vergütungsbilanz
-- Jahresvergleich mit Monatsbalken
-- Anlagendaten inkl. Amortisation
-- Verbraucherliste mit eigenem Grafen (24 h / 7 Tage)
-- Visueller Editor inkl. wiederholbarer Listen
-- Import aus dem offiziellen Energie-Dashboard
+- Details view with history charts (statistics, fallback to recorder history)
+- Cost and feed-in balance
+- Year comparison with monthly bars
+- Plant data incl. payback
+- Consumer list with its own chart (24 h / 7 d)
+- Visual editor including repeatable lists
+- Import from the official Energy dashboard

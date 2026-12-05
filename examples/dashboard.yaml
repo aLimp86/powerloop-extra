@@ -1,13 +1,14 @@
-# Beispiel – die optionalen Begleitkarten.
-# Setzt voraus, dass powerloop-extra.js als Ressource geladen ist.
+# Example – the optional companion cards.
+# Requires powerloop-extra.js to be loaded as a resource.
 
-title: Photovoltaik
+title: Photovoltaics
 views:
   - title: Details
     path: details
     cards:
       - type: custom:powerloop-details-card
-        title: Verlauf
+        title: History
+        language: en
         pv: sensor.pv_power
         load: sensor.house_power
         grid_import: sensor.grid_import
@@ -20,10 +21,12 @@ views:
             entity: sensor.pv_string_2_power
 
       - type: custom:powerloop-money-card
+        language: en
         price: input_number.electricity_price
         feed_in_price: input_number.feed_in_price
 
       - type: custom:powerloop-year-card
+        language: en
         year:
           pv:
             - sensor.pv_string_1_total
@@ -35,6 +38,7 @@ views:
           start_year: 2023
 
       - type: custom:powerloop-tech-card
+        language: en
         commissioned: "2023-09-25"
         cost: 16681.65
         strings: 2
@@ -45,13 +49,14 @@ views:
         inverter_serial_entity: sensor.inverter_serial
 
       - type: custom:powerloop-consumer-card
+        language: en
         devices:
-          - name: Wärmepumpe
+          - name: Heat pump
             entity: sensor.heatpump_power
             icon: mdi:heat-pump
-          - name: Waschmaschine
+          - name: Washing machine
             entity: sensor.washer_power
             icon: mdi:washing-machine
-          - name: Trockner
+          - name: Dryer
             entity: sensor.dryer_power
             icon: mdi:tumble-dryer
