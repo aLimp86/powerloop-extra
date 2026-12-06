@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 – 2026-12-05
+
+- The shared year-data cache is now scope-aware: the ring loads only the current year, so the “Jahr” view opens much faster. The year card and the “Gesamt” view keep loading the full history.
+- Background preload of the year figures after the ring is built.
+
 ## 1.2.0 – 2026-12-05
 
 - **New:** the visual editor only offers the fields the selected card actually reads – the year card no longer asks for live sensors, the consumer card only for the device list, and so on.
