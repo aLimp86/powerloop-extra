@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0 – 2026-12-05
+
+- **Browser cache:** year figures are kept in `sessionStorage` for 15 minutes, so reloads no longer re-run the statistics query.
+- **Lazy loading:** cards only request statistics when they are almost visible; hidden or far-off cards wait until they are scrolled into view.
+
 ## 1.3.0 – 2026-12-05
 
 - The shared year-data cache is now scope-aware: the ring loads only the current year, so the “Jahr” view opens much faster. The year card and the “Gesamt” view keep loading the full history.
