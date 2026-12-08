@@ -1,10 +1,10 @@
 # PowerLoop Extra Cards
 
-The five optional companion cards to the [PowerLoop Card](https://github.com/aLimp86/powerloop-card) ring: history charts, cost balance, year comparison, plant data and the consumer list.
+**One click, done** – the five companion cards to the [PowerLoop Card](https://github.com/aLimp86/powerloop-card): history charts, cost balance, year comparison, plant data and the consumer list.
 
-Same editor, same configuration language, same look – just more depth. The ring stays the star.
+Add a card and it picks up PV, grid and battery from your Home Assistant Energy dashboard immediately. One more click adds prices, year statistics and all consumers that have a power sensor. Costs, savings, self-sufficiency and payback are calculated by the cards.
 
-German and English are built in.
+The editor only asks for what the current card really uses – and shows what is already set.
 
 ![PowerLoop Extra Cards](docs/preview.png)
 
@@ -12,8 +12,7 @@ German and English are built in.
 type: custom:powerloop-details-card
 pv: sensor.pv_power
 load: sensor.house_power
-grid_import: sensor.grid_import
-grid_export: sensor.grid_export
+grid: sensor.grid_power
 battery: sensor.battery_power
 ```
 

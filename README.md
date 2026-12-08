@@ -1,26 +1,32 @@
 # PowerLoop Extra Cards
 
-**The five optional companion cards to [PowerLoop Card](https://github.com/aLimp86/powerloop-card)** – history charts, cost balance, year comparison, plant data and the consumer list.
+**The five companion cards to [PowerLoop Card](https://github.com/aLimp86/powerloop-card)** – history charts, cost balance, year comparison, plant data and the consumer list.
 
-The ring is the star. These cards are for everyone who wants more: where the energy came from, what it cost, and how the year is going.
+They follow the same idea as the ring: **one click, done.** Add a card and it picks up what your Home Assistant Energy dashboard already knows. One button in the editor fills the rest – prices, year statistics and the consumers that also expose a power sensor.
 
 ![PowerLoop Extra Cards](docs/preview.png)
 
-German and English are built in; every card follows your Home Assistant language or its own `language: de | en`.
-
 ---
 
-## Included
+## The cards
 
-| Tag | `section` | Content |
-|---|---|---|
-| `custom:powerloop-details-card` | `details` | history charts for PV (strings), grid and battery |
-| `custom:powerloop-money-card` | `money` | cost and feed-in balance |
-| `custom:powerloop-year-card` | `year` | year comparison with monthly bars |
-| `custom:powerloop-tech-card` | `tech` | technical plant data incl. payback |
-| `custom:powerloop-consumer-card` | `cons` | device list with its own consumption chart |
+| Tag | What it shows |
+|---|---|
+| `custom:powerloop-details-card` | history charts for PV (strings), grid and battery |
+| `custom:powerloop-money-card` | cost and feed-in balance |
+| `custom:powerloop-year-card` | year comparison with monthly bars |
+| `custom:powerloop-tech-card` | technical plant data incl. payback |
+| `custom:powerloop-consumer-card` | device list with its own consumption chart |
 
-All cards share the same visual editor and configuration language as the ring.
+## One-click setup
+
+1. **Add the card.** PV, grid and battery are taken from your Energy dashboard immediately – the charts and live values work without configuration.
+2. **Optional: one more click.** *“Aus Energie-Dashboard übernehmen”* adds prices, the five year statistics and all consumers that have a power sensor.
+3. **Done.** Costs, savings, self-sufficiency and the payback are calculated by the cards.
+
+The editor shows a status line per card: what is set, what is calculated, what is still missing. It only marks categories the current card actually uses – the plant card, for example, only asks for prices.
+
+![Editor](docs/editor.png)
 
 ## Installation
 
@@ -28,59 +34,25 @@ All cards share the same visual editor and configuration language as the ring.
 
 1. HACS → **Frontend** → top-right menu → **Custom repositories**.
 2. URL: `https://github.com/aLimp86/powerloop-extra`, category **Dashboard**.
-3. Install “PowerLoop Extra Cards” and reload Home Assistant (clear the browser cache).
+3. Install “PowerLoop Extra Cards”, reload Home Assistant and clear the browser cache.
 
 ### Manual
 
 1. Copy `dist/powerloop-extra.js` to `config/www/powerloop-extra.js`.
-2. Settings → Dashboards → **Resources** → add a resource:
+2. Settings → Dashboards → **Resources** → add:
    - URL: `/local/powerloop-extra.js`
    - Type: **JavaScript module**
 3. Reload the page.
 
 > The extra cards work **without** the main package. Install both and you get the ring and the extra cards side by side.
 
-## Quick start
-
-```yaml
-type: custom:powerloop-details-card
-pv: sensor.pv_power
-load: sensor.house_power
-grid_import: sensor.grid_import
-grid_export: sensor.grid_export
-battery: sensor.battery_power
-pv_strings:
-  - name: String 1
-    entity: sensor.pv_string_1_power
-  - name: String 2
-    entity: sensor.pv_string_2_power
-```
-
-In the dashboard editor → **Edit**: every card opens its matching visual editor, which only shows the fields that card actually reads.
-
-![Editor](docs/editor.png)
-
-### Import from the Energy dashboard
-
-The *“Import from Energy dashboard”* button fills in everything the official Energy dashboard knows:
-
-| Field | Source |
-|---|---|
-| `price` / `feed_in_price` | grid import and export → price entities |
-| `pv_total_entities` | all solar sources (sum for the plant card) |
-| `year.pv` | all solar sources |
-| `year.buy` / `year.sell` | grid import / export |
-| `year.charge` / `year.discharge` | battery charge / discharge |
-
-Only empty fields are filled, nothing is overwritten. The editor then lists what was set – and every assignment stays editable.
-
 ## Details
 
-Needs long-term statistics or recorder history. Shows PV strings individually, grid import, export and battery flow; without statistics the card falls back to the plain sensors.
+Needs long-term statistics or recorder history. PV comes from one total sensor **or** the sum of the strings, grid from one signed sensor or two separate ones. “Yield today” and “grid today” are taken from the statistics when you have no daily counters.
 
-## Cost
+## Cost balance
 
-Two ways: your own cost and feed-in entities (`cost_saved_*`, `feed_in_*`) or the calculation from consumption × price. The load breakdown shows which share came from PV, battery and grid.
+Two ways: your own cost and feed-in entities (`cost_saved_*`, `feed_in_*`) or the calculation from the energy values and the two prices. Without a price the card shows `–` instead of made-up costs. The load breakdown shows which share came from PV, battery and grid.
 
 ## Year comparison
 
@@ -92,16 +64,13 @@ year:
   sell: sensor.grid_export_total
   charge: sensor.battery_charge_total
   discharge: sensor.battery_discharge_total
-  start_year: 2023
 ```
 
-Bars per month and year, built purely from long-term statistics.
+Bars per month and year from long-term statistics. The import button fills all five.
 
 ## Plant
 
-Technical facts as blocks: commissioning, cost, kWp, storage, inverter, serial numbers, versions – and the payback once cost and yield are known.
-
-It needs no live sensors, only the stored values and optionally `pv_total_entities` for the total yield.
+Technical facts as blocks: commissioning, cost, kWp, storage, inverter, serial numbers, versions – and the payback, calculated from the statistics and the purchase price. Everything is optional; empty fields are hidden.
 
 ## Consumers
 
@@ -111,17 +80,18 @@ devices:
   - name: Heat pump
     entity: sensor.heatpump_power
     icon: mdi:heat-pump
-  - name: Washing machine
-    entity: sensor.washer_power
-    icon: mdi:washing-machine
 ```
 
-Device list sorted by current power, with its own consumption chart over 24 hours or 7 days.
+The import takes every device from the Energy dashboard that also has a power sensor. Devices with only an energy counter are skipped – the chart needs watts.
+
+## Language
+
+German and English are built in, following your Home Assistant language. Override per card with `language: de | en`.
 
 ## Requirements and limits
 
 - Home Assistant 2024.6 or newer (sections view).
-- Details and year comparison need long-term statistics; without them they stay empty.
+- History charts and the year comparison need long-term statistics; without them those views stay empty.
 - Values are read only, the cards never write.
 
 ## License

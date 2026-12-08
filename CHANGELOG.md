@@ -1,65 +1,70 @@
 # Changelog
 
+## 2.0.0 – 2026-12-10
+
+**Milestone: every card configures itself from your Home Assistant Energy dashboard.**
+
+### One-click setup
+
+- Add a card and it takes PV, grid and battery from the Energy dashboard right away.
+- One button in the editor adds prices, year statistics and all consumers that have a power sensor.
+- The status line shows what is set, what is calculated and what is missing – only for categories the card actually uses.
+- **RESET** button next to the import button.
+
+### Calculated instead of configured
+
+- Costs, savings, feed-in and self-sufficiency from your energy values and prices.
+- Payback of the plant from the statistics.
+- No invented prices: without a price the card shows `–`.
+
+### Fixed
+
+- Details card: the chart is drawn from the strings and the signed grid sensor when no totals are configured; “yield today” and “grid today” come from the statistics.
+- Import mapping: `grid` was assigned to the wrong group and skipped for details and cost cards.
+- The details card now offers the year statistics in the editor and loads them for day/month values.
+- Values below 10 kWh show one decimal.
+
 ## 1.8.0 – 2026-12-09
 
-- The live group offers a signed battery power sensor **or** two split ones (charge/discharge).
-- The Energy dashboard import only fills fields the current card shows and reports the rest.
-- The details card now shows the battery power from split sensors as well.
+- Battery: one signed sensor or two split ones.
+- Import only fills fields the current card shows.
 
 ## 1.7.0 – 2026-12-08
 
-- The grid values are derived from `load − pv − battery` when neither `grid_import` nor `grid_export` is configured, so the cards work with fewer entities.
+- Grid import/export derived when not configured.
 
 ## 1.6.1 – 2026-12-08
 
-- The saved-cost calculation now also includes the energy discharged from the battery, not only the PV energy used directly.
+- Saved costs include the battery discharge.
 
 ## 1.6.0 – 2026-12-08
 
-- Every editor group now has a one-line note; fully optional groups are marked “(optional)”.
-- The top hint names the required fields and lists what the card calculates itself.
-- German and English.
+- Editor explains each group and marks optional ones.
 
 ## 1.5.1 – 2026-12-08
 
-- A plain number is now accepted everywhere a price is allowed (`price: 0.29`), also in the plant card.
+- Plain numbers are accepted for prices.
 
 ## 1.5.0 – 2026-12-08
 
-- **Costs, savings and feed-in revenue are calculated** by the card from your power/energy values and the two prices – the `cost_saved_*` and `feed_in_*` entities are gone.
-- **Day and month figures come from the long-term statistics** when `year` is configured; `day.*` and `month.*` are optional.
-- The consumer card only needs the device list, the plant card calculates its payback from the statistics.
+- Costs, savings and day/month figures are calculated instead of configured.
 
 ## 1.4.0 – 2026-12-05
 
-- **Browser cache:** year figures are kept in `sessionStorage` for 15 minutes, so reloads no longer re-run the statistics query.
-- **Lazy loading:** cards only request statistics when they are almost visible; hidden or far-off cards wait until they are scrolled into view.
+- Year data cached in the browser, statistics loaded only when visible.
 
 ## 1.3.0 – 2026-12-05
 
-- The shared year-data cache is now scope-aware: the ring loads only the current year, so the “Jahr” view opens much faster. The year card and the “Gesamt” view keep loading the full history.
-- Background preload of the year figures after the ring is built.
+- Year view loads only the current year and prefetches in the background.
 
 ## 1.2.0 – 2026-12-05
 
-- **New:** the visual editor only offers the fields the selected card actually reads – the year card no longer asks for live sensors, the consumer card only for the device list, and so on.
-- Switching the **card type** re-filters the field list immediately. Hidden values stay in your config – nothing is deleted.
-- Removed the two fields that no card ever displayed (`backup_soc`, `safety_soc`).
-- The details card now offers **plant figures** (PV and battery capacity) for its “von X kWp / kWh” hints.
+- The editor only asks for the fields the selected card actually uses.
 
 ## 1.1.0 – 2026-12-05
 
-- **New:** language switch – German and English, following the Home Assistant language by default, overridable per card with `language: de | en`. Numbers and dates follow the language.
-- **New:** the visual editor has a **Language** field and is fully translated.
+- German/English language switch.
 
 ## 1.0.0 – 2026-12-05
 
-First release of the companion cards.
-
-- Details view with history charts (statistics, fallback to recorder history)
-- Cost and feed-in balance
-- Year comparison with monthly bars
-- Plant data incl. payback
-- Consumer list with its own chart (24 h / 7 d)
-- Visual editor including repeatable lists
-- Import from the official Energy dashboard
+- First release of the companion cards.
