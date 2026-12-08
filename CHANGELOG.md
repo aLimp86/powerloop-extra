@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 – 2026-12-08
+
+- **Costs, savings and feed-in revenue are calculated** by the card from your power/energy values and the two prices – the `cost_saved_*` and `feed_in_*` entities are gone.
+- **Day and month figures come from the long-term statistics** when `year` is configured; `day.*` and `month.*` are optional.
+- The consumer card only needs the device list, the plant card calculates its payback from the statistics.
+
 ## 1.4.0 – 2026-12-05
 
 - **Browser cache:** year figures are kept in `sessionStorage` for 15 minutes, so reloads no longer re-run the statistics query.
