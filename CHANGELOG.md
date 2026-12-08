@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 – 2026-12-08
+
+- Every editor group now has a one-line note; fully optional groups are marked “(optional)”.
+- The top hint names the required fields and lists what the card calculates itself.
+- German and English.
+
 ## 1.5.1 – 2026-12-08
 
 - A plain number is now accepted everywhere a price is allowed (`price: 0.29`), also in the plant card.
