@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0 – 2026-12-08
+
+- The grid values are derived from `load − pv − battery` when neither `grid_import` nor `grid_export` is configured, so the cards work with fewer entities.
+
 ## 1.6.1 – 2026-12-08
 
 - The saved-cost calculation now also includes the energy discharged from the battery, not only the PV energy used directly.
