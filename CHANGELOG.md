@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 – 2026-12-08
+
+- The saved-cost calculation now also includes the energy discharged from the battery, not only the PV energy used directly.
+
 ## 1.6.0 – 2026-12-08
 
 - Every editor group now has a one-line note; fully optional groups are marked “(optional)”.
