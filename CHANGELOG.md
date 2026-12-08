@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0 – 2026-12-09
+
+- The live group offers a signed battery power sensor **or** two split ones (charge/discharge).
+- The Energy dashboard import only fills fields the current card shows and reports the rest.
+- The details card now shows the battery power from split sensors as well.
+
 ## 1.7.0 – 2026-12-08
 
 - The grid values are derived from `load − pv − battery` when neither `grid_import` nor `grid_export` is configured, so the cards work with fewer entities.
