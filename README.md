@@ -6,6 +6,8 @@ They follow the same idea as the ring: **one click, done.** Add a card and it pi
 
 ![PowerLoop Extra Cards](docs/preview.png)
 
+[![Add to Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aLimp86&repository=powerloop-extra)
+
 ---
 
 ## The cards
@@ -30,11 +32,15 @@ The editor shows a status line per card: what is set, what is calculated, what i
 
 ## Installation
 
-### HACS (recommended)
+### Home Assistant Marketplace (recommended)
 
-1. HACS → **Frontend** → top-right menu → **Custom repositories**.
-2. URL: `https://github.com/aLimp86/powerloop-extra`, category **Dashboard**.
-3. Install “PowerLoop Extra Cards”, reload Home Assistant and clear the browser cache.
+The Marketplace is the built-in successor of HACS.
+
+1. Open **Marketplace** in the Home Assistant sidebar.
+2. **Browse** → **Add via link** (at the bottom) → paste `https://github.com/aLimp86/powerloop-extra` → **Add**.
+3. Open the entry → **Install** → reload Home Assistant and clear the browser cache.
+
+Or simply click the button above – it opens the repository directly in your Home Assistant.
 
 ### Manual
 
