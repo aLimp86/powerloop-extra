@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1 – 2026-12-08
+
+- A plain number is now accepted everywhere a price is allowed (`price: 0.29`), also in the plant card.
+
 ## 1.5.0 – 2026-12-08
 
 - **Costs, savings and feed-in revenue are calculated** by the card from your power/energy values and the two prices – the `cost_saved_*` and `feed_in_*` entities are gone.
