@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.2 — 2026-12-09
+
+### Changed
+
+- Cost balance card: the comparison now uses `+` / `−` like the year comparison card instead of the ▲/▼ triangles.
+
 ## 2.2.1 — 2026-12-09
 
 ### Fixed
