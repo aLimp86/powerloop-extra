@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.3 — 2026-12-10
+
+### Fixed
+
+- The cards now fill the height assigned by `grid_options.rows` in the sections view instead of ending at their content height. Header, panel and card stretch to the row height, so several cards line up on the same bottom edge.
+- Without `rows` the natural content height is unchanged, so existing dashboards keep their layout.
+- The fill rules apply to the companion cards only; the ring keeps its own sizing.
+
 ## 2.2.2 — 2026-12-09
 
 ### Changed

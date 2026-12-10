@@ -90,6 +90,19 @@ devices:
 
 The import takes every device from the Energy dashboard that also has a power sensor. Devices with only an energy counter are skipped – the chart needs watts.
 
+## Card height in sections view
+
+The cards fill the height you assign with `grid_options.rows`. Give several cards the same value to line them up:
+
+```yaml
+type: custom:powerloop-details-card
+grid_options:
+  columns: full
+  rows: 10
+```
+
+Without `rows` a card keeps its natural content height, so existing dashboards are unchanged.
+
 ## Language
 
 German and English are built in, following your Home Assistant language. Override per card with `language: de | en`.
