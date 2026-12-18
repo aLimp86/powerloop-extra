@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.3.0 — 2026-12-18
+## 3.0.0 — 2026-12-18
 
 ### Added
 
@@ -11,6 +11,7 @@
 
 ### Changed
 
+- **Major redesign (3.0.0):** complete visual and accessibility overhaul focused on readability and design: frosted-glass card surfaces with subtle category tints, original ring colours with a category-tinted ring background, recoloured navigation pills, clearer typography and spacing, larger touch targets, full keyboard and touch chart access, light/dark/system contrast support, and a redesigned top-5 consumer card.
 - **Ring card:** fixed the main-consumer callout colliding with the header divider and the PV/grid/battery arc labels. It is now a compact neutral line (value + device name) placed fully below the header, its collision zone expands around it instead of shrinking, and overlays near the top rotate further aside to keep a clear gap.
 - **Consumer card redesigned:** the card now shows only the five largest active consumers without scrolling, using icon tiles, name/value rows and share bars, a subtle "+N more devices" note and a friendly empty state. The selected device's history chart sits below and keeps pointer/keyboard tooltips.
 - **Consumer card accent:** the consumer card now uses a muted periwinkle accent (#737cc0 light / #a0a8d4 dark) with a very faint tinted glass surface, soft icon tiles and slim tinted bars instead of slate grey; text and controls keep full contrast.
