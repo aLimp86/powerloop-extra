@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.20 — 2026-12-18
+
+### Changed
+
+- **Design switch labels:** the global switch card now shows `DESIGN` on the left with the segmented options `HA-THEME` and `KLASSISCH`, matching the compact reference layout; the active label uses a toned mix of theme primary and text colour for better readability.
+
 ## 3.0.19 — 2026-12-18
 
 ### Changed
