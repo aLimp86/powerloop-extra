@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.4 — 2026-12-18
+
+### Changed
+
+- **Consumer card:** switched its accent, surface tint, icon tiles, bars and chart to neutral low-contrast grey tones instead of periwinkle.
+
 ## 3.0.3 — 2026-12-18
 
 ### Changed
