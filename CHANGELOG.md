@@ -11,7 +11,7 @@
 
 ### Changed
 
-- **Card layout:** the header now sits inside the card background on every card; details and year surfaces follow the active tab or metric tint.
+- **Card layout:** the header now sits inside the card background on every card. All cards share a neutral, theme-adaptive frosted-glass surface (translucent, blurred, subtle border/shadow); accents stay on icons, values, active controls and charts. The consumer list scrollbar uses the card-colour palette instead of the dark default.
 - **Theme-aware colour tokens and contrast:** light and dark palettes follow the active Home Assistant theme; text and active states meet 4.5:1 on the card background, including a slightly brighter red in dark mode. Light mode keeps a vivid orange accent; category dots use the darker orange for non-text contrast; selected pills are solid in their semantic colour in both modes (white text in light mode, dark text on bright colours in dark mode).
 - **Typography and scaling:** labels use `rem` with a legible floor and scale fully with the system root font size up to 200 %; large values, chart axes and editor text scale as well. In large-text mode cards wrap tabs and key/value rows and stack details rows. 44 px touch targets for controls, rows and the editor with visible keyboard focus rings.
 - **Localization:** new ARIA labels, chart messages, tooltips, hints and editor strings are translated between German and English.
