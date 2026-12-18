@@ -5,11 +5,16 @@
 ### Added
 
 - **Details card, battery tab:** optional theoretical usable battery SOC (`soc_theory`). It starts from a known real SOC and the cumulative charge/discharge counters, scaled by the usable capacity (capacity minus winter reserve), and adds an extra row that is hidden when not configured. As soon as the real SOC reports above 0 %, it becomes the new baseline (remembered per browser) and is shown directly; when it returns to 0 %, the calculation continues from that last real value.
-- **Accessible, clearer charts:** the details 24 h charts now show axes, value labels, a zero line and last-value markers, plus descriptions and a screen-reader data table. The cost chart has readable axes, a loading placeholder, an accessible summary and a table; the consumer chart adds y-axis labels, keyboard navigation (arrow keys, Home/End, Esc), a live tooltip and a data table. The year bars distinguish current and previous year by fill pattern as well as colour and include a legend with totals and scale, per-month labels and a data table.
+- **Accessible, clearer charts:** detail charts show axes, value labels, a zero line and markers/dash patterns that distinguish series without colour alone, plus pointer/keyboard exploration with an aria-live tooltip, loading/empty states, descriptions and a screen-reader data table. The cost chart has axes, a loading placeholder, interactive pointer/keyboard tooltips, an accessible summary and a table. The consumer chart adds a y-axis, keyboard navigation and a live tooltip. Year bars get a y-axis with ticks, a focus/hover tooltip per month, solid vs. hatched fill, a legend with totals and scale, and a data table.
 - **Year comparison loading:** cached values are shown immediately (localStorage, 24 h) and refreshed in the background; a skeleton replaces the empty card while loading.
-- **Theme-aware colour tokens and contrast:** light and dark palettes follow the active Home Assistant theme; text and active states meet 4.5:1 on the card background, including a slightly brighter red in dark mode. Light mode keeps a vivid orange accent (ring particles, arcs, icons, chart lines, bars) and uses solid semantic colours with white text for selected pills.
-- **Typography and touch targets:** minimum label size 11 px, 44 px touch targets for segmented controls, mode pills and device rows, and visible keyboard focus rings.
-- **Mobile:** cards use their natural content height on narrow screens (auto height instead of fixed rows) and no longer overflow horizontally; the details header total is hidden on mobile because it is repeated in the card.
+- **System settings:** `prefers-contrast: more` tokens, `prefers-reduced-transparency` opaque panels and `forced-colors` data-table fallbacks for all charts.
+
+### Changed
+
+- **Theme-aware colour tokens and contrast:** light and dark palettes follow the active Home Assistant theme; text and active states meet 4.5:1 on the card background, including a slightly brighter red in dark mode. Light mode keeps a vivid orange accent; selected pills are solid in their semantic colour in both modes (white text in light mode, dark text on bright colours in dark mode).
+- **Typography and touch targets:** label sizes use `rem`/`clamp` (minimum 12 px); 44 px touch targets for segmented controls, mode pills, device rows and editor controls with visible keyboard focus rings.
+- **Mobile and large text:** cards use their natural content height up to 768 px viewport width or when the root font size is enlarged, with no horizontal overflow; the details header total is hidden in that mode because it is repeated in the card.
+- **Card editor:** themed colours, focus rings, 44 px controls and readable font sizes.
 
 ## 2.2.3 — 2026-12-10
 

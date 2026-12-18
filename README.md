@@ -119,7 +119,7 @@ grid_options:
 
 Without `rows` a card keeps its natural content height, so existing dashboards are unchanged.
 
-On narrow screens (≤ 640 px) the cards use their natural content height instead, so no fixed empty space remains on phones.
+On narrow screens (≤ 768 px) or when the system text size is enlarged, the cards use their natural content height instead, so no fixed empty space remains and nothing is clipped.
 
 ## Language
 
