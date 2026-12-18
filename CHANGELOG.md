@@ -5,16 +5,17 @@
 ### Added
 
 - **Details card, battery tab:** optional theoretical usable battery SOC (`soc_theory`). It starts from a known real SOC and the cumulative charge/discharge counters, scaled by the usable capacity (capacity minus winter reserve), and adds an extra row that is hidden when not configured. As soon as the real SOC reports above 0 %, it becomes the new baseline (remembered per browser) and is shown directly; when it returns to 0 %, the calculation continues from that last real value.
-- **Accessible, clearer charts:** detail charts show axes, value labels, a zero line and markers/dash patterns that distinguish series without colour alone, plus pointer/keyboard exploration with an aria-live tooltip, loading/empty states, descriptions and a screen-reader data table. The cost chart has axes, a loading placeholder, interactive pointer/keyboard tooltips, an accessible summary and a table. The consumer chart adds a y-axis, keyboard navigation and a live tooltip. Year bars get a y-axis with ticks, a focus/hover tooltip per month, solid vs. hatched fill, a legend with totals and scale, and a data table.
+- **Accessible, clearer charts:** detail charts show axes, value labels, a zero line and markers/dash patterns that distinguish series without colour alone, plus pointer/keyboard exploration with an aria-live tooltip, a visible focus hint, loading/empty states, descriptions and a screen-reader data table. The cost chart has axes, a loading placeholder, interactive pointer/keyboard tooltips, a visible focus hint, an accessible summary and a table. The consumer chart adds a y-axis, keyboard navigation, a focus hint and a live tooltip. Year bars get a y-axis with ticks, a hover/focus tooltip per month, solid vs. hatched fill, a legend with totals and scale, and a data table.
 - **Year comparison loading:** cached values are shown immediately (localStorage, 24 h) and refreshed in the background; a skeleton replaces the empty card while loading.
 - **System settings:** `prefers-contrast: more` tokens, `prefers-reduced-transparency` opaque panels and `forced-colors` data-table fallbacks for all charts.
 
 ### Changed
 
-- **Theme-aware colour tokens and contrast:** light and dark palettes follow the active Home Assistant theme; text and active states meet 4.5:1 on the card background, including a slightly brighter red in dark mode. Light mode keeps a vivid orange accent; selected pills are solid in their semantic colour in both modes (white text in light mode, dark text on bright colours in dark mode).
-- **Typography and touch targets:** label sizes use `rem`/`clamp` (minimum 12 px); 44 px touch targets for segmented controls, mode pills, device rows and editor controls with visible keyboard focus rings.
-- **Mobile and large text:** cards use their natural content height up to 768 px viewport width or when the root font size is enlarged, with no horizontal overflow; the details header total is hidden in that mode because it is repeated in the card.
-- **Card editor:** themed colours, focus rings, 44 px controls and readable font sizes.
+- **Theme-aware colour tokens and contrast:** light and dark palettes follow the active Home Assistant theme; text and active states meet 4.5:1 on the card background, including a slightly brighter red in dark mode. Light mode keeps a vivid orange accent; category dots use the darker orange for non-text contrast; selected pills are solid in their semantic colour in both modes (white text in light mode, dark text on bright colours in dark mode).
+- **Typography and scaling:** labels use `rem` with a legible floor and scale fully with the system root font size up to 200 %; large values, chart axes and editor text scale as well. In large-text mode cards wrap tabs and key/value rows and stack details rows. 44 px touch targets for controls, rows and the editor with visible keyboard focus rings.
+- **Localization:** new ARIA labels, chart messages, tooltips, hints and editor strings are translated between German and English.
+- **Mobile and large text:** cards use their natural content height up to 768 px viewport width or when the system text is enlarged, re-applied via direct element styles if Home Assistant re-renders the section; no horizontal overflow. Duplicate header totals are removed from the details and plant cards on all screen sizes.
+- **Card editor:** themed colours, focus rings, 44 px controls, readable font sizes and labelled delete buttons.
 
 ## 2.2.3 — 2026-12-10
 
