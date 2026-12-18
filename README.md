@@ -56,6 +56,22 @@ Or simply click the button above – it opens the repository directly in your Ho
 
 Needs long-term statistics or recorder history. PV comes from one total sensor **or** the sum of the strings, grid from one signed sensor or two separate ones. “Yield today” and “grid today” are taken from the statistics when you have no daily counters.
 
+### Theoretical usable battery SOC (optional)
+
+When the battery sensor sticks at `0 %` during winter although the storage still has usable energy above its reserve, the battery tab can show an additional **Theoretical** row:
+
+```yaml
+type: custom:powerloop-details-card
+soc_theory:
+  charge: sensor.battery_charge_total
+  discharge: sensor.battery_discharge_total
+  soc_base: 0.1          # last known real SOC > 0 (%)
+  charge_base: 6843.62   # charge counter at that moment (kWh)
+  discharge_base: 6027.01
+```
+
+It starts at `soc_base` and adds the charge/discharge counter difference scaled by the usable capacity (`battery_capacity × (1 − winter_reserve)`), clamped to 0–100 %. As soon as the real SOC reports above 0 %, that value is adopted as the new baseline (remembered per browser) and shown directly; when it drops back to 0 %, the calculation continues from that last real value. The row is hidden when `soc_theory` is not configured.
+
 ## Cost balance
 
 Two ways: your own cost and feed-in entities (`cost_saved_*`, `feed_in_*`) or the calculation from the energy values and the two prices. Without a price the card shows `–` instead of made-up costs. The load breakdown shows which share came from PV, battery and grid.
@@ -102,6 +118,8 @@ grid_options:
 ```
 
 Without `rows` a card keeps its natural content height, so existing dashboards are unchanged.
+
+On narrow screens (≤ 640 px) the cards use their natural content height instead, so no fixed empty space remains on phones.
 
 ## Language
 
