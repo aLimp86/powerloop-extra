@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0 — 2026-12-18
+
+### Added
+
+- Details card, battery tab: optional theoretical usable battery SOC (`soc_theory`). It starts from a known SOC and cumulative charge/discharge counters and accounts for the configured winter reserve. Displayed as an extra row; hidden when not configured. As soon as the real SOC reports above 0, it is adopted as the new baseline (remembered per browser) and shown directly; when it returns to 0, the calculation continues from that last real value.
+
 ## 2.2.3 — 2026-12-10
 
 ### Fixed
