@@ -4,7 +4,7 @@
 
 They follow the same idea as the ring: **one click, done.** Add a card and it picks up what your Home Assistant Energy dashboard already knows. One button in the editor fills the rest – prices, year statistics and the consumers that also expose a power sensor.
 
-![PowerLoop Extra Cards](docs/preview.png)
+![PowerLoop Extra Cards – Details and Consumers](docs/preview.png)
 
 [![Add to Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aLimp86&repository=powerloop-extra)
 
