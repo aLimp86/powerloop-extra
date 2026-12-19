@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.50 – 2026-12-19
+
+### Changed
+
+- **Details charts no longer redraw rapidly on tab switch:** switching between ALLE / PHOTOVOLTAIK / NETZ / BATTERIE no longer starts the 620 ms wipe animation that repainted each chart canvas on every frame, and ALLE no longer triggers an extra redraw. The pre-rendered charts are shown immediately; the unused `_areaAnimate` animation path and clip code were removed.
+
 ## 3.0.49 – 2026-12-19
 
 ### Fixed
