@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.22 — 2026-12-19
+
+### Fixed
+
+- **Reduced-motion transitions:** transition delays are now zeroed in reduced-motion mode as well, so delayed overlay fades never linger. (The ring overlay crossfade fix is in PowerLoop Card 4.0.22.)
+
 ## 3.0.21 — 2026-12-18
 
 ### Changed

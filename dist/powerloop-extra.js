@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Extra Cards v3.0.21
+ * PowerLoop Extra Cards v3.0.22
  * Optional companion cards for PowerLoop (details, cost, year, plant, consumers)
  * MIT License · https://github.com/aLimp86/powerloop-extra
  */
 (() => {
-const VERSION = '3.0.21';
+const VERSION = '3.0.22';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -462,7 +462,7 @@ button{font-family:inherit}
 .ysk .skbars{display:flex;align-items:flex-end;gap:6px;height:108px;margin-top:12px}
 .ysk .skbars .sk{flex:1;border-radius:4px 4px 0 0}
 .kld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:var(--pl-fs-xs);letter-spacing:.06em;color:var(--secondary-text-color);pointer-events:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.sk::after{animation:none!important;display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}.sk::after{animation:none!important;display:none}}
 @media (max-width:768px){:host(:not(.ring)){height:auto!important;min-height:0!important}:host(:not(.ring)) ha-card{height:auto!important;min-height:0!important}.cpanel{height:auto!important}.ptab,.ttab{min-height:0!important}.panels,.ptabwrap,.tcard,.yr{flex:0 0 auto!important}.pan.money{flex:0 0 auto!important}.clist{max-height:min(46vh,360px)}.ptab>.pan{padding-bottom:182px}:host([data-sec="details"]) .hdr .r,:host([data-sec="tech"]) .hdr .r{display:none}.ttlcard .r{display:none}}
 /* Selected pills: solid semantic colour with mode-appropriate on-accent text (contrast >= 4.5:1) */
 .seg button.on{color:var(--pl-on-bright);font-weight:600;background:var(--pl-pv);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.10)}
