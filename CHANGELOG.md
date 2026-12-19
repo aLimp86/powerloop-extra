@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.43 – 2026-12-19
+
+### Removed
+
+- **Theoretical battery SOC removed:** the THEORETISCH row in the details battery panel, its calculation (`soc_theory`), the history-based self-discharge estimation and the related translation/cache code were removed completely. The battery panel again shows only actual stored energy and power.
+
 ## 3.0.42 – 2026-12-19
 
 ### Added
