@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.42 – 2026-12-19
+
+### Added
+
+- **Theoretical battery SOC now includes self-discharge estimated from history:** the details card derives the idle self-discharge rate from the last 180 days of hourly recorder statistics (charge and discharge counters unchanged, measurable SOC above 0.2%). For the current data this yields about 1.19 %/day. The theoretical SOC decays continuously by that rate since the last known real SOC — or, when only the configured base counters are available, since the historical moment those counters matched the base values. The rate is cached for 12 hours, and hovering the THEORETISCH row shows the estimated rate.
+
 ## 3.0.41 – 2026-12-19
 
 ### Fixed
