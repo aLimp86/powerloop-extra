@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.44 – 2026-12-19
+
+### Fixed
+
+- **Cards follow the active Home Assistant card frame again:** the forced `ha-card` styling now uses the standard HA theme variables in the right order – `--ha-card-background` before the legacy Lumina fallback, `--ha-card-border-radius` with `--ha-border-radius-lg` instead of a hardcoded 20px fallback, and `--ha-card-backdrop-filter` as well as `--ha-card-box-shadow` – so the theme's card frame, radius and glow are no longer overridden.
+
 ## 3.0.43 – 2026-12-19
 
 ### Removed
