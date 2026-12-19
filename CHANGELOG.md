@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.51 – 2026-12-19
+
+### Changed
+
+- **Details charts draw in smoothly again:** switching ALLE / PHOTOVOLTAIK / NETZ now reveals the chart line and area with a 1.2 s ease-in-out animation instead of an instant switch. Static axes and labels are rendered once into a cached layer and only the data layer is composited per frame, so the animation stays smooth without redrawing text or re-running layout. `prefers-reduced-motion` and hidden tabs show the chart instantly.
+
 ## 3.0.50 – 2026-12-19
 
 ### Changed
