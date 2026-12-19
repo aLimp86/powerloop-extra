@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Extra Cards v3.0.33
+ * PowerLoop Extra Cards v3.0.34
  * Optional companion cards for PowerLoop (details, cost, year, plant, consumers)
  * MIT License · https://github.com/aLimp86/powerloop-extra
  */
 (() => {
-const VERSION = '3.0.33';
+const VERSION = '3.0.34';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -872,7 +872,11 @@ const plAttachSegs = (root, host) => {
   const refreshColor = b => {
    ensureThumb(); if (!thumb) return;
    const act = b || activeBtn(); if (!act) return;
-   const col = readColor(act); if (col) thumb.style.color = col;
+   const had = act.classList.contains('on');
+   if (!had) act.classList.add('on');
+   const col = readColor(act);
+   if (!had) act.classList.remove('on');
+   if (col) thumb.style.color = col;
   };
   const sync = (animate, opts) => {
    const btns = getBtns(); const act = btns.find(b => b.classList.contains('on')) || null;
@@ -909,7 +913,8 @@ const plAttachSegs = (root, host) => {
    cur = { x: ga.x + (gb.x - ga.x) * t, y: ga.y + (gb.y - ga.y) * t, w: ga.w + (gb.w - ga.w) * t, h: ga.h + (gb.h - ga.h) * t };
    tgt = { x: cur.x, y: cur.y, w: cur.w, h: cur.h };
    apply(cur);
-   drag.idx = Math.max(0, Math.min(btns.length - 1, Math.round(f)));
+   const ti = Math.max(0, Math.min(btns.length - 1, Math.round(f)));
+   if (ti !== drag.idx) { drag.idx = ti; if (btns[ti]) refreshColor(btns[ti]); }
   };
   const onDown = ev => {
    if (suppressClick) { suppressClick = false; ctl.suppressClick = false; clearTimeout(supT); }
