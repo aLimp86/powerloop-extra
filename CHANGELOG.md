@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.1.3 – 2027-01-01
+
+### Fixed
+
+- **Details:** consistent 24-hour power charts, normalized watts, missing readings shown as gaps and working battery charts.
+- **Money:** correct energy and tariff units, explicit savings and feed-in sensors respected, missing amounts distinguished from zero, and historical chart estimates labeled. Grid charging no longer inflates estimated savings.
+- **Year:** compare equivalent completed periods, guard missing or invalid statistics, and preserve real zero values.
+- **Tech:** normalize plant capacity and energy units; use configured monetary totals and avoid misleading payback forecasts without adequate data.
+- **Consumers:** normalize units, avoid duplicate rows and outdated history responses, and safely handle incomplete readings.
+- **Shared:** improve energy-flow allocation, cache invalidation, escaping of configured labels and handling unavailable sensors.
+
+### Testing
+
+- Added browser-based regression tests covering all five cards, including incomplete, zero, and mixed-unit data.
+
 ## 3.1.2 – 2026-12-31
 
 ### Fixed

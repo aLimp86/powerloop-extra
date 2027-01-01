@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Extra Cards v3.1.2
+ * PowerLoop Extra Cards v3.1.3
  * Optional companion cards for PowerLoop (details, cost, year, plant, consumers)
  * MIT License · https://github.com/aLimp86/powerloop-extra
  */
 (() => {
-const VERSION = '3.1.2';
+const VERSION = '3.1.3';
 
 let LANG = 'de';
 const EN = {"PHOTOVOLTAIK": "PHOTOVOLTAIC", "HAUPTVERBRAUCHER": "MAIN CONSUMER", "HAUSVERBRAUCH": "HOUSE CONSUMPTION", "AUTARKIE": "SELF-SUFFICIENCY", "AUTARKIE HEUTE": "SELF-SUFFICIENCY TODAY", "AUTARKIE JETZT": "SELF-SUFFICIENCY NOW", "SELBSTVERBRAUCH": "SELF-CONSUMPTION", "SELBSTVERBRAUCH HEUTE": "SELF-CONSUMPTION TODAY", "SELBSTVERBRAUCH JETZT": "SELF-CONSUMPTION NOW", "GESPART": "SAVED", "NETZKOSTEN": "GRID COST", "BATTERIE": "BATTERY", "NETZ": "GRID", "ERZEUGUNG": "GENERATION", "VERBRAUCH": "CONSUMPTION", "\u00dcBERSCHUSS": "SURPLUS", "DEFIZIT": "DEFICIT", "BEZUG": "IMPORT", "EINSPEISUNG": "EXPORT", "ALLE": "ALL", "ALLE WERTE": "ALL VALUES", "JETZT": "NOW", "HEUTE": "TODAY", "GESTERN": "YESTERDAY", "TAG": "DAY", "MONAT": "MONTH", "JAHR": "YEAR", "JAHRE": "YEARS", "GESAMT": "TOTAL", "DETAILS": "DETAILS", "KOSTENBILANZ": "COST BALANCE", "JAHRESVERGLEICH": "YEAR COMPARISON", "ANLAGE": "PLANT", "VERBRAUCHER": "CONSUMERS", "GER\u00c4TE": "DEVICES", "TECHNIK": "TECH", "KENNDATEN": "KEY DATA", "INBETRIEBNAHME": "COMMISSIONED", "BETRIEBSDAUER": "OPERATING TIME", "LEISTUNGSDATEN": "POWER DATA", "PV-GR\u00d6SSE": "PV SIZE", "SPEICHER": "STORAGE", "WECHSELRICHTER": "INVERTER", "STRINGS": "STRINGS", "GESAMTERTRAG": "TOTAL YIELD", "ERTRAG": "YIELD", "ERTRAG HEUTE": "YIELD TODAY", "ERTRAG PRO JAHR": "YIELD PER YEAR", "MODELL": "MODEL", "SERIENNUMMER": "SERIAL NUMBER", "SPEICHERTYP": "BATTERY TYPE", "EINSPEISEBEGRENZUNG": "EXPORT LIMIT", "ANSCHAFFUNG": "ACQUISITION", "AMORTISATION": "PAYBACK", "INVESTITION UND TARIFE": "INVESTMENT AND TARIFFS", "STROMPREIS": "ELECTRICITY PRICE", "EINSPEISESATZ": "FEED-IN RATE", "EINSPEISEVERG\u00dcTUNG": "FEED-IN TARIFF", "ERTR\u00c4GE UND PROGNOSE": "YIELD AND FORECAST", "GESPEICHERT": "STORED", "GELADEN": "CHARGED", "ENTLADEN": "DISCHARGING", "LADEMODUS": "CHARGE MODE", "BACKUP-MODUS": "BACKUP MODE", "ERL\u00d6S": "REVENUE", "PROGNOSE": "FORECAST", "GESAMTJAHR": "FULL YEAR", "BIS HEUTE": "TO DATE", "ERWARTET": "EXPECTED", "GLEICHER ZEITRAUM": "SAME PERIOD", "RESTBETRAG": "REMAINING", "EINSPARUNG UND EINSPEISUNG": "SAVINGS AND EXPORT", "STROMKOSTEN GESPART": "ELECTRICITY COST SAVED", "KOSTEN": "COSTS", "JETZT \u00b7 AUFTEILUNG DER LAST": "NOW \u00b7 LOAD BREAKDOWN", "BEREIT": "READY", "RUHT": "IDLE", "L\u00c4DT": "CHARGING", "L\u00c4DT \u2026": "CHARGING\u2026", "ENTL\u00c4DT": "DISCHARGING", "KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE", "MOMENTAN KEINE LAST": "NO LOAD RIGHT NOW", "VERBRAUCHER W\u00c4HLEN": "SELECT CONSUMER", "DATEN WERDEN GELADEN \u2026": "LOADING DATA\u2026", "VERLAUF ANZEIGEN": "SHOW HISTORY", "ERST AB MONAT": "MONTHLY ONWARDS", "SONNENAUFGANG": "SUNRISE", "SONNENUNTERGANG": "SUNSET", "TECHNISCHE FAKTEN ZUR ANLAGE": "TECHNICAL FACTS ABOUT THE PLANT", "VORJAHR": "PREVIOUS YEAR", "LAUFEND": "CURRENT", "MWh/Jahr": "MWh/year", "\u20ac/Jahr": "\u20ac/year", "\u20ac/JAHR": "\u20ac/YEAR", "AUS": "OFF", "EIN": "ON", "JAHRESVERGLEICH (STATISTIKEN)": "YEAR COMPARISON (STATISTICS)", "Allgemein": "General", "Live-Leistung (W)": "Live power (W)", "Preise": "Prices", "Tageswerte (kWh)": "Daily values (kWh)", "Monatswerte (kWh)": "Monthly values (kWh)", "Batterie, Autarkie & Modi": "Battery, self-sufficiency & modes", "Kosten & Verg\u00fctung (\u20ac)": "Cost & feed-in (\u20ac)", "Jahresvergleich (Statistiken)": "Year comparison (statistics)", "Referenzwerte f\u00fcr Skalen": "Reference values for scales", "Anlage (Kartentyp \u201eAnlage\u201c)": "Plant (card type \"Plant\")", "PV-Strings": "PV strings", "Verbraucher (Kartentyp \u201eVerbraucher\u201c)": "Consumers (card type \"Consumers\")", "Hauptverbraucher (optional)": "Main consumers (optional)", "Anlagen-Kennzahlen": "Plant figures", "Batterieleistung (Vorzeichen, + = entladen)": "Battery power (signed, + = discharging)", "Batterie laden (W)": "Battery charging (W)", "Batterie entladen (W)": "Battery discharging (W)", "Batterieladung (kWh-Z\u00e4hler)": "Battery charge (kWh counter)", "Batterieentladung (kWh-Z\u00e4hler)": "Battery discharge (kWh counter)", "Netzleistung (Vorzeichen, + = Bezug)": "Grid power (signed, + = import)", "Netzbezug (W)": "Grid import (W)", "Netzeinspeisung (W)": "Grid export (W)", "Netzleistung": "Grid power", "Batterieleistung": "Battery power", "Batterie-Ladestand": "Battery level", "Batteriekapazit\u00e4t": "Battery capacity", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte. Ladezustand verbessert die Genauigkeit.": "Required: PV generation and house consumption. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones. State of charge improves accuracy.", "Optional: je String ein Leistungssensor. Ohne eigenen PV-Gesamtsensor summiert die Karte die Strings.": "Optional: one power sensor per string. Without a total PV sensor the card adds the strings up.", "Pflicht: PV-Erzeugung und Hausverbrauch. Batterie: ein Sensor mit Vorzeichen <b>oder</b> zwei (laden/entladen). Netz und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Battery: one signed sensor <b>or</b> two (charge/discharge). Grid and state of charge improve accuracy.", "Langzeitstatistiken (kWh-Z\u00e4hler). Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation. Ein Leistungssensor (W) allein liefert keine Tages- oder Jahreswerte.": "Long-term statistics (kWh counters). The card derives day, month, year and the payback from them. A power sensor (W) alone gives no daily or yearly values.", "Diese Karte nutzt keine der Werte aus dem Energie-Dashboard.": "This card does not use any of the Energy dashboard values.", "PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "PV: <b>one</b> total sensor <b>or</b> the strings below. House consumption: its own sensor <b>or</b> derived from PV + grid. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Pflicht ist die PV-Erzeugung. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Only PV generation is required. House consumption: its own sensor <b>or</b> derived from PV + grid. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch steht nicht im Energie-Dashboard \u2013 die Karte berechnet ihn aus PV, Netz und Batterie. Du kannst ihn jederzeit selbst setzen.": "House consumption is not part of the Energy dashboard \u2013 the card derives it from PV, grid and battery. You can set it yourself at any time.", "Hausverbrauch steht nicht im Energie-Dashboard \u2013 bitte im Feld \u201eHausverbrauch\u201c selbst ausw\u00e4hlen.": "House consumption is not part of the Energy dashboard \u2013 please pick it in the \u201cHouse consumption\u201d field.", "PV wird aus den Strings summiert \u2013 ein eigener Gesamtsensor ist nicht n\u00f6tig.": "PV is summed from the strings \u2013 no separate total sensor needed.", "Tageswerte (kWh) (optional)": "Daily values (kWh) (optional)", "Monatswerte (kWh) (optional)": "Monthly values (kWh) (optional)", "Batterie & Modi (optional)": "Battery & modes (optional)", "Referenzwerte f\u00fcr Skalen (optional)": "Reference values for scales (optional)", "PV-Strings (optional)": "PV strings (optional)", "Nur Darstellung \u2013 Titel, Sprache, Zeitraum-Schalter, Design und Hintergrund.": "Display only \u2013 title, language, period switch, design and background.", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz, Batterie und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Grid, battery and state of charge improve accuracy.", "Wird f\u00fcr Kosten, Ersparnis und Verg\u00fctung gebraucht \u2013 Zahl oder Entit\u00e4t. Ohne Preis zeigt die Karte keine Kosten an.": "Used for cost, savings and feed-in \u2013 a number or an entity. Without a price the card shows no cost figures.", "Nur n\u00f6tig, wenn du eigene Tagesz\u00e4hler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own daily counters. Otherwise the statistics are used.", "Nur n\u00f6tig, wenn du eigene Monatsz\u00e4hler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own monthly counters. Otherwise the statistics are used.", "Kapazit\u00e4t f\u00fcr Ladezeit und Winter-Reserve. Status und Modi gelten nur f\u00fcr die Detailkarte.": "Capacity for charge time and winter reserve. Status and modes apply to the details card only.", "Langzeitstatistiken. Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation.": "Long-term statistics. The card derives day, month, year and the payback from them.", "Nur wenn die Balken anders skaliert werden sollen als aus deinen Werten.": "Only if the bars should be scaled differently than from your values.", "Alles optional \u2013 leere Felder werden ausgeblendet.": "Everything optional \u2013 empty fields are hidden.", "Optional: je String ein Leistungssensor.": "Optional: one power sensor per string.", "Optional \u2013 der Ring zeigt den gr\u00f6\u00dften Verbraucher, die Verbraucherkarte alle.": "Optional \u2013 the ring shows the largest consumer, the consumer card all of them.", "Kartentyp": "Card type", "Ring (Live-\u00dcbersicht)": "Ring (live overview)", "Details (Verlaufsgrafen)": "Details (history charts)", "Kosten- und Einspeisebilanz": "Cost and feed-in balance", "Anlage (technische Daten)": "Plant (technical data)", "Verbraucher (Ger\u00e4teliste + Grafik)": "Consumers (device list + chart)", "Titel": "Title", "Untertitel": "Subtitle", "Zahlenformat (Locale)": "Number format (locale)", "Zeitraum-Schalter anzeigen": "Show period switch", "Farbspirale im Hintergrund": "Color spiral in background", "PV-Erzeugung": "PV generation", "PV-Erzeugung (Gesamtleistung)": "PV generation (total power)", "Pflicht: PV-Erzeugung und Hausverbrauch. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Required: PV generation and house consumption. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch": "House consumption", "Netzbezug": "Grid import", "Netzeinspeisung": "Grid export", "Batterieleistung (vorzeichenbehaftet)": "Battery power (signed)", "Batterie-Ladestand (%)": "Battery level (%)", "Sonnenstand": "Sun position", "Skala Maximalleistung": "Scale maximum power", "Skala Maximalleistung (leer = automatisch)": "Scale maximum power (empty = automatic)", "Strompreis": "Electricity price", "Einspeiseverg\u00fctung": "Feed-in tariff", "PV-Erzeugung heute": "PV generation today", "Verbrauch heute": "Consumption today", "Netzbezug heute": "Grid import today", "Einspeisung heute": "Grid export today", "Batterie-Entladung heute": "Battery discharge today", "PV-Erzeugung Monat": "PV generation this month", "Verbrauch Monat": "Consumption this month", "Netzbezug Monat": "Grid import this month", "Einspeisung Monat": "Grid export this month", "Batterie-Ladung Monat": "Battery charge this month", "Batterie-Entladung Monat": "Battery discharge this month", "Autarkie heute": "Self-sufficiency today", "Selbstverbrauch heute": "Self-consumption today", "Batterie-Status": "Battery status", "Lademodus": "Charge mode", "Backup-Modus": "Backup mode", "Wintermodus": "Winter mode", "Backup-Reserve (%)": "Backup reserve (%)", "Sicherheits-SOC (%)": "Safety SOC (%)", "Winter-Reserve (0\u20131)": "Winter reserve (0\u20131)", "Gespart \u2013 aktuell": "Saved \u2013 current", "Gespart \u2013 heute": "Saved \u2013 today", "Gespart \u2013 Monat": "Saved \u2013 month", "Gespart \u2013 Jahr": "Saved \u2013 year", "Gespart \u2013 gesamt": "Saved \u2013 total", "Verg\u00fctung \u2013 aktuell": "Feed-in \u2013 current", "Verg\u00fctung \u2013 heute": "Feed-in \u2013 today", "Verg\u00fctung \u2013 Monat": "Feed-in \u2013 month", "Verg\u00fctung \u2013 Jahr": "Feed-in \u2013 year", "Verg\u00fctung \u2013 gesamt": "Feed-in \u2013 total", "PV-Erzeugung \u2013 mehrere Statistik-IDs": "PV generation \u2013 several statistic IDs", "Startjahr": "Start year", "Referenz Tag (kWh)": "Reference day (kWh)", "Referenz Monat (kWh)": "Reference month (kWh)", "Referenz Jahr (kWh)": "Reference year (kWh)", "Inbetriebnahme (JJJJ-MM-TT)": "Commissioned (YYYY-MM-DD)", "Anlagenkosten": "Plant cost", "PV-Leistung (kWp)": "PV capacity (kWp)", "Batteriekapazit\u00e4t (kWh)": "Battery capacity (kWh)", "Wechselrichter-Leistung": "Inverter power", "Anzahl Strings": "Number of strings", "PV-Gesamterzeugung \u2013 Summe mehrerer Sensoren": "PV total \u2013 sum of several sensors", "Wechselrichter-Modell": "Inverter model", "Wechselrichter-Seriennr.": "Inverter serial", "Batterietyp": "Battery type", "Einspeisebegrenzung (%)": "Export limit (%)", "PMS-Version": "PMS version", "PMS-Build": "PMS build", "PCS-Version": "PCS version", "BMS-Version": "BMS version", "AUT.": "SELF-SUFF.", "SV": "SELF-CONS.", "SELBSTVERBR.": "SELF-CONS.", "ERZEUGT": "PRODUCING", "AUSGEGLICHEN": "BALANCED", "PFLEGE": "CARE", "SCHNELL": "FAST", "EINFACH": "SIMPLE", "VORMONAT": "PREVIOUS MONTH", "VORHER": "PREVIOUS", "LETZTES JAHR": "LAST YEAR", "VOR 2 JAHREN": "2 YEARS AGO", "BILANZ": "BALANCE", "BILANZ · PRO STUNDE": "BALANCE · PER HOUR", "BILANZ · PRO TAG": "BALANCE · PER DAY", "BILANZ · PRO MONAT": "BALANCE · PER MONTH", "BILANZ · PRO JAHR": "BALANCE · PER YEAR", "ÜBERSICHT": "OVERVIEW", "Name": "Name", "Leistungssensor": "Power sensor", "Icon": "Icon", "Statistik-ID": "Statistic ID", "Sensor": "Sensor", "String": "String", "Ger\u00e4t": "Device", "Eintrag": "Entry", "Entit\u00e4t": "Entity", "Batterie-Ladung": "Battery charge", "Batterie-Entladung": "Battery discharge", "Sprache": "Language", "Automatisch (Home-Assistant-Sprache)": "Automatic (Home Assistant language)", "Deutsch": "German", "English": "English", "Noch keine Eintr\u00e4ge.": "No entries yet.", "Standardm\u00e4\u00dfig wird die Sprache von Home Assistant verwendet.": "Home Assistant\u2019s language is used by default.", "ZEITRAUM": "PERIOD", "BEREICH": "AREA", "ZEITRAUM KOSTENBILANZ": "COST PERIOD", "ANLAGENANSICHT": "PLANT VIEW", "KENNZAHL": "METRIC", "VERGLEICHSJAHR": "COMPARISON YEAR", "ZEITRAUM VERBRAUCH": "CONSUMPTION PERIOD", "LIVE": "LIVE", "WERT": "VALUE", "ZEIT": "TIME", "LEISTUNG": "POWER", "LEISTUNGSVERLAUF": "POWER HISTORY", "NETZBEZUG UND EINSPEISUNG": "GRID IMPORT AND EXPORT", "NETZLEISTUNG": "GRID POWER", "BATTERIELEISTUNG": "BATTERY POWER", "VERBRAUCHSVERLAUF": "CONSUMPTION HISTORY", "MIT DEN PFEILTASTEN WERTE ABFRAGEN.": "USE THE ARROW KEYS TO INSPECT VALUES.", "PFEILTASTEN: WERTE": "ARROW KEYS: VALUES", "LETZTE 24 STUNDEN": "LAST 24 HOURS", "LETZTE 7 TAGE": "LAST 7 DAYS", "MAXIMAL": "MAX", "MAXIMUM": "MAXIMUM", "MINIMUM": "MINIMUM", "ZULETZT": "LATEST", "UM": "AT", "BEI": "AT", "NOCH KEINE DATEN": "NO DATA YET", "NOCH KEINE MESSWERTE F\u00dcR DIE LETZTEN 24 STUNDEN": "NO READINGS FOR THE LAST 24 HOURS YET", "KEINE DATEN IN DEN LETZTEN 24 STUNDEN": "NO DATA IN THE LAST 24 HOURS", "KEINE DATEN VERF\u00dcGBAR": "NO DATA AVAILABLE", "KEINE MESSWERTE F\u00dcR DIE LETZTEN 24 STUNDEN": "NO READINGS FOR THE LAST 24 HOURS", "KEIN GER\u00c4T GEW\u00c4HLT": "NO DEVICE SELECTED", "UNBEKANNT": "UNKNOWN", "PRO STUNDE": "PER HOUR", "PRO TAG": "PER DAY", "PRO MONAT": "PER MONTH", "PRO JAHR": "PER YEAR", "MONATSVERGLEICH": "MONTHLY COMPARISON", "SKALA 0 BIS": "SCALE 0 TO", "DATEN ERST AB MONAT": "DATA ONLY FROM MONTH", "VOLLST\u00c4NDIG": "COMPLETE", "DATEN KONNTEN NICHT GELADEN WERDEN": "DATA COULD NOT BE LOADED", "ENTFERNEN": "REMOVE", "SALDO": "BALANCE", "AUFTEILUNG DER LAST": "LOAD BREAKDOWN", "TAG ": "DAY", "WOCHE": "WEEK", "PFEILTASTEN": "ARROW KEYS", "GEGEN": "VS", "DATEN": "DATA", "UND": "AND", "SKALA": "SCALE", "MONATSWERTE IN KWH": "MONTHLY VALUES IN kWh", "MOMENTAN KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE RIGHT NOW", "KEINE GER\u00c4TE KONFIGURIERT": "NO DEVICES CONFIGURED", "WEITERES GER\u00c4T": "MORE DEVICES", "WEITERE GER\u00c4TE": "MORE DEVICES", "Energiewerte unter Euro-Betr\u00e4gen anzeigen": "Show energy values below euro amounts"};
@@ -92,6 +92,25 @@ eu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.
 ch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 20.2V10.6M9.4 20.2V4.2M14.6 20.2v-6.8M19.8 20.2V7.4"/></svg>',
 sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7"/></svg>'
 };
+// Keep units, missing values, and energy allocation in one place.
+const escapeHTML = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const finiteNumber = value => {
+ const n = typeof value === 'number' ? value : (typeof value === 'string' && value.trim() !== '' ? Number(value) : NaN);
+ return Number.isFinite(n) ? n : null;
+};
+const sum = values => values.reduce((a, b) => a + b, 0);
+// Attribution is an estimate when only net meters are available. Every flow into
+// the battery or out to the grid must be removed from the corresponding load share.
+function allocateLoad(pv, bought, exported, charged, discharged, pvChargeHint) {
+ const p = Math.max(0, pv || 0), b = Math.max(0, bought || 0), e = Math.max(0, exported || 0);
+ const c = Math.max(0, charged || 0), d = Math.max(0, discharged || 0);
+ const pvAfterExport = Math.max(0, p - e), battExport = Math.min(d, Math.max(0, e - p));
+ // In the absence of time-resolved data, assume PV charges first. Bound a
+ // time-resolved hint by the measured flows so that it cannot create energy.
+ const pvCharge = Math.max(0, Math.min(c, pvAfterExport, Number.isFinite(pvChargeHint) ? pvChargeHint : c));
+ const gridCharge = Math.min(b, Math.max(0, c - pvCharge));
+ return { pv: Math.max(0, pvAfterExport - pvCharge), grid: Math.max(0, b - gridCharge), battery: Math.max(0, d - battExport), pvCharge, gridCharge };
+}
 const fr = x => x - Math.floor(x);
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const MET = [
@@ -374,11 +393,13 @@ LANG = resolveLang(c, this._h);
 this.__lang = LANG;
 if (c.section) this._sec = c.section;
 if (!this._sec) this._sec = 'ring';
+this._tSeq = (this._tSeq || 0) + 1; this._ySeq = (this._ySeq || 0) + 1; this._yearBusy = false; this._Y = null; this._d = null; this._dmd = null; this._dmm = null; this._tP = null; this._tT = 0; this._tK = ''; this._dk = null; this._tDk = null; this._ch = {}; this._sg_alg = this._sg_bkp = null; clearTimeout(this._tTimer); clearTimeout(this._yt); this._tTimer = 0;
 this._c = c; this._mode = 'live'; this._ym = 'pv'; this._built = false; this._badBuilt = false; this._pmax = 0; this._mp = 0; this._yerr = false; this._yl = 0; this._ids = null; this._sg = null; this._tr = { from: [0, 0, 0], t0: null };
 const sec = this._sec;
 const hasGrid = !!(c.grid || c.grid_import || c.grid_export);
 const hasPv = !!c.pv || (Array.isArray(c.pv_strings) && c.pv_strings.length > 0);
-this._invalid = !(sec === 'tech' || sec === 'cons' || (sec !== 'none' && (!!c.load || (hasPv && hasGrid))));
+const yearIds = c.year && [c.year.pv, c.year.buy, c.year.sell, c.year.charge, c.year.discharge].flat().filter(id => typeof id === 'string' && id.trim());
+this._invalid = !(sec === 'year' ? yearIds && yearIds.length : sec === 'tech' || sec === 'cons' || (sec !== 'none' && (!!c.load || (hasPv && hasGrid))));
 if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
 this._autoMini();
 if (this._invalid) this._renderInvalid();
@@ -397,14 +418,14 @@ if (this._invalid) { if (!this._badBuilt) this._renderInvalid(); return; }
 this._dayRollover();
 if (!this._built) this._build();
 if (!this._ids) this._ids = [...new Set(JSON.stringify(this._c).match(/[a-z_]+\.[a-z0-9_]+/g) || [])];
-const sg = this._ids.map(i => { const s = h.states[i]; return s ? s.state : ''; }).join('~');
+const sg = JSON.stringify(this._ids.map(i => { const s = h.states[i]; return s ? [s.state, s.attributes && s.attributes.unit_of_measurement, s.attributes && s.attributes.options, s.attributes && s.attributes.friendly_name] : null; }));
 if (sg !== this._sg) { this._sg = sg; const s0 = this._sec || 'ring'; if (s0 === 'tech') this._tui(); else if (s0 === 'cons') { this._cui(); this._consDraw(); } else if (s0 !== 'year') { this._read(); this._ui(); } if (this._rm && this._g) { try { this._draw(0); } catch (e) {} } }
 if (!this._run && (this._sec || 'ring') === 'ring') this._start();
 if ((this._sec || 'ring') === 'ring' && this._mode === 'day' && (!this._d24 || Date.now() - this._d24.at > 240000)) this._cmpDay();
-if ((this._sec || 'ring') === 'year' && this._c.year && this._seen && (!this._yl || Date.now() - this._yl > 3600e3)) this._year();
+if (this._c.year && this._seen && !document.hidden && (!this._yl || Date.now() - this._yl > 900000)) { const sec = this._sec || 'ring'; if (sec === 'year' || sec === 'tech' || sec === 'money') this._year(false); else if(sec==='details') this._year(true); }
 if ((this._sec || 'ring') === 'details' && this._seen) this._h24();
 }
-_loc() { const l = this._c && this._c.locale; if (l) return l; return LANG === 'en' ? 'en-GB' : 'de-DE'; }
+_loc() { const l = this._c && this._c.locale; if (l) { try { new Intl.NumberFormat(l); return l; } catch (_) {} } return (this.__lang || LANG) === 'en' ? 'en-GB' : 'de-DE'; }
 
 _lumColor(v) {
  if (!v) return null;
@@ -666,14 +687,19 @@ return {};
 static getConfigElement() { return document.createElement('powerloop-extra-card-editor'); }
 getConfigElement() { return document.createElement('powerloop-extra-card-editor'); }
 getCardSize() { const s = this._sec || 'ring'; return s === 'details' ? 12 : 10; }
-connectedCallback() { this._reducedSetup(); this._initThemeWatch(); this._autoTheme(true); this._obsAria(); this._fitMobile(); if (this._invalid) return; if ((this._sec || 'ring') === 'ring') this._start(); if (this._built) { this._reObserve(); this._plSegAttach(); } this._watchSeen(); }
-disconnectedCallback() { try { if (this._yTipDoc) { document.removeEventListener('pointerdown', this._yTipDoc, true); this._yTipDoc = null; } } catch (e) {} try { if (this._plSegs && this._plSegs.destroy) { this._plSegs.destroy(); this._plSegs = null; } } catch (e) {} this._run = false; cancelAnimationFrame(this._raf); clearTimeout(this._yt); clearTimeout(this._tTimer); this._tTimer = 0; if (this._vo) { try { this._vo.disconnect(); } catch (e) {} this._vo = null; } if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); if (this._cro) this._cro.disconnect(); if (this._kro) this._kro.disconnect(); if (this._pro) this._pro.disconnect(); try { if (this._ariaObs) { this._ariaObs.disconnect(); this._ariaObs = null; } } catch (e) {} try { if (this._thMo) { this._thMo.disconnect(); this._thMo = null; } this._thW = false; if (this._thMq && this._thMc) { if (this._thMq.removeEventListener) this._thMq.removeEventListener('change', this._thMc); else if (this._thMq.removeListener) this._thMq.removeListener(this._thMc); } if (this._vc) document.removeEventListener('visibilitychange', this._vc); } catch (e) {} try { this._fitRestore(); } catch (e) {} }
+connectedCallback() { this._reducedSetup(); this._initThemeWatch(); this._autoTheme(true); this._obsAria(); this._fitMobile(); if (this._invalid) return; if ((this._sec || 'ring') === 'ring') this._start(); if (this._built) { installTr(this); this._obsAria(); this._reObserve(); this._plSegAttach(); } this._watchSeen(); }
+disconnectedCallback() { try { if (this._yTipDoc) { document.removeEventListener('pointerdown', this._yTipDoc, true); this._yTipDoc = null; } } catch (e) {} try { if (this._plSegs && this._plSegs.destroy) { this._plSegs.destroy(); this._plSegs = null; } } catch (e) {} this._run = false; cancelAnimationFrame(this._raf); clearTimeout(this._yt); clearTimeout(this._tTimer); this._tTimer = 0; if (this._vo) { try { this._vo.disconnect(); } catch (e) {} this._vo = null; } if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); if (this._cro) this._cro.disconnect(); if (this._kro) this._kro.disconnect(); if (this._pro) this._pro.disconnect(); try { if (this._ariaObs) { this._ariaObs.disconnect(); this._ariaObs = null; } } catch (e) {} try { if (this._thMo) { this._thMo.disconnect(); this._thMo = null; } this._thW = false; if (this._thMq && this._thMc) { if (this._thMq.removeEventListener) this._thMq.removeEventListener('change', this._thMc); else if (this._thMq.removeListener) this._thMq.removeListener(this._thMc); } if (this._vc) document.removeEventListener('visibilitychange', this._vc); } catch (e) {} try { this._fitRestore(); } catch (e) {} this._tSeq = (this._tSeq || 0) + 1; this._tP = null; this._ySeq = (this._ySeq || 0) + 1; this._yearBusy = false;
+if (this.__tr) { try { this.__tr.disconnect(); } catch (_) {} this.__tr = null; }
+[[this._rmq,this._rmc],[this._fitMq,this._fitFn]].forEach(([mq,fn])=>{if(!mq||!fn)return;try{if(mq.removeEventListener)mq.removeEventListener('change',fn);else if(mq.removeListener)mq.removeListener(fn);}catch(_){}});
+this._rmq=this._rmc=this._fitMq=this._fitFn=this._vc=null; if(this._kAnimRaf) cancelAnimationFrame(this._kAnimRaf); this._kAnimRaf=0;
+Object.values(this._areaA||{}).forEach(a=>{if(a&&a.raf)cancelAnimationFrame(a.raf);}); this._areaA={}; }
 _autoMini() {
 if (this._autoTried || !this._h || !this._c) return;
 if (this._c._auto !== true) return;
 const keys = ['pv', 'pv_strings', 'load', 'grid', 'grid_import', 'grid_export', 'battery', 'battery_in', 'battery_out', 'soc', 'year', 'price', 'feed_in_price', 'devices', 'day', 'month'];
 for (let i = 0; i < keys.length; i++) if (this._c[keys[i]] !== undefined) return;
 this._autoTried = true;
+const autoConfig = this._c;
 this._h.callWS({ type: 'energy/get_prefs' }).then(prefs => {
 const src = (prefs && prefs.energy_sources) || [];
 const mini = {};
@@ -683,7 +709,7 @@ const grid = src.find(s => s.type === 'grid');
 if (grid && grid.stat_rate) mini.grid = grid.stat_rate;
 const batt = src.find(s => s.type === 'battery');
 if (batt && batt.stat_rate) mini.battery = batt.stat_rate;
-if (!Object.keys(mini).length) return;
+if (!Object.keys(mini).length || this._c !== autoConfig) return;
 this.setConfig(Object.assign({}, this._c, mini));
 }).catch(() => {});
 }
@@ -743,12 +769,13 @@ if (mode === 'month') return x >= 1000 ? this._f(this._rndMin(x / 1000, 0), 0) +
 return this._enMin(x);
 }
 _uW(v, u) {
- v = parseFloat(v); if (!isFinite(v)) return NaN;
+ v = finiteNumber(v); if (v === null) return NaN;
  u = String(u || 'W').trim();
  if (u === 'kW') return v * 1000;
  if (u === 'MW') return v * 1e6;
  if (u === 'mW') return v / 1000;
- return v;
+ if (u === 'W' || u === 'w') return v;
+ return NaN; // A non-power unit must not silently be interpreted as watts.
 }
 _rgba(c, a) {
 return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')';
@@ -824,8 +851,8 @@ const hcol = sec === 'cons' ? 'var(--pl-cons)' : sec === 'money' ? 'var(--pl-mon
 const htl = c.title || (sec === 'cons' ? 'Verbraucher' : sec === 'money' ? 'Kostenbilanz' : sec === 'year' ? 'Jahresvergleich' : sec === 'tech' ? 'Anlage' : 'Details');
 const hsb = c.subtitle || '';
 const hrt = sec === 'cons' ? '<div class="pn kbal" id="chdr"></div>' : sec === 'money' ? '<div class="pn kbal" id="kbal"></div>' : (sec === 'year' ? '<span class="ylab" id="yl"></span>' : (sec === 'tech' ? '<div class="pn kbal" id="thdr"></div>' : (sec === 'details' ? '<div class="pn kbal" id="dhdr"></div>' : '')));
-const HDR2 = '<div class="hdr"><div class="ttl"><i class="ic" style="color:' + hcol + '">' + hico + '</i><span>' + htl + '</span>' + (hsb ? '<b>' + hsb + '</b>' : '') + '</div><div class="r">' + hrt + '</div></div>';
-const HDR = '<div class="hdr">' + (c.title ? '<div class="ttl"><i class="ic">' + ICON.pv + '</i><span>' + c.title + '</span>' + (c.subtitle ? '<b>' + c.subtitle + '</b>' : '') + '</div>' : '') + '<div class="r"><div class="sun" id="sun">' + ICON.sun + '<span></span><b></b></div></div></div>';
+const HDR2 = '<div class="hdr"><div class="ttl"><i class="ic" style="color:' + hcol + '">' + hico + '</i><span>' + escapeHTML(htl) + '</span>' + (hsb ? '<b>' + escapeHTML(hsb) + '</b>' : '') + '</div><div class="r">' + hrt + '</div></div>';
+const HDR = '<div class="hdr">' + (c.title ? '<div class="ttl"><i class="ic">' + ICON.pv + '</i><span>' + escapeHTML(c.title) + '</span>' + (c.subtitle ? '<b>' + escapeHTML(c.subtitle) + '</b>' : '') + '</div>' : '') + '<div class="r"><div class="sun" id="sun">' + ICON.sun + '<span></span><b></b></div></div></div>';
 const RING = '<div class="hero">' + HDR + '<div class="rw" id="rw"><canvas id="cv" aria-hidden="true"></canvas><svg class="arcs" id="arcs" aria-hidden="true" focusable="false"></svg><div class="ctr"><div class="big" id="big"></div><div class="lbl" id="lbl"></div></div><div class="ov pv off" id="li1"><i class="ic">' + ICON.pv + '</i><b id="lv1"></b></div><div class="ov gr off" id="li2"><i class="ic">' + ICON.gr + '</i><b id="lv2"></b></div><div class="ov ba off" id="li3"><i class="ic">' + ICON.ba + '<span id="bbt">' + ICON.bo + '</span></i><b id="lv3"></b></div>' +
 '<div class="kc k4"><div class="tl" id="k4l">PV</div><div class="kbv" id="k4"></div></div>' +
 '<div class="kc k3"><div class="tl" id="k3l">BATTERIE</div><div class="kbv" id="k3"></div></div>' +
@@ -891,6 +918,7 @@ const DET = '<div class="ptabwrap pv" id="ptw"><div class="segwrap psegwrap"><di
 '<div class="cg"><div class="cl">LADEMODUS</div><div class="mp2" id="alg"></div></div>' +
 '<div class="cg"><div class="cl">BACKUP-MODUS</div><div class="mp2" id="bkp"></div></div>' +
 '</div>' +
+'<div class="chartbox"><canvas id="h24b" tabindex="0" role="img"></canvas><div class="sr"></div></div>' +
 '</div>' +
 '</div></div>';
 const TEC = '<div class="tcard"><div class="segwrap tsegwrap"><div class="seg" id="tseg">' +
@@ -982,7 +1010,7 @@ R.querySelectorAll('.ptab>.pan').forEach(p => { const on = p.dataset.p === this.
 const ptwEl = R.getElementById('ptw'); if (ptwEl) { const cl = 'ptabwrap ' + this._ptab; if (ptwEl.className !== cl) ptwEl.className = cl; }
 if (this.dataset && this.dataset.tint !== this._ptab) this.dataset.tint = this._ptab;
 this._ui();
-const chId = this._ptab === 'all' ? 'h24' : this._ptab === 'pv' ? 'h24s' : this._ptab === 'nz' ? 'h24n' : null;
+const chId = this._ptab === 'all' ? 'h24' : this._ptab === 'pv' ? 'h24s' : this._ptab === 'nz' ? 'h24n' : this._ptab === 'ba' ? 'h24b' : null;
 if (chId) requestAnimationFrame(() => this._areaAnimate(chId));
 }));
 R.querySelectorAll('#tseg button').forEach(b => b.addEventListener('click', () => {
@@ -1062,82 +1090,124 @@ if (this._d) this._ui();
 }
 _plSegAttach() { try { if (this._plSegs && this._plSegs.destroy) this._plSegs.destroy(); this._plSegs = plAttachSegs(this.shadowRoot, this); } catch (e) {} }
 _read() {
-const c = this._c, n = e => { if (typeof e === 'number') return e; const s = e && this._h.states[e]; const v = s ? parseFloat(s.state) : NaN; return isNaN(v) ? 0 : v; };
+const c = this._c, states = this._h.states;
+const raw = e => typeof e === 'number' ? finiteNumber(e) : finiteNumber(e && states[e] && states[e].state);
+const configured = e => e !== null && e !== undefined && e !== '';
+const n = e => raw(e) ?? 0;
+const power = e => { const v = raw(e); if (v === null) return null; if (typeof e === 'number') return v; const st = states[e]; const w = this._uW(v, st && st.attributes && st.attributes.unit_of_measurement); return Number.isFinite(w) ? w : null; };
+const capacityW = e => {
+ const v = raw(e); if(v===null)return null;
+ const u = String(states[e] && states[e].attributes && states[e].attributes.unit_of_measurement || '').trim();
+ const scale = {'':1,W:1,Wp:1,w:1,kW:1000,kWp:1000,MW:1e6,MWp:1e6};
+ return Object.prototype.hasOwnProperty.call(scale,u)?v*scale[u]:null;
+};
 const ovNum = e => {
-if (typeof e === 'number') return isFinite(e) ? e : null;
-if (Array.isArray(e)) { let t = 0, ok = false; for (const x of e) { const v = ovNum(x); if (v !== null) { t += v; ok = true; } } return ok ? t : null; }
-if (typeof e === 'string' && e) { const s = this._h.states[e]; if (s) { const v = parseFloat(s.state); if (isFinite(v)) return v * this._escale(e); } }
-return null;
+ if (Array.isArray(e)) { const vals = e.map(ovNum); return vals.length && vals.every(v => v !== null) ? sum(vals) : null; }
+ const v = raw(e); if (v === null) return null;
+ const result = typeof e === 'number' ? v : v * this._escale(e);
+ return Number.isFinite(result) ? result : null;
 };
 const mergeOv = (ov, auto) => {
-const out = {}, keys = ['pv', 'grid', 'feed', 'load', 'batt_charge', 'batt_discharge'];
-const autoKeys = keys.concat(['pvDirect', 'gridDirect', 'gridCharge', 'pvCharge']);
-if (auto) autoKeys.forEach(k => { if (isFinite(auto[k])) out[k] = auto[k]; });
-const used = {};
-if (ov && typeof ov === 'object') keys.forEach(k => { if (ov[k] === undefined || ov[k] === null || ov[k] === '') return; const v = ovNum(ov[k]); if (v !== null) { out[k] = v; used[k] = true; } });
-if (used.pv || used.feed || used.batt_charge) { delete out.pvDirect; delete out.gridDirect; delete out.pvCharge; delete out.gridCharge; }
-else if (used.grid) delete out.gridDirect;
-if (!(out.pv > 0) && auto && auto.pv > 0) out.pv = auto.pv;
-const surplus = o => Math.max(0, (o.pv || 0) - (o.feed || 0) - (o.batt_charge || 0));
-if (auto && surplus(out) <= 0.05 && surplus(auto) > 0.05) {
-out.pv = auto.pv || 0; out.feed = auto.feed || 0; out.batt_charge = auto.batt_charge || 0;
-['pvDirect', 'gridDirect', 'gridCharge', 'pvCharge'].forEach(k => { if (isFinite(auto[k])) out[k] = auto[k]; else delete out[k]; });
-}
-return out;
+ const out = {}, keys = ['pv', 'grid', 'feed', 'load', 'batt_charge', 'batt_discharge'];
+ const autoKeys = keys.concat(['pvDirect', 'gridDirect', 'gridCharge', 'pvCharge']);
+ if (auto) autoKeys.forEach(k => { if (Number.isFinite(auto[k])) out[k] = auto[k]; });
+ let invalidateSplit = false;
+ if (ov && typeof ov === 'object') keys.forEach(k => {
+  const v = ovNum(ov[k]); if (v === null) return;
+  if (k !== 'load' && (!Number.isFinite(out[k]) || Math.abs(v - out[k]) > Math.max(0.5, Math.abs(v) * 0.05))) invalidateSplit = true;
+  out[k] = v; // A valid zero is still a measurement, not a missing value.
+ });
+ if (invalidateSplit) ['pvDirect', 'gridDirect', 'pvCharge', 'gridCharge'].forEach(k => delete out[k]);
+ return out;
 };
-const d = mergeOv(c.day, this._dmd), m = mergeOv(c.month, this._dmm);
-const pv = (c.pv && this._h.states[c.pv]) ? n(c.pv) : (c.pv_strings || []).reduce((a, s) => a + n(s && s.entity), 0);
-const bp = c.battery ? n(c.battery) : (n(c.battery_out) - n(c.battery_in));
-const C = Math.max(0, -bp), D = Math.max(0, bp);
-let L = n(c.load);
-let B = n(c.grid_import), E = n(c.grid_export);
-if (!c.grid_import && !c.grid_export) { const gn = c.grid ? n(c.grid) : (c.load ? (L - pv - bp) : 0); if (gn >= 0) { B = gn; E = 0; } else { B = 0; E = -gn; } }
-if (!c.load) L = Math.max(0, pv + B - E + D - C);
-const tw = x => x < 20 ? 0 : x, tk = x => x < 0.05 ? 0 : x;
-const live = [tw(Math.max(0, pv - E - C)), tw(D), tw(B)];
-const Lc = live[0] + live[1] + live[2];
+const d = mergeOv(Object.assign({ batt_charge: c.battery_charge }, c.day), this._dmd), m = mergeOv(c.month, this._dmm);
+const missingLive = [];
+const need = (e, label) => { if (e == null || e === '') return 0; const w = power(e); if (w === null) { missingLive.push(label); return 0; } return w; };
+const stringIds = (c.pv_strings || []).map(x => typeof x === 'string' ? x : x && x.entity).filter(Boolean);
+const stringPowers = stringIds.map(power);
+let pv = configured(c.pv) ? power(c.pv) : null;
+if (pv === null && stringPowers.length && stringPowers.every(v => v !== null)) pv = sum(stringPowers);
+if (pv === null) { if (configured(c.pv) || stringIds.length) missingLive.push('pv'); pv = 0; }
+pv = Math.max(0, pv);
+const hasSignedBatt = configured(c.battery);
+const bSigned = hasSignedBatt ? need(c.battery, 'battery') : 0;
+const C = hasSignedBatt ? Math.max(0, -bSigned) : Math.max(0, need(c.battery_in, 'battery_in'));
+const D = hasSignedBatt ? Math.max(0, bSigned) : Math.max(0, need(c.battery_out, 'battery_out'));
+const bp = D - C;
+const measuredLoad = c.load != null && c.load !== '' ? power(c.load) : null;
+if (c.load != null && c.load !== '' && measuredLoad === null) missingLive.push('load');
+let B, E;
+if (c.grid != null && c.grid !== '') {
+ const gn = need(c.grid, 'grid'); B = Math.max(0, gn); E = Math.max(0, -gn);
+} else {
+ B = Math.max(0, need(c.grid_import, 'grid_import')); E = Math.max(0, need(c.grid_export, 'grid_export'));
+ if (!configured(c.grid_import) && !configured(c.grid_export) && measuredLoad !== null) { const gn = measuredLoad - pv - bp; B = Math.max(0, gn); E = Math.max(0, -gn); }
+}
+const liveFlow = allocateLoad(pv, B, E, C, D);
+const live = [liveFlow.pv, liveFlow.battery, liveFlow.grid];
+const L = measuredLoad === null ? sum(live) : Math.max(0, measuredLoad), Lc = L;
 const Ld = n(d.load), Dd = n(d.batt_discharge), Bd = n(d.grid), Fd = n(d.feed);
-const dPvSeg = isFinite(d.pvDirect) ? d.pvDirect : Math.max(0, n(d.pv) - Fd - (n(c.battery_charge) || n(d.batt_charge)));
-const day = [tk(dPvSeg), tk(Dd), tk(isFinite(d.gridDirect) ? d.gridDirect : Bd)];
+const dChg = n(d.batt_charge), dDis = Dd;
+const dFlow = allocateLoad(n(d.pv), Bd, Fd, dChg, Dd, d.pvCharge);
+const day = [dFlow.pv, dFlow.battery, dFlow.grid];
 const mPv = n(m.pv), mG = n(m.grid), mF = n(m.feed), mL = n(m.load), mChg = n(m.batt_charge), mDis = n(m.batt_discharge);
-const mPvSeg = isFinite(m.pvDirect) ? m.pvDirect : Math.max(0, mPv - mF - mChg);
-const month = [tk(mPvSeg), tk(mDis), tk(isFinite(m.gridDirect) ? m.gridDirect : mG)];
+const mFlow = allocateLoad(mPv, mG, mF, mChg, mDis, m.pvCharge);
+const month = [mFlow.pv, mFlow.battery, mFlow.grid];
 const Yv = this._Y, ytd = k => (Yv && Yv[k] ? Yv[k].ytd : 0);
 const yPv = ytd('pv'), yBuy = ytd('buy'), ySell = ytd('sell'), yLoad = ytd('load'), yChg = Yv ? (Yv.__chg || 0) : 0, yDis = Yv ? (Yv.__dis || 0) : 0;
-const year = [tk(Math.max(0, yPv - ySell - yChg)), tk(yDis), tk(yBuy)];
-const pr = n(c.price), fv = n(c.feed_in_price);
+const yFlow = Yv && Yv.__flow ? Yv.__flow : allocateLoad(yPv, yBuy, ySell, yChg, yDis);
+const year = [yFlow.pv, yFlow.battery, yFlow.grid];
+const periodHasData = (o, config) => ['pv', 'grid', 'load'].some(k => Number.isFinite(o[k])) &&
+ ['pv','grid','feed','load','batt_charge','batt_discharge'].every(k => !configured(config && config[k]) || Number.isFinite(o[k]));
+const pvKnown = (configured(c.pv) || stringIds.length > 0) && !missingLive.includes('pv');
+const batteryConfigured = hasSignedBatt || configured(c.battery_in) || configured(c.battery_out);
+const batteryKnown = batteryConfigured && !missingLive.some(k => k.startsWith('battery'));
+const gridConfigured = configured(c.grid) || configured(c.grid_import) || configured(c.grid_export);
+const gridKnown = (gridConfigured && !missingLive.some(k => k.startsWith('grid'))) || (!gridConfigured && measuredLoad !== null && pvKnown && (!batteryConfigured || batteryKnown));
+const loadKnown = measuredLoad !== null || (missingLive.length === 0 && (pvKnown || gridKnown));
+const available = { live: missingLive.length === 0 && loadKnown, day: periodHasData(d, Object.assign({ batt_charge: c.battery_charge }, c.day)), month: periodHasData(m, c.month), year: !!Yv && !!Yv.__hasCurrent, gesamt: !!Yv && (Yv.__hasTotal === true) };
+const periodLoad = { day: Number.isFinite(d.load) ? Math.max(0, d.load) : sum(day), month: Number.isFinite(m.load) ? Math.max(0, m.load) : sum(month), year: Yv && Yv.__hasCurrent ? Math.max(0, yLoad) : sum(year) };
+const ycfg = c.year || {};
+const yearMeter = (k) => ({pv:!!(Array.isArray(ycfg.pv)?ycfg.pv.filter(Boolean).length:ycfg.pv),grid:!!ycfg.buy,feed:!!ycfg.sell,batt_charge:!!ycfg.charge,batt_discharge:!!ycfg.discharge}[k]);
+const periodKnown = (o, ov, k) => Number.isFinite(o[k]) && (ovNum(ov && ov[k]) !== null || yearMeter(k));
+const dayOv = Object.assign({batt_charge:c.battery_charge},c.day);
+const known = (o,ov) => {
+ const grd=periodKnown(o,ov,'grid'),fee=periodKnown(o,ov,'feed'),pv=periodKnown(o,ov,'pv');
+ const battNeeded=batteryConfigured||ycfg.charge||ycfg.discharge||configured(ov&&ov.batt_charge)||configured(ov&&ov.batt_discharge);
+ const battOk=!battNeeded||(periodKnown(o,ov,'batt_charge')&&periodKnown(o,ov,'batt_discharge'));
+ const load=ovNum(ov&&ov.load)!==null||(pv&&grd&&fee&&battOk);
+ return {grd,fee,sav:grd&&load,pv,load,charge:periodKnown(o,ov,'batt_charge'),discharge:periodKnown(o,ov,'batt_discharge')};
+};
+const completeYear = (coverage) => ({grd:coverage&&!!ycfg.buy,fee:coverage&&!!ycfg.sell,sav:coverage&&!!ycfg.buy&&yearMeter('pv')&&!!ycfg.sell&&(!batteryConfigured||(!!ycfg.charge&&!!ycfg.discharge))});
+const moneyKnown={live:{grd:gridKnown,fee:gridKnown,sav:loadKnown&&gridKnown},day:known(d,dayOv),month:known(m,c.month),year:completeYear(available.year),gesamt:completeYear(available.gesamt)};
+
+const pr0 = this._moneyPrice(c.price), fv0 = this._moneyPrice(c.feed_in_price);
+const pr = pr0 === null ? 0 : pr0, fv = fv0 === null ? 0 : fv0;
 this._pmax = Math.max(this._pmax || 0, pv);
 this._mp = Math.max(1, c.max_power || n(c.pv_capacity_entity) || this._pmax || 1000);
 const ySum = k => { const Q = this._Y; if (!Q || !Q[k]) return 0; const q = Q[k]; let t = 0; for (let i = 0; i < 12; i++) t += q.m2[i] || 0; Object.keys(q.yr).forEach(y => { const a = q.yr[y].m; for (let i = 0; i < 12; i++) t += a[i] || 0; }); return t; };
-const dChg = n(c.battery_charge) || n(d.batt_charge);
-const dDis = n(d.batt_discharge);
-const savedE = (pvV, feedV, chgV, disV, gcV) => {
-if (!isFinite(gcV)) return Math.max(0, pvV - feedV - chgV + disV);
-const g = Math.min(chgV, Math.max(0, gcV));
-return Math.max(0, pvV - feedV - chgV + g + Math.max(0, disV - g));
-};
-const svNowW = Math.max(0, pv - E - C + D), svDayE = savedE(n(d.pv), Fd, dChg, dDis, d.gridCharge);
-const svMonE = savedE(mPv, mF, mChg, mDis, m.gridCharge), svYearE = Math.max(0, yPv - ySell - yChg + yDis);
-const svTotE = Math.max(0, ySum('pv') - ySum('sell') - ySum('charge') + ySum('discharge'));
+// Net avoided grid purchase versus measured household load. Grid charging
+// is an expense, not solar savings. Historic costs at today's tariff are estimates.
+const netSaving = (load, buy) => Math.max(0, load - Math.max(0,buy));
+const svNowW = netSaving(L, B), svDayE = netSaving(periodLoad.day, Bd);
+const svMonE = netSaving(periodLoad.month, mG), svYearE = netSaving(periodLoad.year, yBuy);
+const svTotE = netSaving(ySum('load'), ySum('buy'));
 const feTotE = ySum('sell'), buyTotE = ySum('buy');
 const svNow = svNowW / 1000 * pr, svDay = svDayE * pr;
 const svMon = svMonE * pr, svYear = svYearE * pr;
 const svTot = svTotE * pr;
 const feNow = Math.max(0, E) / 1000 * fv, feDay = Fd * fv, feMon = mF * fv, feYear = ySell * fv, feTot = feTotE * fv;
-this._d = { pv, L, Lc, B, E, C, D, live, day, month, year, Ld, Dd, Bd, Fd, price: pr, fv: fv, hasPrice: pr > 0, hasFeed: fv > 0, aut: n(c.autarky), self: n(c.self_consumption), mL, mG, mF, mPv, mChg, mDis, yPv, yBuy, ySell, yChg, yLoad, yDis, soc: n(c.soc), pvDay: n(d.pv),
-bChg: n(c.battery_charge), bDis: n(c.battery_discharge), bbs: n(c.backup_soc), bsf: n(c.safety_soc),
+this._d = { pv, L, Lc, B, E, C, D, live, day, month, year, Ld, Dd, Bd, Fd, price: pr, fv: fv, hasPrice: pr0 !== null, hasFeed: fv0 !== null, available, moneyKnown, periodLoad, missingLive, pvKnown, batteryKnown, gridKnown, loadKnown, periodKnown: {day:d,month:m}, socAvailable: raw(c.soc) !== null, aut: n(c.autarky), self: n(c.self_consumption), mL, mG, mF, mPv, mChg, mDis, yPv, yBuy, ySell, yChg, yLoad, yDis, soc: n(c.soc), pvDay: n(d.pv),
+bChg: ovNum(c.battery_charge) ?? dChg, bDis: ovNum(c.battery_discharge) ?? dDis, bbs: n(c.backup_soc), bsf: n(c.safety_soc),
 svTot: svTot, svNow: svNow, svDay: svDay, svMon: svMon, svYear: svYear,
 feTot: feTot, feNow: feNow, feDay: feDay, feMon: feMon, feYear: feYear,
 svNowW: svNowW, svDayE: svDayE, svMonE: svMonE, svYearE: svYearE, svTotE: svTotE, feTotE: feTotE, buyTotE: buyTotE,
 bChgDay: dChg, bDisDay: dDis, bChgMon: mChg, bDisMon: mDis, bChgYear: yChg, bDisYear: yDis,
-bStat: (this._h.states[c.battery_status] || {}).state || '', pvCap: n(c.pv_capacity_entity), bCap: n(c.battery_capacity_entity), invCap: n(c.inverter_power_entity),
+bStat: (this._h.states[c.battery_status] || {}).state || '', pvCap: capacityW(c.pv_capacity_entity) ?? 0, bCap: (ovNum(c.battery_capacity_entity) ?? 0) * (typeof c.battery_capacity_entity==='number' || (states[c.battery_capacity_entity] && !states[c.battery_capacity_entity].attributes?.unit_of_measurement) ? 1 : 1000), invCap: capacityW(c.inverter_power_entity) ?? 0,
 algSt: this._h.states[c.charge_mode] || {}, bkpSt: this._h.states[c.backup_mode] || {}, win: (this._h.states[c.winter_mode] || {}).state || '',
-str: (c.pv_strings || []).map(s => n(s.entity)) };
+str: (c.pv_strings||[]).map(x => power(typeof x==='string'?x:x&&x.entity)) };
 const src = { live, day, month, year }, arr = src[this._mode] || day, tot = arr.reduce((a, b) => a + b, 0);
-this._tot = tot; this._tgt = tot > 0 ? arr.map(x => x / tot) : [0, 0, 0];
-const pt = this._pt;
-if (pt) for (let i = 0; i < 3; i++) if (Math.abs(this._tgt[i] - pt[i]) > 0.12) this._fov(i);
-this._pt = this._tgt.slice();
+this._tot = available[this._mode] ? tot : 0; this._tgt = this._tot > 0 ? arr.map(x => x / tot) : [0, 0, 0];
 this._inten = Math.min(1, Math.max(0, (L - 500) / 3500));
 }
 _ui() {
@@ -1152,11 +1222,10 @@ const sg = a => a[0] + a[1] + a[2];
 const q = evu(mode === 'month' ? sg(d.month) : (mode === 'year' ? sg(d.year) : sg(d.day)));
 set('big', q.n); set('lbl', q.u);
 }
-const pvUse = Math.max(0, d.pv - d.E - d.C), gIn = Math.max(0, d.B);
+const pvUse = d.live[0], gIn = d.live[2];
 const dim = (id, on) => { const e = R.getElementById(id); if (e) e.classList.toggle('off', !on); };
-const L3 = mode === 'month' ? [Math.max(0, d.mPv - d.mF - d.mChg), d.mG, d.mDis]
-: mode === 'year' ? [Math.max(0, d.yPv - d.ySell - d.yChg), d.yBuy, d.yDis]
-: [Math.max(0, d.pvDay - d.Fd - d.bChg), d.Bd, d.Dd];
+const breakdown = (d[mode] || d.day);
+const L3 = [breakdown[0], breakdown[2], breakdown[1]];
 const lr = (a, t) => { const fl = a.map(v => Math.floor(v)), o = fl.slice();
 const ord = a.map((v, i) => [v - fl[i], i]).sort((p, q) => q[0] - p[0]);
 for (let i = 0; i < t - fl[0] - fl[1] - fl[2] && i < 3; i++) o[ord[i][1]]++;
@@ -1180,7 +1249,7 @@ set('lv2', lv(1)); dim('li2', L3[1] >= 0.05);
 const socV = Math.min(100, Math.max(0, d.soc || 0));
 const chg = live && d.C > 40, dis = live && d.D > 40;
 const bbt = R.getElementById('bbt'); if (bbt) bbt.style.opacity = chg ? '1' : '0';
-set('k3', f(socV, 0) + '<small>%</small>');
+set('k3', d.socAvailable ? f(socV, 0) + '<small>%</small>' : '\u2013');
 const k3e = R.getElementById('k3'); if (k3e) k3e.style.color = this._pcol(socV);
 set('k3l', 'BATTERIE' + (chg ? '<span class="kbolt">' + ICON.bo + '</span>' : ''));
 const bEl = R.getElementById('li3');
@@ -1201,14 +1270,14 @@ set('lv3', this._enMode(bDisE, mode));
 dim('li3', this._bShow);
 }
 set('allSt', 'JETZT');
-set('a1', this._pw(Math.max(0, d.pv))); set('a1s', d.pv > 20 ? 'Erzeugt' : 'Ruht');
+set('a1', d.pvKnown ? this._pw(Math.max(0, d.pv)) : '\u2013'); set('a1s', d.pvKnown ? (d.pv > 20 ? 'Erzeugt' : 'Ruht') : '');
 const nIn = Math.max(0, d.B), nOut = Math.max(0, d.E);
-set('a3', this._pw(nIn > 20 ? nIn : (nOut > 20 ? nOut : 0)));
-set('a3s', nIn > 20 ? 'Bezug' : (nOut > 20 ? 'Einspeisung' : 'Ausgeglichen'));
+set('a3', d.gridKnown ? this._pw(nIn > 20 ? nIn : (nOut > 20 ? nOut : 0)) : '\u2013');
+set('a3s', d.gridKnown ? (nIn > 20 ? 'Bezug' : (nOut > 20 ? 'Einspeisung' : 'Ausgeglichen')) : '');
 const bAct = d.C > 40 ? d.C : (d.D > 40 ? d.D : 0);
-set('a5l', 'BATTERIE (' + f(socV, 0) + '%)');
-set('a5', this._pw(bAct)); set('a5s', d.C > 40 ? 'Lädt' : (d.D > 40 ? 'Entlädt' : 'Ruht'));
-set('a7', this._pw(d.Lc));
+set('a5l', 'BATTERIE' + (d.socAvailable ? ' (' + f(socV, 0) + '%)' : ''));
+set('a5', d.batteryKnown ? this._pw(bAct) : '\u2013'); set('a5s', d.batteryKnown ? (d.C > 40 ? 'Lädt' : (d.D > 40 ? 'Entlädt' : 'Ruht')) : '');
+set('a7', d.loadKnown ? this._pw(d.Lc) : '\u2013');
 const kq = (id, v) => {
 set(id, f(v, 0) + '<small>%</small>');
 const e = R.getElementById(id); if (e) e.style.color = this._pcol(v);
@@ -1223,16 +1292,16 @@ set('k4', live ? this._pw(pvE) : (mode === 'year' ? f(pvE / 1000, 2) + '<small>M
 const k4e = R.getElementById('k4'); if (k4e) k4e.style.color = 'var(--pl-pv)';
 let aut = d.aut, slf = d.self;
 if (live) {
-aut = d.Lc > 30 ? Math.min(100, Math.max(0, (d.Lc - Math.max(0, d.B)) / d.Lc * 100)) : 0;
+aut = sum(d.live) > 0 ? Math.min(100, Math.max(0, (d.live[0]+d.live[1])/sum(d.live)*100)) : 0;
 slf = d.pv > 20 ? Math.min(100, Math.max(0, (d.pv - Math.max(0, d.E)) / d.pv * 100)) : 0;
 }
-else if (mode === 'month') { const sM = d.month[0] + d.month[1] + d.month[2]; aut = sM > 0 ? Math.max(0, (sM - d.mG) / sM * 100) : 0; slf = d.mPv > 0 ? Math.max(0, (d.mPv - d.mF) / d.mPv * 100) : 0; }
-else if (mode === 'year') { const sY = d.year[0] + d.year[1] + d.year[2]; aut = sY > 0 ? Math.max(0, (sY - d.yBuy) / sY * 100) : 0; slf = d.yPv > 0 ? Math.max(0, (d.yPv - d.ySell) / d.yPv * 100) : 0; }
-else { const sD = d.day[0] + d.day[1] + d.day[2]; aut = sD > 0 ? Math.max(0, (sD - d.Bd) / sD * 100) : 0; slf = d.pvDay > 0 ? Math.max(0, (d.pvDay - d.Fd) / d.pvDay * 100) : 0; }
+else if (mode === 'month') { const sM = d.month[0] + d.month[1] + d.month[2]; aut = sM > 0 ? Math.max(0, (sM - d.month[2]) / sM * 100) : 0; slf = d.mPv > 0 ? Math.max(0, (d.mPv - d.mF) / d.mPv * 100) : 0; }
+else if (mode === 'year') { const sY = d.year[0] + d.year[1] + d.year[2]; aut = sY > 0 ? Math.max(0, (sY - d.year[2]) / sY * 100) : 0; slf = d.yPv > 0 ? Math.max(0, (d.yPv - d.ySell) / d.yPv * 100) : 0; }
+else { const sD = d.day[0] + d.day[1] + d.day[2]; aut = sD > 0 ? Math.max(0, (sD - d.day[2]) / sD * 100) : 0; slf = d.pvDay > 0 ? Math.max(0, (d.pvDay - d.Fd) / d.pvDay * 100) : 0; }
 kq('k1', aut); kq('k2', slf); this._kp = { aut, slf };
 let top = null, tv = 0; (c.devices || []).forEach(x => { const s = this._h.states[x.entity], v = s ? this._uW(s.state, s.attributes && s.attributes.unit_of_measurement) : NaN; if (!isNaN(v) && v > tv) { tv = v; top = x; } });
 const k5n = top && tv > 5 ? (top.name || 'Sonstiges') : ''; if (this._k5n !== k5n) { this._k5n = k5n; this._k5d = true; }
-set('k5', top && tv > 5 ? this._pw(tv) : '\u2013'); set('k5s', top && tv > 5 ? (top.name || 'Sonstiges') : '&nbsp;');
+set('k5', top && tv > 5 ? this._pw(tv) : '\u2013'); set('k5s', top && tv > 5 ? escapeHTML(top.name || 'Sonstiges') : '&nbsp;');
 const sdSv = live ? d.svNow : (mode === 'month' ? d.svMon : (mode === 'year' ? d.svYear : d.svDay));
 const sdCost = live ? Math.max(0, d.B) / 1000 * d.price : (mode === 'month' ? d.mG * d.price : (mode === 'year' ? d.yBuy * d.price : d.Bd * d.price));
 const sdFee = live ? Math.max(0, d.E) / 1000 * d.fv : (mode === 'month' ? d.feMon : (mode === 'year' ? d.feYear : d.feDay));
@@ -1270,38 +1339,38 @@ if (this._nlz !== (live ? 'l' : 'n')) { this._nlz = live ? 'l' : 'n'; }
 } catch (e) { }
 const maxP = this._mp || 1000;
 const pvP = Math.max(0, d.pv), nzI = Math.max(0, d.B), nzE = Math.max(0, d.E), nzV = Math.max(nzI, nzE);
-set('pvBig', this._pw(pvP)); set('pvSt', pvP >= 20 ? 'Erzeugt' : 'Ruht');
+set('pvBig', d.pvKnown ? this._pw(pvP) : '\u2013'); set('pvSt', d.pvKnown ? (pvP >= 20 ? 'Erzeugt' : 'Ruht') : '');
 const pvCap = d.pvCap || 0;
 set('pvSub', pvCap > 0 ? 'von ' + f(pvCap / 1000, 1) + ' kWp' : '');
-set('pvD', this._en(d.pvDay)); 
+set('pvD', d.moneyKnown.day.pv ? this._en(d.pvDay) : '\u2013');
 const strs = c.pv_strings || [];
 for (let i = 0; i < 3; i++) {
 const w = R.getElementById('psw' + (i + 1)); if (!w) continue;
 if (i >= strs.length) { w.style.display = 'none'; continue; }
 w.style.display = '';
-set('ps' + (i + 1) + 'l', (strs[i].name || ('String ' + (i + 1))).toUpperCase());
-set('ps' + (i + 1), this._pw(Math.max(0, d.str[i] || 0)));
+set('ps' + (i + 1) + 'l', escapeHTML(String((strs[i] && strs[i].name) || ('String ' + (i + 1))).toUpperCase()));
+set('ps' + (i + 1), Number.isFinite(d.str[i]) ? this._pw(Math.max(0,d.str[i])) : '\u2013');
 }
 const nzDir = nzI > 20 ? 'Bezug' : (nzE > 20 ? 'Einspeisung' : 'Ausgeglichen');
-set('nzBig', this._pw(nzV)); set('nzSt', nzDir); set('nzSub', 'von ' + f(maxP / 1000, 1) + ' kW');
-set('nzD', this._en(d.Bd, 1));
-set('nzF', this._en(d.Fd, 1));
-set('nzC', f(d.Bd * d.price, 2) + '<small>\u20ac</small>');
-set('nzE', f(d.feDay, 2) + '<small>\u20ac</small>');
+set('nzBig', d.gridKnown ? this._pw(nzV) : '\u2013'); set('nzSt', d.gridKnown ? nzDir : ''); set('nzSub', 'von ' + f(maxP / 1000, 1) + ' kW');
+set('nzD', d.moneyKnown.day.grd ? this._en(d.Bd, 1) : '\u2013');
+set('nzF', d.moneyKnown.day.fee ? this._en(d.Fd, 1) : '\u2013');
+set('nzC', d.moneyKnown.day.grd && d.hasPrice ? f(d.Bd * d.price, 2) + '<small>\u20ac</small>' : '\u2013');
+set('nzE', d.moneyKnown.day.fee && d.hasFeed ? f(d.feDay, 2) + '<small>\u20ac</small>' : '\u2013');
 const bsoc = Math.min(100, Math.max(0, d.soc || 0));
-set('bst', (d.bStat || '\u2013').replace(/(\d)\.(\d)/g, '$1,$2'));
-set('bsoc2', f(bsoc, 0) + '<small>%</small>');
+set('bst', escapeHTML((d.bStat || '\u2013').replace(/(\d)\.(\d)/g, '$1,$2')));
+set('bsoc2', d.socAvailable ? f(bsoc, 0) + '<small>%</small>' : '\u2013');
 const capWh = d.bCap > 0 ? d.bCap : (+c.battery_capacity || 0) * 1000, capK = capWh / 1000;
-const etaC = this._etaClock(this._battEta(bsoc, d.C > 40 ? d.C : (d.D > 40 ? -d.D : 0)));
+const etaC = d.socAvailable && d.batteryKnown ? this._etaClock(this._battEta(bsoc, d.C > 40 ? d.C : (d.D > 40 ? -d.D : 0))) : null;
 set('bcapv', etaC ? 'bis ' + etaC : (capWh > 0 ? 'von ' + f(capK, 1) + ' kWh' : ''));
-set('bstored', capWh > 0 ? f(capK * bsoc / 100, 1) + '<small>kWh</small>' : '\u2013');
-set('bpow', this._pw(d.C > 40 ? d.C : (d.D > 40 ? d.D : 0)));
-set('bchg', this._en(d.bChg)); set('bdis', this._en(d.bDis));
+set('bstored', capWh > 0 && d.socAvailable ? f(capK * bsoc / 100, 1) + '<small>kWh</small>' : '\u2013');
+set('bpow', d.batteryKnown ? this._pw(d.C > 40 ? d.C : (d.D > 40 ? d.D : 0)) : '\u2013');
+set('bchg', d.moneyKnown.day.charge ? this._en(d.bChg) : '\u2013'); set('bdis', d.moneyKnown.day.discharge || finiteNumber(this._h.states[c.battery_discharge]?.state)!==null ? this._en(d.bDis) : '\u2013');
 const dah = this._ptab || 'all';
 const dh = R.getElementById('dhdr');
 if (dh) {
-if (dah === 'ba') dh.innerHTML = f(bsoc, 0) + '<small>%</small>';
-else { const pw = dah === 'pv' ? Math.max(0, d.pv) : (dah === 'nz' ? Math.max(0, d.B, d.E) : d.Lc); dh.innerHTML = this._pw(pw); }
+if (dah === 'ba') dh.innerHTML = d.socAvailable ? f(bsoc, 0) + '<small>%</small>' : '\u2013';
+else { const pw = dah === 'pv' ? Math.max(0, d.pv) : (dah === 'nz' ? Math.max(0, d.B, d.E) : d.Lc); const ok=dah==='pv'?d.pvKnown:dah==='nz'?d.gridKnown:d.loadKnown; dh.innerHTML = ok ? this._pw(pw) : '\u2013'; }
 }
 const ao = d.algSt && d.algSt.attributes ? d.algSt.attributes.options : null;
 const bo = d.bkpSt && d.bkpSt.attributes ? d.bkpSt.attributes.options : null;
@@ -1313,14 +1382,36 @@ if (sec0 === 'ring') { if (this._k5d) { this._k5d = false; if (this._satFn) this
  sm.textContent = T(({ live: 'Live', day: 'Tag', month: 'Monat', year: 'Jahr' }[mode] || mode)) + ': ' + pr.concat(extra).join(', ') + '.'; } }
 this._uiSun(R);
 }
+_moneyPrice(ref) {
+if (typeof ref === 'number') return Number.isFinite(ref) ? ref : null;
+if (typeof ref !== 'string' || !ref.trim()) return null;
+const s = this._h && this._h.states && this._h.states[ref];
+const v = s ? s.state : ref;
+if (v == null || String(v).trim() === '') return null;
+const p = Number(v); if (!Number.isFinite(p)) return null;
+const u = String(s && s.attributes && s.attributes.unit_of_measurement || '').toLowerCase().replace(/\s/g, '');
+if (!u || /^(€|eur)\/kwh$/.test(u)) return p;
+if (/^(ct|c|¢|cent|eurct|eurocent)\/kwh$/.test(u)) return p / 100;
+if (/^(€|eur)\/mwh$/.test(u)) return p / 1000;
+if (/^(€|eur)\/wh$/.test(u)) return p * 1000;
+return null;
+}
+_moneyAmount(ref, live) {
+const st = typeof ref === 'string' && this._h && this._h.states && this._h.states[ref];
+const v = finiteNumber(st ? st.state : ref);
+if (v === null) return null;
+const u = String(st && st.attributes && st.attributes.unit_of_measurement || '').toLowerCase().replace(/\s/g,'');
+if (!u || (live ? /^(€|eur)\/h$/ : /^(€|eur)$/).test(u)) return v;
+if ((live ? /^(ct|cent|¢)\/h$/ : /^(ct|cent|¢)$/).test(u)) return v/100;
+return null;
+}
 _uiMoney(R, set, f, d) {
 const eur = (v, u) => f(v, 2) + '<small>' + u + '</small>';
 const km = this._km || 'live', ku = km === 'live' ? '\u20ac/h' : '\u20ac';
 R.querySelectorAll('#kseg button').forEach(x => x.classList.toggle('on', x.dataset.k === km));
 let gcost, ksv, kfe, savE, feeE, cstE;
 if (km === 'gesamt') {
-const Q = this._Y; let tb = null;
-if (Q && Q.buy) { tb = Q.buy.ytd || 0; Object.keys(Q.buy.yr).forEach(yy => { const Z = Q.buy.yr[yy] || {}; tb += (Z.ytd || 0) + (Z.rem || 0); }); }
+const Q = this._Y; const tb = Q && Q.buy ? d.buyTotE : null;
 ksv = d.svTot; kfe = d.feTot; savE = d.svTotE; feeE = d.feTotE; cstE = d.buyTotE;
 if (tb === null) { if (!this._yg) { this._yg = 1; this._year(); } gcost = null; } else gcost = tb * d.price;
 } else {
@@ -1332,21 +1423,32 @@ else if (km === 'day') { savE = d.svDayE; feeE = d.Fd; cstE = d.Bd; }
 else if (km === 'month') { savE = d.svMonE; feeE = d.mF; cstE = d.mG; }
 else { savE = d.svYearE; feeE = d.ySell; cstE = d.yBuy; }
 }
-const kbal = gcost === null ? null : ksv + kfe - gcost;
-set('kSav', d.hasPrice ? eur(ksv, ku) : '\u2013'); set('kFee', d.hasFeed ? eur(kfe, ku) : '\u2013');
-set('kCst', (!d.hasPrice || gcost === null) ? '\u2013' : eur(gcost, ku));
+const ready = d.available && km in d.available ? d.available[km] !== false : km === 'live' || (km === 'day' ? !!(this._dmd || this._c.day) : km === 'month' ? !!(this._dmm || this._c.month) : !!this._Y);
+const known = d.moneyKnown && d.moneyKnown[km];
+const suffix = km === 'live' ? 'now' : km === 'gesamt' ? 'total' : km;
+const explicitSav = this._moneyAmount(this._c['cost_saved_' + suffix], km === 'live');
+const explicitFee = this._moneyAmount(this._c['feed_in_' + suffix], km === 'live');
+if (explicitSav !== null) ksv = explicitSav;
+if (explicitFee !== null) kfe = explicitFee;
+const savReady = explicitSav !== null || (ready && d.hasPrice && (!known || known.sav !== false));
+const feeReady = explicitFee !== null || (ready && d.hasFeed && (!known || known.fee !== false));
+const cstReady = ready && d.hasPrice && gcost !== null && (!known || known.grd !== false);
+const kbal = savReady && feeReady && cstReady ? ksv + kfe - gcost : null;
+set('kSav', savReady ? eur(ksv, ku) : '\u2013'); set('kFee', feeReady ? eur(kfe, ku) : '\u2013');
+set('kCst', cstReady ? eur(gcost, ku) : '\u2013');
 const showEn = this._c.show_energy_values !== false;
 const fmtE = v => km === 'live' ? this._pw(Math.max(0, v)) : this._en(Math.max(0, v), (km === 'year' || km === 'gesamt') ? 1 : 0);
-set('kSavU', (showEn && d.hasPrice) ? fmtE(savE) : '');
-set('kFeeU', (showEn && d.hasFeed) ? fmtE(feeE) : '');
-set('kCstU', (showEn && d.hasPrice && gcost !== null) ? fmtE(cstE) : '');
-set('kbal', (kbal === null || !d.hasPrice || !d.hasFeed) ? '\u2013' : (kbal >= 0 ? '+' : '\u2212') + f(Math.abs(kbal), 2) + '<small>' + ku + '</small>');
+set('kSavU', (showEn && savReady && explicitSav === null) ? fmtE(savE) : '');
+set('kFeeU', (showEn && feeReady && explicitFee === null) ? fmtE(feeE) : '');
+set('kCstU', (showEn && cstReady) ? fmtE(cstE) : '');
+set('kbal', kbal === null ? '\u2013' : (kbal >= 0 ? '+' : '\u2212') + f(Math.abs(kbal), 2) + '<small>' + ku + '</small>');
 const kbe = R.getElementById('kbal'); if (kbe) kbe.style.color = kbal === null ? 'var(--secondary-text-color)' : (kbal >= 0 ? 'var(--pl-ok)' : 'var(--pl-bad)');
-this._cmpNow = { km, sav: ksv, fee: kfe, grd: gcost, bal: kbal };
+this._cmpNow = { km, sav: savReady ? ksv : null, fee: feeReady ? kfe : null, grd: cstReady ? gcost : null, bal: kbal };
 this._cmpRender();
 this._cmpFetch(km);
 const kcalb = R.getElementById('kcalb');
 if (kcalb) kcalb.textContent = ({ live: 'Jetzt \u00b7 Aufteilung der Last', day: 'Bilanz \u00b7 pro Stunde', month: 'Bilanz \u00b7 pro Tag', year: 'Bilanz \u00b7 pro Monat', gesamt: 'Bilanz \u00b7 pro Jahr' })[km] || 'Bilanz';
+if (this._kcD && this._kcD.km === km && this._kcD.estimated) this._kcEstimateLabel();
 this._kcLoad(km);
 }
 _uiSun(R) {
@@ -1454,7 +1556,7 @@ async _cmpFetch(km) {
 const c = this._c, h = this._h; if (!c || !h) return;
 if (km === 'gesamt') return;
 if (km === 'year' && !this._Y && !this._yg) { this._yg = 1; this._year(); }
-const now = new Date(), key = km + '|' + now.toISOString().slice(0, 13) + '|' + (this._Y ? 'Y' : '-');
+const now = new Date(), key = km + '|' + now.toISOString().slice(0, 13) + '|' + (this._Y ? 'Y' : '-') + '|' + (this._d && this._d.hasPrice ? this._d.price : 'none');
 if (this._cmpK === key || this._cmpP) return;
 const svE = km === 'live' ? c.cost_saved_now : km === 'day' ? c.cost_saved_day : km === 'month' ? c.cost_saved_month : km === 'year' ? c.cost_saved_year : c.cost_saved_total;
 const feE = km === 'live' ? c.feed_in_now : km === 'day' ? c.feed_in_day : km === 'month' ? c.feed_in_month : km === 'year' ? c.feed_in_year : c.feed_in_total;
@@ -1462,7 +1564,7 @@ const grE = km === 'live' ? c.grid_import : km === 'day' ? (c.day && c.day.grid)
 if (!svE || !feE) return;
 this._cmpK = key; this._cmpP = true;
 const price = (this._d && this._d.price) || 0;
-const back = (k, n) => { const x = new Date(now); if (k === 'day') x.setDate(x.getDate() - (n || 1)); else if (k === 'month') x.setMonth(x.getMonth() - (n || 1)); else x.setFullYear(x.getFullYear() - (n || 1)); return x; };
+const back = (k, n) => { const x = new Date(now); if (k === 'day') { x.setDate(x.getDate() - (n || 1)); return x; } const d=x.getDate(); x.setDate(1); if (k === 'month') x.setMonth(x.getMonth() - (n || 1)); else x.setFullYear(x.getFullYear() - (n || 1)); x.setDate(Math.min(d, new Date(x.getFullYear(), x.getMonth()+1, 0).getDate())); return x; };
 const pTs = (km === 'live' || km === 'day') ? back('day') : km === 'month' ? back('month') : back('year');
 const yTs = km === 'year' ? back('year', 2) : back('year');
 const ids = [svE, feE]; if (grE) ids.push(grE);
@@ -1477,7 +1579,9 @@ const ytd = n => { const W = this._Y; if (!W || !W.buy || !W.buy.yr) return null
 const a = ytd(yy - 1), b = ytd(yy - 2);
 gp = a === null ? null : a * price; gy = b === null ? null : b * price;
 } else {
-const gv = o => { if (!grE) return null; const g = val(o, grE); if (g === null) return null; return km === 'live' ? Math.max(0, g) / 1000 * price : g * price; };
+const gv = o => { if (!grE) return null; const g = val(o, grE); if (g === null) return null; if (!this._d || !this._d.hasPrice) return null;
+const unit = ((h.states[grE] || {}).attributes || {}).unit_of_measurement;
+return km === 'live' ? Math.max(0, this._uW(g, unit)) / 1000 * price : g * this._escale(grE) * price; };
 gp = gv(P); gy = gv(Q);
 }
 this._cmpC = { km: km, prev: pack(val(P, svE), val(P, feE), gp), y1: pack(val(Q, svE), val(Q, feE), gy) };
@@ -1541,13 +1645,17 @@ const c = this._c, h = this._h;
 if (km === 'live') { this._kLive(true); return; }
 this._kLive(false);
 if (!c || !h) return;
-const key = 'k' + km + '|' + Math.floor(Date.now() / 36e5);
+const key = 'k' + km + '|' + Math.floor(Date.now() / 36e5) + '|' + (this._d && this._d.hasPrice ? this._d.price : 'none') + '|' + (this._d && this._d.hasFeed ? this._d.fv : 'none');
+if (this._kcKm !== km) { this._kcKm = km; this._kcD = null; this._kAnimReq = false; this._kdraw(); }
 if (this._kcK === key) { if (this._kAnimReq) this._kdraw(); return; }
 if (this._kcQ === key) return;
 this._kcQ = key;
 const svE = c.cost_saved_day, feE = c.feed_in_day;
 const grE = km === 'month' ? (c.month && c.month.grid) : (km === 'year' || km === 'gesamt') ? (c.year && c.year.buy) : (c.day && c.day.grid);
-if (!svE || !feE || !grE) { this._kcQ = null; return; }
+if ((!svE || !feE || !grE) && this._d && this._d.hasPrice && this._d.hasFeed) { await this._kcEnergy(km,key); return; }
+if (!svE || !feE || !grE || !this._d || !this._d.hasPrice) {
+this._kcQ = null; this._kcK = null; this._kcD = { km, v: [], lb: [], sav: [], fee: [], grd: [] }; this._kAnimReq = false; this._kdraw(); this._cmpRender(); return;
+}
 const price = (this._d && this._d.price) || parseFloat((h.states[c.price] || {}).state) || 0;
 const now = new Date();
 let per = 'hour', from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1558,37 +1666,87 @@ else if (km === 'gesamt') { per = 'month'; from = new Date((c.year && c.year.sta
 if (this._kcKm !== km) { this._kcKm = km; this._kcD = null; this._kdraw(); }
 try {
 const r = await h.callWS({ type: 'recorder/statistics_during_period', start_time: from.toISOString(), end_time: now.toISOString(), statistic_ids: [svE, feE, grE], period: per, types: ['change'] });
-const rows = {};
-[svE, feE, grE].forEach(id => (r[id] || []).forEach(x => {
-const k = km === 'gesamt' ? new Date(x.start).getFullYear() : +new Date(x.start);
-const o = rows[k] || (rows[k] = {});
-o[id] = (o[id] || 0) + (x.change || 0);
-}));
-const at = t => { const o = rows[t]; if (!o) return 0; return (o[svE] || 0) + (o[feE] || 0) - (o[grE] || 0) * price; };
-const v = [], lb = [], yv = {};
-if (km === 'live' || km === 'day') {
-const a = km === 'live' ? Math.floor((+now - 24 * 36e5) / 36e5) * 36e5 : +new Date(now.getFullYear(), now.getMonth(), now.getDate());
-const b = Math.floor(+now / 36e5) * 36e5;
-for (let t = a; t <= b; t += 36e5) { v.push(at(t)); lb.push(new Date(t).getHours()); }
-} else if (km === 'month') {
-for (let d = 1; d <= now.getDate(); d++) { v.push(at(+new Date(now.getFullYear(), now.getMonth(), d))); lb.push(d); }
-} else if (km === 'year') {
-for (let m = 0; m <= now.getMonth(); m++) { v.push(at(+new Date(now.getFullYear(), m, 1))); lb.push('JFMAMJJASOND'.charAt(m)); }
-} else {
-let ys = from.getFullYear(), fs = null;
-Object.keys(rows).forEach(k => { const o = rows[k]; if (o && (o[svE] || o[feE])) { const y = +k; if (fs === null || y < fs) fs = y; } });
-if (fs !== null && fs > ys) ys = fs;
-for (let y = ys; y <= now.getFullYear(); y++) { v.push(at(y)); lb.push(String(y).slice(2)); }
-yv.sav = []; yv.fee = []; yv.grd = [];
-for (let y = ys; y <= now.getFullYear(); y++) { const o = rows[y] || {}; yv.sav.push(o[svE] || 0); yv.fee.push(o[feE] || 0); yv.grd.push((o[grE] || 0) * price); }
+if (![svE, feE, grE].every(id => (r[id] || []).some(x => x.change != null && Number.isFinite(Number(x.change))))) {
+if (this._d && this._d.hasPrice && this._d.hasFeed && this._km === km && this._kcQ === key) { await this._kcEnergy(km,key); return; }
+if (this._km === km && this._kcQ === key) { this._kcD = {km, v: [], lb: [], sav: [], fee: [], grd: []}; this._kAnimReq = false; this._kdraw(); this._cmpRender(); } if (this._kcQ === key) this._kcQ = null; return;
 }
-if (this._km !== km) { this._kcQ = null; return; }
+const exact = new Map(), rows = new Map();
+for (const id of [svE, feE, grE]) for (const x of (r[id] || [])) {
+const t=+new Date(x.start);
+if (!Number.isFinite(t) || x.change == null || !Number.isFinite(Number(x.change))) continue;
+const o=exact.get(t)||new Map();
+o.set(id,(o.get(id)||0)+Number(x.change)*(id===grE?this._escale(id):1)); exact.set(t,o);
+}
+for (const [t,o] of [...exact].sort((a,b)=>a[0]-b[0])) {
+if (![svE,feE,grE].every(id=>o.has(id))) continue;
+const k=km==='gesamt'?new Date(t).getFullYear():t, sum=rows.get(k)||{sav:0,fee:0,grd:0};
+sum.sav+=o.get(svE);sum.fee+=o.get(feE);sum.grd+=o.get(grE)*price; rows.set(k,sum);
+}
+const v=[],lb=[],yv={sav:[],fee:[],grd:[]};
+for (const [t,o] of rows) {
+const dt=new Date(t);
+v.push(o.sav+o.fee-o.grd);
+lb.push(km==='live'||km==='day'?dt.getHours():km==='month'?dt.getDate():km==='year'?new Intl.DateTimeFormat(this._loc(),{month:'short'}).format(dt):String(t));
+yv.sav.push(o.sav);yv.fee.push(o.fee);yv.grd.push(o.grd);
+}
+if (this._km !== km || this._kcQ !== key) { if (this._kcQ === key) this._kcQ = null; return; }
 this._kcK = key;
 this._kcD = { km: km, v: v, lb: lb, price: price, sav: yv.sav, fee: yv.fee, grd: yv.grd };
 this._cmpRender();
 this._kdraw();
-} catch (e) { if (this._km === km) { this._kcD = { km: km, v: [], lb: [], price: price || 0, sav: [], fee: [], grd: [] }; this._kAnimReq = false; this._kdraw(); } }
-this._kcQ = null;
+} catch (e) { if (this._km === km && this._kcQ === key) { this._kcD = { km: km, v: [], lb: [], price: price || 0, sav: [], fee: [], grd: [] }; this._kAnimReq = false; this._kdraw(); this._cmpRender(); } }
+if (this._kcQ === key) this._kcQ = null;
+}
+async _kcEnergy(km,key) {
+const c = this._c, h = this._h, d = this._d, y = c.year || {};
+const empty = () => ({km, v: [], lb: [], sav: [], fee: [], grd: []});
+const complete = obj => {
+if (this._km !== km || this._kcQ !== key) return;
+this._kcD = obj; this._kcK = key; this._kcQ = null; this._kAnimReq = false;
+if (obj.estimated) this._kcEstimateLabel();
+this._cmpRender(); this._kdraw();
+};
+const pvIds = (Array.isArray(y.pv) ? y.pv : [y.pv]).filter(Boolean);
+const batteryPresent = !!(c.battery || c.battery_in || c.battery_out || y.charge || y.discharge);
+if (!pvIds.length || !y.buy || !y.sell || (batteryPresent && (!y.charge || !y.discharge))) { complete(empty()); return; }
+const ids = [...new Set([...pvIds,y.buy,y.sell,y.charge,y.discharge].filter(Boolean))];
+const now = new Date();
+const from = km === 'day' ? new Date(now.getFullYear(),now.getMonth(),now.getDate()) :
+km === 'month' ? new Date(now.getFullYear(),now.getMonth(),1) :
+km === 'year' ? new Date(now.getFullYear(),0,1) : new Date(Number(y.start_year)||2023,0,1);
+const per = km === 'day' ? 'hour' : km === 'month' ? 'day' : 'month';
+try {
+const r = await h.callWS({type:'recorder/statistics_during_period', start_time:from.toISOString(),end_time:now.toISOString(),statistic_ids:ids,period:per,types:['change']});
+const rows = new Map();
+for (const id of ids) for (const x of (r && r[id] || [])) {
+if (!x || x.change == null || x.change === '' || !Number.isFinite(Number(x.change)) || !Number.isFinite(this._escale(id))) continue;
+const t = typeof x.start === 'number' || /^\d+$/.test(x.start) ? Number(x.start) : Date.parse(x.start); if (!Number.isFinite(t) || t < +from || t > +now) continue;
+const row = rows.get(t) || new Map();
+row.set(id, (row.get(id) || 0) + Number(x.change) * this._escale(id)); rows.set(t,row);
+}
+const groups = new Map();
+for (const [t,row] of [...rows].sort((a,b)=>a[0]-b[0])) {
+if (!ids.every(id=>row.has(id))) continue;
+const s = id => Math.max(0,row.get(id) || 0);
+const p = pvIds.reduce((a,id)=>a+s(id),0), buy = s(y.buy), sell = s(y.sell), chg = s(y.charge), dis = s(y.discharge);
+const house = Math.max(0,p+buy-sell-chg+dis);
+const dt = new Date(t), g = km === 'gesamt' ? dt.getFullYear() : t;
+const out = groups.get(g) || {savE:0,feedE:0,gridE:0};
+out.savE += house-buy; out.feedE += sell; out.gridE += buy; groups.set(g,out);
+}
+const v=[],lb=[],sav=[],fee=[],grd=[];
+for (const [t,o] of groups) {
+const dt = new Date(t), sa = Math.max(0,o.savE)*d.price, fe = o.feedE*d.fv, gr = o.gridE*d.price;
+sav.push(sa);fee.push(fe);grd.push(gr);v.push(sa+fe-gr);
+lb.push(km==='day' ? dt.getHours() : km==='month' ? dt.getDate() : km==='year' ? new Intl.DateTimeFormat(this._loc(),{month:'short'}).format(dt) : String(t));
+}
+complete({km,v,lb,sav,fee,grd,price:d.price,estimated:v.length>0});
+} catch (_) { complete(empty()); }
+}
+_kcEstimateLabel() {
+const R=this.shadowRoot, el=R&&R.getElementById('kcalb');
+if (!el || (el.textContent || '').includes('≈')) return;
+el.textContent += resolveLang(this._c,this._h)==='en' ? ' · ≈ Current tariff' : ' · ≈ Aktueller Tarif';
 }
 _kAnimate() {
  const D = this._kcD; if (!D || !D.v || !D.v.length) { this._kAnimReq = true; return; }
@@ -1719,7 +1877,7 @@ _kdraw(animP) {
  let hi = 0, loi = 0;
  for (let i = 1; i < n; i++) { if (D.v[i] > D.v[hi]) hi = i; if (D.v[i] < D.v[loi]) loi = i; }
  const last = D.v[n - 1];
- const unitLb = D.km === 'live' ? T('pro Stunde') : D.km === 'day' ? T('pro Tag') : D.km === 'month' ? T('pro Monat') : D.km === 'year' ? T('pro Monat') : T('pro Jahr');
+ const unitLb = D.km === 'live' || D.km === 'day' ? T('pro Stunde') : D.km === 'month' ? T('pro Tag') : D.km === 'year' ? T('pro Monat') : T('pro Jahr');
  const sum = T('Kostenbilanz') + ' ' + kmN + ' (' + unitLb + '): ' + T('Maximum') + ' ' + fmtV(D.v[hi]) + ' (' + D.lb[hi] + '), ' + T('Minimum') + ' ' + fmtV(D.v[loi]) + ' (' + D.lb[loi] + '), ' + T('zuletzt') + ' ' + fmtV(last) + '.';
  cv.setAttribute('aria-label', sum);
  const tb = R.getElementById('kctb');
@@ -1765,7 +1923,7 @@ _kShow(i) {
  const D = L.D, lb = D.lb[i], km = D.km; let tl = String(lb);
  if (km === 'live' || km === 'day') tl = ('0' + lb).slice(-2) + ':00';
  else if (km === 'month') tl = T('Tag') + ' ' + lb;
- else if (km === 'year') { const mn = Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(this._loc(), { month: 'short' }).format(new Date(2020, m, 1))); tl = mn[lb] || String(lb); }
+ else if (km === 'year') { tl = String(lb); }
  else tl = String(lb).length === 2 ? '20' + lb : String(lb);
  tip.innerHTML = '<div class="ctt">' + tl + '</div><div class="tr"><span>' + T('Saldo') + '</span><b>' + this._f(D.v[i], 2) + ' \u20ac</b></div>';
  tip.classList.add('on');
@@ -1798,7 +1956,7 @@ if (cc && !cc._bound) {
  cc.addEventListener('click', e => {
   const b = e.target && e.target.closest ? e.target.closest('button[data-r]') : null; if (!b) return;
   this._consAnim = true;
-  this._crange = b.dataset.r; this._consHide();
+  this._crange = b.dataset.r; this._cdata = null; this._consHide(); this._consDraw();
   cc.querySelectorAll('button[data-r]').forEach(x => x.classList.toggle('on', x === b));
   if (this._selCons) this._consLoad(this._selCons, true);
  });
@@ -1814,15 +1972,17 @@ if (ccp && !ccp._bound) {
  ccp.addEventListener('blur', () => this._consHide());
 }
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-const all = (c.devices || []).map(d => {
+const devices = Array.isArray(c.devices) ? c.devices : [];
+const readings = devices.map(d => {
  const st = d && d.entity ? h.states[d.entity] : null;
  const v = st ? this._uW(st.state, st.attributes && st.attributes.unit_of_measurement) : NaN;
- return { n: (d && (d.name || d.entity)) || '', v: isFinite(v) ? v : 0, u: 'W', entity: d && d.entity };
-}).filter(x => x.entity && x.v > 0.5).sort((a, b) => b.v - a.v);
+ return { n: (d && (d.name || (st && st.attributes && st.attributes.friendly_name) || d.entity)) || '', v: v, u: 'W', entity: d && d.entity };
+}).filter(x => x.entity);
+const all = readings.filter(x => Number.isFinite(x.v) && x.v > 0.5).sort((a, b) => b.v - a.v);
 const top = all.slice(0, 5);
-const sig = top.map(x => x.entity + '|' + x.n).join('||') + '#' + (c.devices || []).length;
-if (this._corder !== sig) {
- this._corder = sig; el._ord = '';
+const sig = JSON.stringify(top.map(x => [x.entity, x.n]));
+if (el._csig !== sig) {
+ el._csig = sig; el._ord = '';
  el.innerHTML = top.map(x => '<button type="button" class="crow" data-entity="' + esc(x.entity) + '"><span class="cico">' + CICO_SVG + '</span><span class="cmain"><span class="crow-top"><span class="l">' + esc(x.n) + '</span><span class="v"><span class="vv"></span><small>' + esc(x.u) + '</small></span></span><span class="cb"><b></b></span></span></button>').join('');
 }
 const nodes = {};
@@ -1831,8 +1991,8 @@ const emp = R.getElementById('cE'), more = R.getElementById('cMore'), hd = R.get
 if (!top.length) {
  if (cc) cc.style.display = 'none';
  if (more) { more.hidden = true; more.textContent = ''; }
- if (emp) { emp.hidden = false; const et = R.getElementById('cEt'); if (et) et.textContent = (c.devices && c.devices.length) ? T('Momentan keine Verbraucher aktiv') : T('Keine Ger\u00e4te konfiguriert'); }
- if (hd) hd.innerHTML = '0<small>W</small>';
+ if (emp) { emp.hidden = false; const et = R.getElementById('cEt'); if (et) et.textContent = readings.length ? (readings.some(x => Number.isFinite(x.v)) ? T('Momentan keine Verbraucher aktiv') : T('Keine Daten verfügbar')) : T('Keine Ger\u00e4te konfiguriert'); }
+ if (hd) hd.innerHTML = readings.length && !readings.some(x => Number.isFinite(x.v)) ? '–' : '0<small>W</small>';
  this._selCons = null; this._cdata = null; this._consDraw(); return;
 }
 if (cc && cc.style.display === 'none') cc.style.display = '';
@@ -1860,7 +2020,7 @@ if (more) {
  else { more.hidden = true; more.textContent = ''; }
 }
 if (this._sec === 'cons') {
- if (!this._selCons || !top.some(x => x.entity === this._selCons)) { if (!this._selCons) this._consAnim = true; this._selCons = top[0].entity; }
+ if (!this._selCons || !top.some(x => x.entity === this._selCons)) { this._consHide(); this._cdata = null; this._consAnim = true; this._selCons = top[0].entity; }
  el.querySelectorAll('.crow').forEach(r => { const on = r.dataset.entity === this._selCons; r.classList.toggle('sel', on); r.setAttribute('aria-pressed', on ? 'true' : 'false'); });
  if (this._selCons) this._consLoad(this._selCons, false);
  this._consDraw();
@@ -1871,17 +2031,20 @@ if (this._sec === 'cons') {
     const R = this.shadowRoot; if (!R || this._sec !== 'cons') return;
     const svg = R.getElementById('ccs'), plot = R.getElementById('ccp');
     if (!svg || !plot) return;
-    const nameEl = R.getElementById('ccn'), valEl = R.getElementById('ccv');
+    const nameEl = R.getElementById('ccn'), valEl = R.getElementById('ccv'), tb = R.getElementById('cctb');
     const dev = this._selCons;
     if (!dev) {
       svg.innerHTML = '<text class="cempty" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">' + T('Verbraucher wählen') + '</text>';
       if (nameEl) nameEl.textContent = 'Verbrauch';
       if (valEl) valEl.textContent = '\u2013';
       plot.setAttribute('aria-label', T('Verbrauchsverlauf') + ': ' + T('kein Gerät gewählt'));
+      if (tb) { tb._sig = null; tb.textContent = ''; }
+      svg.removeAttribute('aria-label');
       this._cP = null; return;
     }
-    const cfg = this._c, devCfg = (cfg.devices || []).find(x => x.entity === dev);
-    const dname = devCfg ? devCfg.name : dev;
+    const cfg = this._c, devCfg = (Array.isArray(cfg.devices) ? cfg.devices : []).find(x => x && x.entity === dev);
+    const st = this._h && this._h.states[dev];
+    const dname = (devCfg && devCfg.name) || (st && st.attributes && st.attributes.friendly_name) || dev;
     if (nameEl) nameEl.textContent = dname;
     const pts = ((this._cdata && this._cdata[dev]) || []).map(x => [this._consTs(x), parseFloat(x.s !== undefined ? x.s : x.state)]).filter(p => p[0] && Number.isFinite(p[1])).sort((a, b) => a[0] - b[0]);
     const _n = id => { const st = this._h && this._h.states[id]; const v = st ? this._uW(st.state, st.attributes && st.attributes.unit_of_measurement) : NaN; return Number.isFinite(v) ? v : null; };
@@ -1932,7 +2095,7 @@ if (this._sec === 'cons') {
       const p = pts[pts.length - 1];
       paths += '<circle class="' + (cAnim ? 'pl-dot-in' : '') + '" cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="3.2" fill="' + ccol + '" stroke="var(--ha-card-background,#fff)" stroke-width="2"/>';
     } else {
-      g += '<text class="cempty" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">' + T(this._cdata ? 'Keine Daten in den letzten 24 Stunden' : 'Daten werden geladen \u2026') + '</text>';
+      g += '<text class="cempty" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">' + T(this._cdata ? 'Keine Daten verfügbar' : 'Daten werden geladen \u2026') + '</text>';
     }
     svg.innerHTML = '<defs>' + defs + '</defs>' + g + paths + '<g id="hgc"></g>';
     const unit = 'W';
@@ -1947,9 +2110,8 @@ if (this._sec === 'cons') {
       const sum = dname + ', ' + rlab + ': ' + T('zuletzt') + ' ' + (last === null ? T('unbekannt') : fmtV(last)) + ', ' + T('Maximum') + ' ' + fmtV(hi[1]) + ' (' + tH + '), ' + T('Minimum') + ' ' + fmtV(lo[1]) + '.';
       svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', sum);
       plot.setAttribute('aria-label', dname + ', ' + T('Verbrauchsverlauf') + ' ' + rlab + '. ' + T('Mit den Pfeiltasten Werte abfragen.'));
-      const tb = R.getElementById('cctb');
       if (tb) {
-        const sig = dev + '|' + this._crange + '|' + inR.length + '|' + Math.round(hi[0] / 3e5) + '|' + Math.round((inR[inR.length - 1] || hi)[0] / 3e5);
+        const sig = JSON.stringify([dev, dname, this._crange, inR.map(p => [p[0], p[1]])]);
         if (tb._sig !== sig) {
           tb._sig = sig;
           const stepN = Math.max(1, Math.ceil(inR.length / 24));
@@ -1958,9 +2120,14 @@ if (this._sec === 'cons') {
             const p = inR[i];
             rows += '<tr><td>' + new Date(p[0]).toLocaleString(this._loc(), { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + '</td><td>' + fmtV(p[1]) + '</td></tr>';
           }
-          tb.innerHTML = '<table><caption>' + dname + ', ' + rlab + '</caption><thead><tr><th>' + T('Zeit') + '</th><th>' + T('Leistung') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+          tb.innerHTML = '<table><caption></caption><thead><tr><th>' + T('Zeit') + '</th><th>' + T('Leistung') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+          tb.querySelector('caption').textContent = dname + ', ' + rlab;
         }
       }
+    } else {
+      if (tb) { tb._sig = null; tb.textContent = ''; }
+      svg.removeAttribute('aria-label');
+      plot.setAttribute('aria-label', dname + ', ' + T('Verbrauchsverlauf') + ' ' + rlab);
     }
     this._cP = { box: plot, svg, pts, t0, t1, X, Y, W, H, L, w, Tp, h, mx, unit };
     if (this._lp) this._consHover({ clientX: this._lp.x, clientY: this._lp.y }); else this._consHide();
@@ -2037,18 +2204,26 @@ if (this._sec === 'cons') {
     if (!dev || !this._h) return;
     const cache = this._ccache || (this._ccache = {});
     const key = dev + '|' + (this._crange || '24h');
+    const pending = this._consPending || (this._consPending = {});
     const now = Date.now();
     if (!force && cache[key] && now - cache[key].t < 300000) { this._cdata = cache[key].d; this._consDraw(); return; }
+    if (!force && pending[key]) return;
+    const token = {}; pending[key] = token;
     const days = this._crange === '7d' ? 7 : 1;
     const start = new Date(now - days * 864e5);
     const stD = this._h.states[dev];
     const du = (stD && stD.attributes && stD.attributes.unit_of_measurement) || 'W';
-    const done = r => { cache[key] = { t: Date.now(), d: r || {} }; if (this._selCons === dev) { this._cdata = cache[key].d; this._consDraw(); } };
+    const done = r => {
+      if (pending[key] !== token) return;
+      delete pending[key];
+      cache[key] = { t: Date.now(), d: r || {} };
+      if (this._sec === 'cons' && this._selCons === dev && key === dev + '|' + (this._crange || '24h')) { this._cdata = cache[key].d; this._consDraw(); }
+    };
     this._h.callWS({ type: 'recorder/statistics_during_period', start_time: start.toISOString(), end_time: new Date(now).toISOString(), statistic_ids: [dev], period: '5minute', types: ['mean'] })
       .then(r => {
         const raw = (r && r[dev]) || [];
-        if (!raw.length) throw new Error('no statistics');
         const all = raw.map(x => [this._consTs({ lu: x.start }), this._uW(x.mean, du)]).filter(p => p[0] && Number.isFinite(p[1])).sort((a, b) => a[0] - b[0]);
+        if (!all.length) throw new Error('no numeric statistics');
         done({ [dev]: this._consDown(all, 1200).map(p => ({ lu: p[0], s: p[1] })) });
       })
       .catch(() => {
@@ -2062,57 +2237,74 @@ if (this._sec === 'cons') {
       });
   }
 _yTotals() {
-const Q = this._Y; if (!Q) return null;
-const n = id => { if (typeof id === 'number') return id; const s = this._h && this._h.states[id]; const v = s ? parseFloat(s.state) : NaN; return isNaN(v) ? 0 : v; };
-const pr = n(this._c.price) || 0, fv = n(this._c.feed_in_price) || 0;
-const sum = k => { if (!Q[k]) return 0; const q = Q[k]; let t = 0; for (let i = 0; i < 12; i++) t += q.m2[i] || 0; Object.keys(q.yr).forEach(y => { const a = q.yr[y].m; for (let i = 0; i < 12; i++) t += a[i] || 0; }); return t; };
-return { saved: Math.max(0, sum('pv') - sum('sell') - sum('charge') + sum('discharge')) * pr, feed: sum('sell') * fv, savedE: Math.max(0, sum('pv') - sum('sell') - sum('charge') + sum('discharge')), feedE: sum('sell') };
+const Q = this._Y, c = this._c, y = c && c.year; if (!Q || !y || !Q.__techCoverage || Q.__hasTotal === false) return null;
+const coverage = Q.__techCoverage;
+const ids = [...(Array.isArray(y.pv) ? y.pv.filter(Boolean) : (y.pv ? [y.pv] : [])), y.buy, y.sell, y.charge, y.discharge].filter(Boolean);
+const commissioned = /^\d{4}-\d{2}-\d{2}$/.test(String(c.commissioned || '')) ? String(c.commissioned).slice(0, 7) : null;
+if (!commissioned || !(Array.isArray(y.pv) ? y.pv.filter(Boolean).length : y.pv) || !y.buy || !y.sell ||
+    ids.some(id => !coverage[id] || coverage[id] > commissioned)) return null;
+const n = id => { if (typeof id === 'number') return Number.isFinite(id) ? id : null; const s = this._h && this._h.states[id]; const raw = s ? s.state : id; const v = raw !== null && raw !== undefined && String(raw).trim() !== '' ? Number(raw) : NaN; return Number.isFinite(v) ? v : null; };
+const pr = this._moneyPrice(c.price), fv = this._moneyPrice(c.feed_in_price);
+const sum = k => { if (!Q[k]) return null; const q = Q[k]; let t = 0; for (let i = 0; i < 12; i++) t += q.m2[i] || 0; Object.keys(q.yr).forEach(y => { const a = q.yr[y].m; for (let i = 0; i < 12; i++) t += a[i] || 0; }); return t; };
+const load = sum('load'), buy = sum('buy'), feedE = sum('sell');
+const savedE = load === null || buy === null ? null : Math.max(0, load - buy);
+return { saved: savedE === null || pr === null ? null : savedE * pr, feed: feedE === null || fv === null ? null : feedE * fv, savedE, feedE };
 }
 _tui() {
 const R = this.shadowRoot, c = this._c, h = this._h;
 if (!R || !c || !h) return;
-const n = id => { if (typeof id === 'number') return id; const s = id && h.states[id]; const v = s ? parseFloat(s.state) : NaN; return isNaN(v) ? 0 : v; };
-const ss = id => { const s = id && h.states[id]; return s && s.state !== 'unknown' && s.state !== 'unavailable' && s.state !== '' ? s.state : ''; };
+const n = id => { if (typeof id === 'number') return Number.isFinite(id) ? id : null; const s = id && h.states[id]; const raw = s ? s.state : id; const v = raw !== null && raw !== undefined && String(raw).trim() !== '' ? Number(raw) : NaN; return Number.isFinite(v) ? v : null; };
+const ss = id => { const s = id && h.states[id]; return s && s.state !== 'unknown' && s.state !== 'unavailable' && s.state !== '' ? String(s.state) : ''; };
 const set = (id, t) => { const e = R.getElementById(id); if (e) e.innerHTML = t; };
+const txt = (id, s) => { const e = R.getElementById(id); if (e) e.textContent = s ? String(s) : '\u2013'; };
 const f = (v, d) => this._f(v, d);
-const p = c.commissioned ? String(c.commissioned).split('-') : null;
-const dt = p && p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null;
-set('tbIbn', dt ? ('0' + p[2]).slice(-2) + '.' + ('0' + p[1]).slice(-2) + '.' + p[0] : '\u2013');
-const days = dt ? Math.max(1, (Date.now() - dt.getTime()) / 864e5) : 0;
+const fmt = (v, d, u) => v !== null && Number.isFinite(v) ? f(v, d) + '<small>' + u + '</small>' : '\u2013';
+const unit = id => String(h.states[id] && h.states[id].attributes && h.states[id].attributes.unit_of_measurement || '').trim().toLowerCase();
+const scale = (id, factors, fallback) => { const v = n(id); if (v === null) return null; const u = unit(id); const mul = u ? factors[u] : fallback; return Number.isFinite(mul) ? v * mul : null; };
+const power = { w: 0.001, kw: 1, wp: 0.001, kwp: 1, mw: 1000, mwp: 1000 };
+const energy = { wh: 0.001, kwh: 1, mwh: 1000, gwh: 1e6, kj: 1/3600, mj: 1/3.6 };
+const p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(c.commissioned || ''));
+const candidate = p ? new Date(+p[1], +p[2] - 1, +p[3]) : null;
+const dt = candidate && candidate.getFullYear() === +p[1] && candidate.getMonth() === +p[2] - 1 && candidate.getDate() === +p[3] && candidate.getTime() <= Date.now() ? candidate : null;
+txt('tbIbn', dt ? p[3] + '.' + p[2] + '.' + p[1] : '');
+const days = dt ? (Date.now() - dt.getTime()) / 864e5 : 0;
 const age = days / 365.25;
-set('tbAge', dt ? f(age, 1) + '<small>Jahre</small>' : '\u2013');
-set('thdr', dt ? f(age, 1) + '<small>Jahre</small>' : '');
-const kwp = n(c.pv_capacity_entity) / 1000, cap = n(c.battery_capacity_entity) / 1000, cost = +c.cost || 0;
-set('tbCost', cost > 0 ? f(cost, 2) + '<small>\u20ac</small>' : '\u2013');
-set('tbKwp', kwp > 0 ? f(kwp, 1) + '<small>kWp</small>' : '\u2013');
-set('tbCap', cap > 0 ? f(cap, 1) + '<small>kWh</small>' : '\u2013');
-set('tbInv', n(c.inverter_power_entity) > 0 ? f(n(c.inverter_power_entity), 1) + '<small>kW</small>' : '\u2013');
-const strs = c.strings != null ? +c.strings : (c.pv_strings || []).length;
-set('tbStr', strs > 0 ? String(strs) : '\u2013');
-const tot = (c.pv_total_entities || []).reduce((a, id) => a + n(id), 0);
-set('tbTot', tot > 0 ? f(tot / 1000, 1) + '<small>MWh</small>' : '\u2013');
-set('tbAvg', tot > 0 && age > 0 ? f(tot / 1000 / age, 1) + '<small>MWh/Jahr</small>' : '\u2013');
-set('tbPr', n(c.price) > 0 ? f(n(c.price), 2) + '<small>\u20ac/kWh</small>' : '\u2013');
-set('tbFv', n(c.feed_in_price) > 0 ? f(n(c.feed_in_price), 2) + '<small>\u20ac/kWh</small>' : '\u2013');
-const yT = this._yTotals(), sv = yT ? yT.saved : n(c.cost_saved_total), fe = yT ? yT.feed : n(c.feed_in_total), sum = sv + fe;
-set('tkSaved', f(sv, 2) + '<small>\u20ac</small>');
-set('tkFeed', f(fe, 2) + '<small>\u20ac</small>');
-const showEnT = this._c.show_energy_values !== false;
-set('tkSavedU', (showEnT && yT) ? this._en(yT.savedE, 1) : '');
-set('tkFeedU', (showEnT && yT) ? this._en(yT.feedE, 1) : '');
-const perDay = days > 0 ? sum / days : 0, rate = perDay * 365.25, rest = Math.max(0, cost - sum);
-set('tkRate', rate > 0 ? f(rate, 0) + '<small>\u20ac/Jahr</small>' : '\u2013');
-set('tkRest', rest > 0 ? f(rest, 2) + '<small>\u20ac</small>' : f(0, 2) + '<small>\u20ac</small>');
-const MON = Array.from({ length: 12 }, (_, i) => { const t = new Intl.DateTimeFormat(this._loc(), { month: 'long' }).format(new Date(2024, i, 1)); return t.charAt(0).toUpperCase() + t.slice(1); });
+set('tbAge', dt ? fmt(age, 1, 'Jahre') : '\u2013');
+set('thdr', dt ? fmt(age, 1, 'Jahre') : '');
+const kwp = scale(c.pv_capacity_entity, power, 0.001), cap = scale(c.battery_capacity_entity, energy, 0.001), cost = Number(c.cost);
+set('tbCost', cost > 0 ? fmt(cost, 2, '\u20ac') : '\u2013');
+set('tbKwp', kwp >= 0 ? fmt(kwp, 1, 'kWp') : '\u2013');
+set('tbCap', cap >= 0 ? fmt(cap, 1, 'kWh') : '\u2013');
+set('tbInv', fmt(scale(c.inverter_power_entity, power, 1), 1, 'kW'));
+const strs = c.strings != null ? +c.strings : (Array.isArray(c.pv_strings) ? c.pv_strings.length : 0);
+txt('tbStr', Number.isInteger(strs) && strs > 0 ? String(strs) : '');
+const totalIds = Array.isArray(c.pv_total_entities) ? c.pv_total_entities.filter(Boolean) : (c.pv_total_entities ? [c.pv_total_entities] : []);
+const totals = totalIds.map(id => scale(id, energy, 1));
+const tot = totals.length && totals.every(v => v !== null) ? totals.reduce((a, v) => a + v, 0) : null;
+set('tbTot', fmt(tot === null ? null : tot / 1000, 1, 'MWh'));
+set('tbAvg', fmt(tot !== null && days >= 1 ? tot / 1000 / age : null, 1, 'MWh/Jahr'));
+set('tbPr', fmt(this._moneyPrice(c.price), 2, '\u20ac/kWh'));
+set('tbFv', fmt(this._moneyPrice(c.feed_in_price), 2, '\u20ac/kWh'));
+const yT = this._yTotals(), explicitSv = this._moneyAmount(c.cost_saved_total, false), explicitFe = this._moneyAmount(c.feed_in_total, false);
+const sv = explicitSv !== null ? explicitSv : yT ? yT.saved : null;
+const fe = explicitFe !== null ? explicitFe : yT ? yT.feed : null;
+const sum = sv !== null && fe !== null ? sv + fe : null;
+set('tkSaved', fmt(sv, 2, '\u20ac'));
+set('tkFeed', fmt(fe, 2, '\u20ac'));
+const showEnT = c.show_energy_values !== false;
+set('tkSavedU', (showEnT && yT && yT.savedE !== null && explicitSv === null) ? this._en(yT.savedE, 1) : '');
+set('tkFeedU', (showEnT && yT && yT.feedE !== null && explicitFe === null) ? this._en(yT.feedE, 1) : '');
+const perDay = days >= 1 && sum !== null ? sum / days : null, rate = perDay === null ? null : perDay * 365.25, rest = cost > 0 && sum !== null ? Math.max(0, cost - sum) : null;
+set('tkRate', fmt(rate, 0, '\u20ac/Jahr'));
+set('tkRest', fmt(rest, 2, '\u20ac'));
 let am = '\u2013';
-if (cost > 0 && sum >= cost) am = 'erreicht';
-else if (perDay > 0) { const t = new Date(Date.now() + rest / perDay * 864e5); am = MON[t.getMonth()] + ' ' + t.getFullYear(); }
-set('tkAmort', am);
-const txt = (id, s) => set(id, s ? String(s) : '\u2013');
+if (rest === 0) am = 'erreicht';
+else if (rest !== null && perDay > 0) { const t = new Date(Date.now() + rest / perDay * 864e5); if (Number.isFinite(t.getTime())) am = new Intl.DateTimeFormat(this._loc(), { month: 'long', year: 'numeric' }).format(t); }
+txt('tkAmort', am);
 txt('ttModel', ss(c.inverter_model_entity));
 txt('ttSerial', ss(c.inverter_serial_entity));
 txt('ttType', ss(c.battery_type_entity).toUpperCase());
-set('ttLimit', n(c.feed_limit_entity) > 0 ? f(n(c.feed_limit_entity), 0) + '<small>%</small>' : '\u2013');
+set('ttLimit', fmt(n(c.feed_limit_entity), 0, '%'));
 txt('ttPms', ss(c.pms_version_entity));
 txt('ttBuild', ss(c.pms_build_entity));
 txt('ttPcs', ss(c.pcs_version_entity));
@@ -2123,7 +2315,7 @@ const R = this.shadowRoot, box = R.getElementById(boxId); if (!box || !entId) re
 const key = '_sg_' + boxId, sig = (opts || []).join(',') + '|' + cur;
 if (this[key] === sig) return;
 this[key] = sig;
-box.innerHTML = (opts || []).map(o => '<button data-v="' + o + '"' + (o === cur ? ' class="on"' : '') + '>' + (labels[o] || o) + '</button>').join('');
+box.innerHTML = (opts || []).map(o => '<button data-v="' + escapeHTML(o) + '"' + (o === cur ? ' class="on"' : '') + '>' + escapeHTML(labels[o] || o) + '</button>').join('');
 box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
 const onB = box.querySelector('button.on');
 if (boxId === 'bkp' && onB && onB !== b && !confirm('Backup-Modus auf „' + (labels[b.dataset.v] || b.dataset.v) + '“ stellen?')) return;
@@ -2132,15 +2324,10 @@ this._h.callService('select', 'select_option', { entity_id: entId, option: b.dat
 }));
 }
 _escale(id) {
-const s = this._h && this._h.states && this._h.states[id];
-const u = s && s.attributes && s.attributes.unit_of_measurement;
-const x = typeof u === 'string' ? u.trim().toLowerCase() : '';
-if (x === 'wh') return 0.001;
-if (x === 'mwh') return 1000;
-if (x === 'gwh') return 1e6;
-if (x === 'kj') return 1 / 3600;
-if (x === 'mj') return 1 / 3.6;
-return 1;
+const st = this._h && this._h.states && this._h.states[id];
+const u = String(st && st.attributes && st.attributes.unit_of_measurement || '').trim();
+const units = {'':1, Wh:0.001, kWh:1, KWh:1, MWh:1000, GWh:1e6, mWh:1e-6, J:1/3600000, kJ:1/3600, MJ:1/3.6};
+return Object.prototype.hasOwnProperty.call(units,u) ? units[u] : NaN;
 }
 _hourSplits(rh, pvIds, y) {
 const buckets = new Map();
@@ -2148,22 +2335,21 @@ const add = (id, kind) => {
 if (!id) return;
 const rows = rh && rh[id]; if (!rows || !rows.length) return;
 const sc = this._escale(id);
+if (!Number.isFinite(sc)) return;
 for (const x of rows) {
-const t = +new Date(x.start); if (!isFinite(t)) continue;
+if (!x || x.change == null || x.change === '' || !Number.isFinite(Number(x.change))) continue;
+const t = typeof x.start === 'number' || /^\d+$/.test(x.start) ? Number(x.start) : Date.parse(x.start); if (!Number.isFinite(t)) continue;
 let o = buckets.get(t);
 if (!o) { o = { pv: 0, buy: 0, sell: 0, charge: 0, discharge: 0 }; buckets.set(t, o); }
-o[kind] += (x && isFinite(x.change) ? x.change : 0) * sc;
+o[kind] += Number(x.change) * sc;
 }
 };
 (pvIds || []).forEach(id => add(id, 'pv'));
 add(y && y.buy, 'buy'); add(y && y.sell, 'sell'); add(y && y.charge, 'charge'); add(y && y.discharge, 'discharge');
 const out = [];
 for (const [t, o] of buckets) {
-const pvAvail = Math.max(0, o.pv - o.sell);
-const pvCharge = Math.min(o.charge, pvAvail);
-const gridCharge = Math.max(0, o.charge - pvCharge);
-const pvDirect = Math.max(0, pvAvail - pvCharge);
-const gridDirect = Math.max(0, o.buy - gridCharge);
+const flow = allocateLoad(o.pv, o.buy, o.sell, o.charge, o.discharge);
+const { pv: pvDirect, grid: gridDirect, pvCharge, gridCharge } = flow;
 out.push({ t: t, pv: o.pv, buy: o.buy, sell: o.sell, charge: o.charge, discharge: o.discharge, pvCharge: pvCharge, gridCharge: gridCharge, pvDirect: pvDirect, gridDirect: gridDirect });
 }
 return out;
@@ -2178,7 +2364,7 @@ if (!c || !h || !c.year) return false;
 const dk = this._dayKey();
 if (!this._dk) { this._dk = dk; return false; }
 if (this._dk === dk) return false;
-this._dk = dk;
+this._dk = dk; this._dmd = null; this._tDk = null; this._d24 = null; if (this._dmm && this._dmmKey !== dk.slice(0,7)) this._dmm = null; if (this._d) { try { this._read(); this._ui(); } catch (_) {} }
 if (!this.isConnected || !this._seen) return true;
 this._today(true);
 if (this._Y || (this._sec || 'ring') === 'ring') this._year(this._yqk !== false);
@@ -2207,15 +2393,29 @@ if (this._tK === sk && this._tT && Date.now() - this._tT < 20000) return Promise
 }
 const seq = (this._tSeq = (this._tSeq || 0) + 1);
 this._tK = sk;
-const p = Promise.resolve().then(() => h.callWS({ type: 'recorder/statistics_during_period', start_time: new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString(), end_time: now.toISOString(), statistic_ids: ids, period: 'day', types: ['change'] })).then(r => {
+const p = Promise.resolve().then(() => h.callWS({ type: 'recorder/statistics_during_period', start_time: new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString(), end_time: now.toISOString(), statistic_ids: ids, period: 'day', types: ['change'] })).then(async r => {
 if (seq !== this._tSeq || this._c !== c) return;
-const g = id => (r && r[id] ? r[id] : []).reduce((a, x) => a + (x && isFinite(x.change) ? x.change : 0), 0) * this._escale(id);
+const g = id => { if (!id) return 0; const rows = r && r[id]; if (!rows || !rows.some(x => x && Number.isFinite(x.change))) return null; return rows.reduce((a, x) => a + (x && Number.isFinite(x.change) ? x.change : 0), 0) * this._escale(id); };
+if (ids.some(id => !Number.isFinite(g(id)))) { this._tP = null; this._tT = 0; this._tK = ''; this._tSched(60000); return; }
 const pv = pvIds.reduce((a, id) => a + g(id), 0), buy = g(y.buy), sell = g(y.sell), charge = g(y.charge), dis = g(y.discharge);
-this._dmd = { pv, grid: buy, feed: sell, batt_charge: charge, batt_discharge: dis, load: Math.max(0, pv + buy + dis - sell - charge) };
+const fresh = { pv, grid: buy, feed: sell, batt_charge: charge, batt_discharge: dis, load: Math.max(0, pv + buy + dis - sell - charge) };
+if (charge > 0.05) {
+ try {
+  const hours = await h.callWS({ type: 'recorder/statistics_during_period', start_time: new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString(), end_time: now.toISOString(), statistic_ids: ids, period: 'hour', types: ['change'] });
+  if (seq !== this._tSeq || this._c !== c) return;
+  const hs = this._hourSplits(hours, pvIds, y), total = k => hs.reduce((a, x) => a + (x[k] || 0), 0);
+  const close = (k, v) => Math.abs(total(k) - v) <= Math.max(0.5, Math.abs(v) * 0.05);
+  if (hs.length && close('pv', pv) && close('buy', buy) && close('sell', sell) && close('charge', charge) && close('discharge', dis)) {
+   fresh.pvCharge = total('pvCharge'); fresh.gridCharge = total('gridCharge'); fresh.pvDirect = total('pvDirect'); fresh.gridDirect = total('gridDirect');
+  }
+ } catch (e) { /* Aggregate fallback remains energy-conserving. */ }
+}
+if (seq !== this._tSeq || this._c !== c) return;
+this._dmd = fresh;
 this._tT = Date.now(); this._tDk = dk; this._tP = null;
-try { if (!this._invalid) { this._read(); this._ui(); if ((this._sec || 'ring') === 'tech') this._tui(); } } catch (e) {}
+try { if (this.isConnected && !this._invalid) { this._read(); this._ui(); if ((this._sec || 'ring') === 'tech') this._tui(); } } catch (e) {}
 this._tSched(300000);
-}, () => {
+}).catch(() => {
 if (seq !== this._tSeq) return;
 this._tP = null; this._tT = 0; this._tK = '';
 this._tSched(60000);
@@ -2224,16 +2424,22 @@ this._tP = p;
 return p;
 }
 async _year(quick) {
-this._yl = Date.now(); const c = this._c, y = c.year, h = this._h;
-const yPv = Array.isArray(y.pv) ? y.pv.filter(Boolean) : (y.pv ? [y.pv] : []);
-const ids = [...yPv, y.buy, y.sell, y.charge, y.discharge].filter(Boolean);
+this._yl = Date.now(); const c = this._c, y = c && c.year, h = this._h, seq = this._ySeq = (this._ySeq || 0) + 1;
+if (!y || !h) return;
+const validId = id => typeof id === 'string' && !!id.trim();
+const yPv = [...new Set((Array.isArray(y.pv) ? y.pv : [y.pv]).filter(validId))];
+const ids = [...new Set([...yPv, y.buy, y.sell, y.charge, y.discharge].filter(validId))];
+if (!ids.length) return;
 try {
-const now = new Date(), Y0 = now.getFullYear(), cm = now.getMonth(), s = quick ? new Date(Y0, 0, 1) : new Date(y.start_year || (Y0 - 3), 0, 1);
+const now = new Date(), Y0 = now.getFullYear(), cm = now.getMonth(), start = Number(y.start_year);
+const startYear = Number.isInteger(start) && start >= 2000 && start <= Y0 ? start : Y0 - 3;
+const s = new Date(quick ? Y0 : startYear, 0, 1);
+const time = x => x == null || x === '' ? NaN : (typeof x === 'number' || /^\d+$/.test(x) ? Number(x) : Date.parse(x));
 const dkey = this._dayKey(now);
 const key = ids.join('|') + '|' + s.getFullYear() + (quick ? '|q' : '') + '|' + dkey;
 let r;
 const st = (function () { try { return window.localStorage; } catch (e) { return null; } })();
-const sKey = 'pl:y2:' + key;
+const sKey = 'pl:y3:' + key;
 let cachedY = null;
 if (YC && YC.key === key && Date.now() - YC.t < 15 * 60000) r = YC.r;
 else if (YCP && YCP.key === key) r = await YCP.p;
@@ -2247,40 +2453,68 @@ const p = (async () => {
 const jobs = [q(s, now, 'month')];
 for (let yy = s.getFullYear(); yy <= Y0; yy++) jobs.push(q(new Date(yy, cm, 1), yy === Y0 ? now : new Date(yy, cm + 1, 1), 'day'));
 const rs = await Promise.all(jobs), out = {};
-ids.forEach(id => { let a = (rs[0][id] || []).filter(x => new Date(x.start).getMonth() !== cm); for (let k = 1; k < rs.length; k++) a = a.concat(rs[k][id] || []); out[id] = a; });
+ids.forEach(id => { let a = (rs[0][id] || []).filter(x => x && Number.isFinite(time(x.start)) && new Date(time(x.start)).getMonth() !== cm); for (let k = 1; k < rs.length; k++) a = a.concat(rs[k][id] || []); out[id] = a; });
 return out;
 })();
 YCP = { key: key, p: p };
 try { r = await p; } finally { YCP = null; }
 YC = { key: key, r: r, t: Date.now() };
-try { if (st) { st.setItem(sKey, JSON.stringify({ t: Date.now(), r: r })); for (let i = st.length - 1; i >= 0; i--) { const k2 = st.key(i); if (k2 && k2.indexOf('pl:y2:') === 0 && k2 !== sKey) { const o2 = JSON.parse(st.getItem(k2) || 'null'); if (!o2 || !o2.t || Date.now() - o2.t > 86400000) st.removeItem(k2); } } } } catch (e) {}
+try { if (st) { st.setItem(sKey, JSON.stringify({ t: Date.now(), r: r })); for (let i = st.length - 1; i >= 0; i--) { const k2 = st.key(i); if (k2 && (/^pl:y[23]:/.test(k2)) && k2 !== sKey) { const o2 = JSON.parse(st.getItem(k2) || 'null'); if (!o2 || !o2.t || Date.now() - o2.t > 86400000) st.removeItem(k2); } } } } catch (e) {}
 }
+if (seq !== this._ySeq || this._c !== c) return;
 const days = {};
+const coveredYear = new Set(), coveredMonth = new Set(), coveredDay = new Set(), coveredTotal = new Set(), techCoverage = {};
 const dmD = { pv: 0, buy: 0, sell: 0, charge: 0, discharge: 0 }, dmM = { pv: 0, buy: 0, sell: 0, charge: 0, discharge: 0 };
-ids.forEach(id => (r[id] || []).forEach(x => { (days[x.start] = days[x.start] || {})[id] = (x.change || 0) * this._escale(id); }));
+ids.forEach(id => (r[id] || []).forEach(x => {
+ if (!x || x.change == null || x.change === '' || !Number.isFinite(Number(x.change))) return;
+ const t = time(x.start);
+ if (!Number.isFinite(t) || t < +s || t > +now) return;
+ const dt = new Date(t);
+ const scaled = Number(x.change) * this._escale(id);
+ if (!Number.isFinite(scaled)) return;
+ (days[t] = days[t] || {})[id] = scaled;
+ coveredTotal.add(id);
+ const ym = dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0'); if (!techCoverage[id] || ym < techCoverage[id]) techCoverage[id] = ym;
+ if (dt.getFullYear() === Y0) { coveredYear.add(id); if (dt.getMonth() === cm) { coveredMonth.add(id); if (dt.getDate() === now.getDate()) coveredDay.add(id); } }
+}));
 const Y = now.getFullYear(), md = now.getMonth() * 100 + now.getDate();
 const out = {};
-MET.forEach(m => { out[m.k] = { m2: new Array(12).fill(0), ytd: 0, yr: {} }; });
-out.__chg = 0; out.__dis = 0;
+const required = { pv: yPv, buy: [y.buy].filter(validId), sell: [y.sell].filter(validId), load: ids };
+const period = () => ({ m: new Array(12).fill(0), seen: new Array(12).fill(0), closedSeen: new Array(12).fill(0), closed: 0, ytd: 0, rem: 0, first: 12 });
+MET.forEach(m => { const p = period(); out[m.k] = { ...p, m2: p.m, yr: {} }; });
+out.__chg = 0; out.__dis = 0; out.__totalChg = 0; out.__totalDis = 0;
+const covered = set => ids.length > 0 && ids.every(id => set.has(id));
+out.__hasCurrent = covered(coveredYear); out.__hasTotal = covered(coveredTotal); out.__techCoverage = techCoverage;
+out.__flow = { pv: 0, battery: 0, grid: 0, gridCharge: 0 }; out.__totalFlow = { ...out.__flow };
+const addFlow = (target, flow) => Object.keys(target).forEach(k => { target[k] += flow[k] || 0; });
 Object.keys(days).forEach(k => {
 const dt = new Date(isNaN(+k) ? k : +k), o = days[k], g = id => o[id] || 0;
 const pv = yPv.reduce((a, id) => a + g(id), 0), buy = g(y.buy), sell = g(y.sell);
-const load = pv + buy + g(y.discharge) - sell - g(y.charge);
+const load = Math.max(0, pv + buy + g(y.discharge) - sell - g(y.charge));
 const v = { pv, load, buy, sell }, mo = dt.getMonth(), cur = dt.getFullYear() === Y, dmd = mo * 100 + dt.getDate();
 if (cur && mo === cm) { const _ch = g(y.charge), _di = g(y.discharge); const add = o => { o.pv += pv; o.buy += buy; o.sell += sell; o.charge += _ch; o.discharge += _di; }; add(dmM); if (dt.getDate() === now.getDate()) add(dmD); }
-if (cur && dmd <= md) { out.__chg += g(y.charge); out.__dis += g(y.discharge); }
+const flow = allocateLoad(pv, buy, sell, g(y.charge), g(y.discharge));
+if (cur && dmd <= md) { out.__chg += g(y.charge); out.__dis += g(y.discharge); addFlow(out.__flow, flow); }
+out.__totalChg += g(y.charge); out.__totalDis += g(y.discharge); addFlow(out.__totalFlow, flow);
 MET.forEach(m => {
 const q = out[m.k], x = v[m.k];
-if (cur) { q.m2[mo] += x; if (dmd <= md) q.ytd += x; }
-else { const yy = dt.getFullYear(), Z = q.yr[yy] || (q.yr[yy] = { m: new Array(12).fill(0), ytd: 0, rem: 0, first: mo }); Z.m[mo] += x; if (dmd <= md) Z.ytd += x; else Z.rem += x; if (mo < Z.first) Z.first = mo; }
+const yy = dt.getFullYear(), Z = cur ? q : (q.yr[yy] || (q.yr[yy] = period()));
+Z.m[mo] += x; if (dmd <= md) Z.ytd += x; else Z.rem += x;
+const req = required[m.k], complete = req.length > 0 && req.every(id => Object.prototype.hasOwnProperty.call(o,id)) && (m.k !== 'load' || yPv.length > 0 || validId(y.buy));
+if (complete) {
+ Z.seen[mo]++; if (mo < Z.first) Z.first = mo;
+ if (dmd < md) { Z.closedSeen[mo]++; Z.closed += x; }
+}
 });
 });
 const dmd0 = { pv: dmD.pv, grid: dmD.buy, feed: dmD.sell, batt_charge: dmD.charge, batt_discharge: dmD.discharge, load: Math.max(0, dmD.pv + dmD.buy + dmD.discharge - dmD.sell - dmD.charge) };
-if (!this._dmd || this._tDk !== dkey) { this._dmd = dmd0; this._tDk = dkey; }
-this._dmm = { pv: dmM.pv, grid: dmM.buy, feed: dmM.sell, batt_charge: dmM.charge, batt_discharge: dmM.discharge, load: Math.max(0, dmM.pv + dmM.buy + dmM.discharge - dmM.sell - dmM.charge) };
-if (dmM.pv > 0.05 && dmM.charge > 0.05) {
+if (covered(coveredDay) && (!this._dmd || this._tDk !== dkey)) { this._dmd = dmd0; this._tDk = dkey; }
+this._dmm = covered(coveredMonth) ? { pv: dmM.pv, grid: dmM.buy, feed: dmM.sell, batt_charge: dmM.charge, batt_discharge: dmM.discharge, load: Math.max(0, dmM.pv + dmM.buy + dmM.discharge - dmM.sell - dmM.charge) } : null;
+this._dmmKey = dkey.slice(0,7);
+if (this._dmm && dmM.charge > 0.05) {
 try {
 const rh = await h.callWS({ type: 'recorder/statistics_during_period', start_time: new Date(Y, cm, 1).toISOString(), end_time: now.toISOString(), statistic_ids: ids, period: 'hour', types: ['change'] });
+if (seq !== this._ySeq || this._c !== c) return;
 const hs = this._hourSplits(rh, yPv, y);
 if (hs.length) {
 const sumK = k => hs.reduce((a, x) => a + (x[k] || 0), 0);
@@ -2304,27 +2538,32 @@ let _dmx = 0; Object.keys(days).forEach(k => { const dt = new Date(isNaN(+k) ? k
 this._refDay = Math.max(1, _dmx, dmD.pv);
 this._Y = out; this._yy = Y; this._yqk = !!quick;
 setTimeout(() => { if (!this._invalid) { this._read(); this._ui(); if ((this._sec || 'ring') === 'tech') this._tui(); } }, 0);
-const yrs0 = Object.keys(out.pv.yr).map(Number).filter(z => z < Y).sort();
+const yrs0 = [...new Set(MET.flatMap(m => Object.keys(out[m.k].yr).filter(z => out[m.k].yr[z].seen.some(Boolean)).map(Number)))].filter(z => z < Y).sort((a,b) => a-b);
 if (this._cy === undefined || yrs0.indexOf(this._cy) < 0) this._cy = yrs0.indexOf(Y - 1) >= 0 ? Y - 1 : (yrs0.length ? yrs0[yrs0.length - 1] : Y - 1);
 this._yui();
-} catch (e) { this._yl = 0; if (!this._Y) { const R = this.shadowRoot, ysE = R && R.getElementById('ys'), ybE = R && R.getElementById('yb'); if (ysE) ysE.innerHTML = '<div class="st" style="grid-column:1/-1"><div class="l">JAHRESVERGLEICH</div><div class="v" style="font-size:14px;font-weight:500;color:var(--secondary-text-color)">' + T('Daten konnten nicht geladen werden') + '</div></div>'; if (ybE) { ybE.removeAttribute('aria-busy'); ybE.innerHTML = ''; } const ylE = R && R.getElementById('yl'); if (ylE) ylE.textContent = T('Daten konnten nicht geladen werden'); const yaxE = R && R.getElementById('yax'); if (yaxE) yaxE.innerHTML = ''; const cypE = R && R.getElementById('cyp'); if (cypE) cypE.innerHTML = ''; } }
+} catch (e) { if (seq !== this._ySeq || this._c !== c) return; this._yl = 0; if (!this._Y) { const R = this.shadowRoot, ysE = R && R.getElementById('ys'), ybE = R && R.getElementById('yb'); if (ysE) ysE.innerHTML = '<div class="st" style="grid-column:1/-1"><div class="l">JAHRESVERGLEICH</div><div class="v" style="font-size:14px;font-weight:500;color:var(--secondary-text-color)">' + T('Daten konnten nicht geladen werden') + '</div></div>'; if (ybE) { ybE.removeAttribute('aria-busy'); ybE.innerHTML = ''; } const ylE = R && R.getElementById('yl'); if (ylE) ylE.textContent = T('Daten konnten nicht geladen werden'); const yaxE = R && R.getElementById('yax'); if (yaxE) yaxE.innerHTML = ''; const cypE = R && R.getElementById('cyp'); if (cypE) cypE.innerHTML = ''; } }
 this._yq = !!quick;
 this._yg = 0;
 }
 _yui() {
  const R = this.shadowRoot, Q = this._Y; if (!Q || !R.getElementById('mp')) return;
  const k = this._ym, m = MET.find(x => x.k === k), f = (v, d) => this._f(v, d), Y = this._yy, CY = this._cy || (Y - 1), Q0 = Q[k];
- const yrs = Object.keys(Q.pv.yr).map(Number).filter(z => z < Y).sort();
- const Z = Q0.yr[CY] || { m: new Array(12).fill(0), ytd: 0, rem: 0, first: 0 };
- const q = { m1: Z.m, m2: Q0.m2, ytd: Q0.ytd, ytdL: Z.ytd, remL: Z.rem }, fac = q.ytdL > 0 ? Math.min(1.5, Math.max(0.5, q.ytd / q.ytdL)) : 1;
- q.tot1 = q.ytdL + q.remL; q.exp = q.ytd + q.remL * fac;
+ const yrs = Object.keys(Q0.yr).filter(z => Q0.yr[z].seen.some(Boolean)).map(Number).filter(z => z < Y).sort((a,b)=>a-b);
+ const selected = yrs.includes(CY) ? CY : yrs[yrs.length-1]; if (selected !== undefined && selected !== CY) { this._cy = selected; return this._yui(); }
+ const Z = Q0.yr[CY] || { m: new Array(12).fill(0), seen: new Array(12).fill(0), closedSeen: new Array(12).fill(0), closed: 0, ytd: 0, rem: 0, first: 12 };
+ const today = new Date(), cm = today.getMonth(), curHas = Q0.seen.some(Boolean), prevHas = yrs.includes(CY);
+ const allBefore = (v, yy) => Array.from({length:cm},(_,i)=>v.closedSeen[i]>0).every(Boolean) && v.closedSeen[cm] >= Math.min(today.getDate()-1,new Date(yy,cm+1,0).getDate());
+ const prevFull = prevHas && Z.seen.every((n,i)=>n >= (i === cm ? new Date(CY,i+1,0).getDate() : 1));
+ const comparable = curHas && prevHas && allBefore(Q0,Y) && allBefore(Z,CY);
+ const q = { m1: Z.m, m2: Q0.m2, ytd: Q0.ytd, ytdL: Z.closed, remL: Z.ytd+Z.rem-Z.closed }, fac = comparable && q.ytdL > 0 ? Math.min(1.5, Math.max(0.5, Q0.closed / q.ytdL)) : 1;
+ q.tot1 = Z.ytd + Z.rem; q.exp = Q0.closed + q.remL * fac;
  const setH = (el, html) => { if (el && el._plH !== html) { el._plH = html; el.innerHTML = html; } };
  const cyp = R.getElementById('cyp');
  const oldY = cyp.querySelectorAll('button[data-y]');
  const sameY = oldY.length === yrs.length && yrs.every((z, i) => +oldY[i].dataset.y === z);
  if (!sameY) cyp.innerHTML = yrs.map(z => '<button type="button" data-y="' + z + '">' + z + '</button>').join('');
  cyp.querySelectorAll('button[data-y]').forEach(b => {
-  const z = +b.dataset.y, on = z === CY, ttl = Q.pv.yr[z].first > 0 ? T('Daten erst ab Monat') + ' ' + (Q.pv.yr[z].first + 1) : T('vollst\u00e4ndig');
+  const z = +b.dataset.y, on = z === CY, ttl = Q0.yr[z].first > 0 ? T('Daten erst ab Monat') + ' ' + (Q0.yr[z].first + 1) : (Q0.yr[z].seen.every((n,i)=>n >= (i===cm ? new Date(z,i+1,0).getDate() : 1)) ? T('vollst\u00e4ndig') : T('Daten'));
   if (b.classList.contains('on') !== on) b.classList.toggle('on', on);
   if (b.title !== ttl) b.title = ttl;
  });
@@ -2340,33 +2579,33 @@ _yui() {
  const yrEl = R.querySelector('.yr'); if (yrEl) { const cl = 'yr ' + k; if (yrEl.className !== cl) yrEl.className = cl; }
  if (this.dataset && this.dataset.tint !== k) this.dataset.tint = k;
  const ylEl = R.getElementById('yl');
- if (ylEl) { const ylTx = CY + ' ' + T('gegen') + ' ' + Y + (Z.first > 0 ? ' (' + T('Daten') + ' ' + CY + ' ' + T('Daten erst ab Monat') + ' ' + (Z.first + 1) + ')' : ''); if (ylEl.textContent !== ylTx) ylEl.textContent = ylTx; }
- const dl = q.ytdL > 0 ? (q.ytd / q.ytdL - 1) * 100 : 0;
+ if (ylEl) { const ylTx = !prevHas ? T('noch keine Daten') : CY + ' ' + T('gegen') + ' ' + Y + (Z.first > 0 ? ' (' + T('Daten') + ' ' + CY + ' ' + T('Daten erst ab Monat') + ' ' + (Z.first + 1) + ')' : ''); if (ylEl.textContent !== ylTx) ylEl.textContent = ylTx; }
+ const dl = q.ytdL > 0 ? (Q0.closed / q.ytdL - 1) * 100 : 0;
  const kw = v => Math.abs(v) >= 1000 ? f(v / 1000, 1) + '<small>MWh</small>' : f(v, 0) + '<small>kWh</small>';
  const dz = q.tot1 > 0 ? (q.exp / q.tot1 - 1) * 100 : 0;
  const cls = v => Math.abs(v) < 0.5 ? 'eq' : ((v > 0) === (m.good > 0) ? 'up' : 'dn');
  const dl2 = (v, lab2) => '<div><b class="' + cls(v) + '">' + (Math.abs(v) < 0.5 ? '\u2013' : (v > 0 ? '+' : '\u2212')) + f(Math.abs(v), 1) + ' %</b><span class="lb">' + lab2 + '</span></div>';
  setH(R.getElementById('ys'),
   '<div class="ycap">' + Y + ' \u00b7 laufend</div>' +
-  '<div class="kst"><div class="krow"><span class="l">BIS HEUTE</span><span class="v">' + kw(q.ytd) + '</span></div><div class="cmp">' + (q.ytdL > 0 ? dl2(dl, 'GEGEN\u00dcBER ' + CY) : '') + '</div></div>' +
-  '<div class="kst"><div class="krow"><span class="l">ERWARTET</span><span class="v">' + kw(q.exp) + '</span></div><div class="cmp">' + (q.tot1 > 0 ? dl2(dz, 'GEGEN\u00dcBER GESAMTJAHR ' + CY) : '') + '</div></div>' +
+  '<div class="kst"><div class="krow"><span class="l">' + (LANG === 'en' ? 'THROUGH YESTERDAY' : 'BIS GESTERN') + '</span><span class="v">' + (curHas ? kw(Q0.closed) : '–') + '</span></div><div class="cmp">' + (comparable && q.ytdL > 0 ? dl2(dl, 'GEGEN\u00dcBER ' + CY) : '') + '</div></div>' +
+  '<div class="kst"><div class="krow"><span class="l">ERWARTET</span><span class="v">' + (prevFull && comparable ? kw(q.exp) : '–') + '</span></div><div class="cmp">' + (prevFull && comparable && q.tot1 > 0 ? dl2(dz, 'GEGEN\u00dcBER GESAMTJAHR ' + CY) : '') + '</div></div>' +
   '<div class="ydiv"></div>' +
   '<div class="ycap">' + CY + ' \u00b7 vorjahr</div>' +
-  '<div class="kst"><div class="krow"><span class="l">GLEICHER ZEITRAUM</span><span class="v">' + kw(q.ytdL) + '</span></div></div>' +
-  '<div class="kst"><div class="krow"><span class="l">GESAMTJAHR</span><span class="v">' + kw(q.tot1) + '</span></div></div>');
+  '<div class="kst"><div class="krow"><span class="l">GLEICHER ZEITRAUM</span><span class="v">' + (comparable ? kw(q.ytdL) : '–') + '</span></div></div>' +
+  '<div class="kst"><div class="krow"><span class="l">GESAMTJAHR</span><span class="v">' + (prevFull ? kw(q.tot1) : '–') + '</span></div></div>');
  const mo = new Date().getMonth(), mx = Math.max(1, ...q.m1, ...q.m2), lab = 'JFMAMJJASOND';
  const mn = Array.from({ length: 12 }, (_, i) => { try { return new Intl.DateTimeFormat(this._loc(), { month: 'long' }).format(new Date(2020, i, 1)); } catch (e) { return lab[i]; } });
  let b = '', trs = '', tPrev = 0, tCur = 0;
  const specs = [];
  for (let i = 0; i < 12; i++) {
-  const v1 = q.m1[i] || 0, v2 = q.m2[i] || 0, a = v1 / mx * 100, c = v2 / mx * 100, has = i <= mo;
-  tPrev += v1; tCur += has ? v2 : 0;
-  const desc = mn[i] + ': ' + CY + ' ' + f(v1, 0) + ' kWh' + (has ? ', ' + Y + ' ' + f(v2, 0) + ' kWh' : ', ' + Y + ' ' + T('noch keine Daten'));
-  const tip = has ? (Y + ': ' + f(v2, 0) + ' kWh \u00b7 ' + CY + ': ' + f(v1, 0) + ' kWh') : (Y + ': ' + T('noch keine Daten') + ' \u00b7 ' + CY + ': ' + f(v1, 0) + ' kWh');
-  const h1 = (v1 > 0 ? Math.max(3, a) : 0), h2 = (has && v2 > 0 ? Math.max(3, c) : 0);
+  const v1 = q.m1[i] || 0, v2 = q.m2[i] || 0, a = v1 / mx * 100, c = v2 / mx * 100, has = i <= mo && Q0.seen[i] > 0, hasPrev = prevHas && Z.seen[i] > 0;
+  tPrev += hasPrev ? v1 : 0; tCur += has ? v2 : 0;
+  const desc = mn[i] + ': ' + CY + ' ' + (hasPrev ? f(v1, 0) + ' kWh' : T('noch keine Daten')) + (has ? ', ' + Y + ' ' + f(v2, 0) + ' kWh' : ', ' + Y + ' ' + T('noch keine Daten'));
+  const tip = Y + ': ' + (has ? f(v2, 0) + ' kWh' : T('noch keine Daten')) + ' · ' + CY + ': ' + (hasPrev ? f(v1, 0) + ' kWh' : T('noch keine Daten'));
+  const h1 = (hasPrev && v1 > 0 ? Math.max(3, a) : 0), h2 = (has && v2 > 0 ? Math.max(3, c) : 0);
   specs.push({ cur: i === mo, h1: h1 + '%', h2: h2 + '%', desc: desc, tip: tip });
   b += '<div class="mg' + (i === mo ? ' cur' : '') + '" style="--i:' + i + '" role="img" tabindex="0" aria-label="' + desc + '" data-tip="' + tip + '"><div class="mb"><i class="p" style="height:' + h1 + '%"></i><i class="c" style="background:' + m.c + ';height:' + h2 + '%"></i></div><span>' + lab[i] + '</span></div>';
-  trs += '<tr><td>' + mn[i] + '</td><td>' + f(v1, 0) + ' kWh</td><td>' + (has ? f(v2, 0) + ' kWh' : '\u2013') + '</td></tr>';
+  trs += '<tr><td>' + mn[i] + '</td><td>' + (hasPrev ? f(v1, 0) + ' kWh' : '–') + '</td><td>' + (has ? f(v2, 0) + ' kWh' : '\u2013') + '</td></tr>';
  }
  setH(R.getElementById('yax'), '<span>' + f(mx, 0) + '</span><span>' + f(mx / 2, 0) + '</span><span>0 kWh</span>');
  const ybEl = R.getElementById('yb');
@@ -2402,7 +2641,7 @@ _yui() {
    document.addEventListener('pointerdown', this._yTipDoc, true);
   }
  }
- setH(R.getElementById('ylg'), '<span><b class="swp"></b>' + CY + ' \u00b7 ' + f(tPrev, 0) + ' kWh</span><span><b style="background:' + m.c + '"></b>' + Y + ' \u00b7 ' + f(tCur, 0) + ' kWh</span><span class="yunit">' + T('Skala') + ' 0\u2013' + f(mx, 0) + ' kWh</span>');
+ setH(R.getElementById('ylg'), '<span><b class="swp"></b>' + CY + ' \u00b7 ' + (prevHas ? f(tPrev, 0) + ' kWh' : '–') + '</span><span><b style="background:' + m.c + '"></b>' + Y + ' \u00b7 ' + (curHas ? f(tCur, 0) + ' kWh' : '–') + '</span><span class="yunit">' + T('Skala') + ' 0\u2013' + f(mx, 0) + ' kWh</span>');
  setH(R.getElementById('ybtb'), '<table><caption>' + T(m.n) + ', ' + T('Monatswerte in kWh') + '</caption><thead><tr><th>' + T('Monat') + '</th><th>' + CY + '</th><th>' + Y + '</th></tr></thead><tbody>' + trs + '</tbody></table>');
 }
 _ySkeleton() {
@@ -2588,7 +2827,7 @@ _battEta(soc, p) {
 const c = this._c, h = this._h; if (!c) return null;
 const P = Math.abs(p || 0); if (P < 60) return null;
 const win = !!(c.winter_mode && h && h.states[c.winter_mode] && h.states[c.winter_mode].state === 'on');
-const capK = +c.battery_capacity || 0; if (capK <= 0) return null; const cap = capK * (win ? 1 - (+c.winter_reserve || 0) : 1);
+const capK = this._d && this._d.bCap > 0 ? this._d.bCap / 1000 : (+c.battery_capacity || 0); if (capK <= 0) return null; const cap = capK * (win ? 1 - (+c.winter_reserve || 0) : 1);
 const s = Math.min(100, Math.max(0, soc || 0));
 const kW = P / 1000;
 return ((p > 0 ? 100 - s : s) / 100 * cap) / kW;
@@ -2734,21 +2973,28 @@ if (this._fl && this._fl.u >= 1) this._flEnd();
 }
 _h24() {
 const nowMs = Date.now();
-if (this._hcl && nowMs - this._hcl < (this._h24err ? 60000 : 600000)) return;
 const c = this._c; if (!c || !this._h) return;
-const sids = (c.pv_strings || []).map(s => s.entity).filter(Boolean);
-const ids = [c.pv, c.grid_import, c.grid_export, c.grid, c.battery, c.battery_in, c.battery_out, ...sids].filter(Boolean);
-if (!ids.length) return;
+const sids = (c.pv_strings || []).map(s => typeof s === 'string' ? s : s && s.entity);
+const ids = [...new Set([c.pv, c.grid_import, c.grid_export, c.grid, c.battery, c.battery_in, c.battery_out, ...sids].filter(id => typeof id === 'string' && id))];
+const key = JSON.stringify(ids);
+if (key !== this._h24key) { this._h24key = key; this._hcl = 0; this._hc = null; this._h24err = false; this._h24req = null; }
+if (!ids.length) { this._hc = {}; return; }
+if (this._hcl && nowMs - this._hcl < (this._h24err ? 60000 : 600000)) return;
 this._hcl = nowMs;
-const now = new Date(), st = new Date(now.getTime() - 25 * 3600e3);
-this._h.callWS({ type: 'recorder/statistics_during_period', start_time: st.toISOString(), end_time: now.toISOString(), statistic_ids: ids, period: 'hour', types: ['mean'] })
-.then(r => { this._h24err = false; this._hc = r; this._drawChart(); this._drawStrings(); this._drawGrid(); this._drawBatt(); }).catch(() => { this._h24err = true; this._drawChart(); this._drawStrings(); this._drawGrid(); this._drawBatt(); });
+const req = {}; this._h24req = req;
+const now = new Date(), st = new Date(now.getTime() - 24 * 3600e3);
+const render = () => { this._drawChart(); this._drawStrings(); this._drawGrid(); this._drawBatt(); };
+Promise.resolve().then(() => this._h.callWS({ type: 'recorder/statistics_during_period', start_time: st.toISOString(), end_time: now.toISOString(), statistic_ids: ids, period: 'hour', units: { power: 'W' }, types: ['mean'] }))
+.then(r => { if (this._h24req !== req) return; this._h24err = false; this._hc = r || {}; render(); })
+.catch(() => { if (this._h24req !== req) return; this._h24err = true; this._hc = null; render(); });
 }
 _ser(id) {
 if (!id || !this._hc) return [];
 const now = Date.now(), t0 = now - 24 * 3600e3;
-return (this._hc[id] || []).map(p => [+new Date(p.start), p.mean || 0]).filter(p => p[0] >= t0 - 1800e3);
+return (this._hc[id] || []).filter(p => p && typeof p.mean === 'number' && Number.isFinite(p.mean))
+.map(p => [+new Date(p.start), p.mean]).filter(p => p[0] >= t0 && p[0] <= now).sort((a,b) => a[0]-b[0]);
 }
+
 _areaAnimate(cvId) {
  const R = this.shadowRoot; if (!R) return;
  const cv = R.getElementById(cvId); if (!cv) return;
@@ -2797,7 +3043,7 @@ _area(cvId, data, title, names) {
  const mainCtx = cv.getContext('2d'); mainCtx.setTransform(dpr, 0, 0, dpr, 0, 0); mainCtx.clearRect(0, 0, W, H);
  cv.setAttribute('role', 'img'); cv.setAttribute('tabindex', '0');
  const ttl = title || '24-Stunden-Verlauf'; const ttlT = T(ttl);
- data = (data || []).filter(s => s.pts && s.pts.length > 1);
+ data = (data || []).map((s, i) => ({...s, name: T((names || [])[i] || 'Wert')})).filter(s => s.pts && s.pts.length);
  const sr = box.querySelector('.sr');
  const hideTip = () => { tip.classList.remove('on'); ov.innerHTML = ''; if (this._areaT) this._areaT[cvId] = null; };
  const state = this._areaP || (this._areaP = {});
@@ -2805,11 +3051,9 @@ _area(cvId, data, title, names) {
   const m = this._h24err ? T('Keine Daten verfügbar') : (!this._hc ? T('Daten werden geladen \u2026') : T('Keine Daten in den letzten 24 Stunden'));
   msg.textContent = m; msg.hidden = false; cv.setAttribute('aria-label', ttlT + ': ' + m); if (sr) sr.innerHTML = ''; delete state[cvId]; hideTip(); return;
  }
- let mx = 0, mn = 0, tMin = Infinity, tMax = -Infinity;
- data.forEach(s => s.pts.forEach(p => { if (p[1] > mx) mx = p[1]; if (p[1] < mn) mn = p[1]; if (p[0] < tMin) tMin = p[0]; if (p[0] > tMax) tMax = p[0]; }));
- if (mx - mn < 1 || !(tMax > tMin)) {
-  msg.textContent = T('Keine Messwerte für die letzten 24 Stunden'); msg.hidden = false; cv.setAttribute('aria-label', ttlT + ': ' + T('noch keine Messwerte für die letzten 24 Stunden')); if (sr) sr.innerHTML = ''; delete state[cvId]; hideTip(); return;
- }
+ let mx = 0, mn = 0, tMax = Date.now(), tMin = tMax - 24 * 3600e3;
+ data.forEach(s => s.pts.forEach(p => { if (p[1] > mx) mx = p[1]; if (p[1] < mn) mn = p[1]; }));
+ if (mx - mn < 1) { if (mn < 0) mn = -1; else mx = 1; }
  msg.hidden = true; msg.textContent = '';
  const layer = () => { const c = document.createElement('canvas'); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return [c, x]; };
  const [baseCv, baseCtx] = layer(), [dataCv, dataCtx] = layer();
@@ -2861,7 +3105,10 @@ _area(cvId, data, title, names) {
  });
  ctx = dataCtx;
  data.forEach((s, si) => {
-  const pts = s.pts, col = s.col.join(','), di = si % 3;
+  const segments = [];
+  for (const p of s.pts) { let last=segments[segments.length-1]; if (!last || p[0]-last[last.length-1][0] > 90 * 6e4) { last=[]; segments.push(last); } last.push(p); }
+  const col = s.col.join(','), di = si % 3;
+  segments.forEach(pts => {
   const trace = () => {
    ctx.beginPath();
    pts.forEach((p, k) => {
@@ -2885,6 +3132,7 @@ _area(cvId, data, title, names) {
   if (di === 0) { ctx.fillStyle = 'rgb(' + col + ')'; ctx.fillRect(X(lp[0]) - 2.8, Y(lp[1]) - 2.8, 5.6, 5.6); }
   else if (di === 1) { ctx.beginPath(); ctx.arc(X(lp[0]), Y(lp[1]), 2.8, 0, 6.2832); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); }
   else { const x0 = X(lp[0]), y0 = Y(lp[1]); ctx.beginPath(); ctx.moveTo(x0, y0 - 3.6); ctx.lineTo(x0 + 3.6, y0); ctx.lineTo(x0, y0 + 3.6); ctx.lineTo(x0 - 3.6, y0); ctx.closePath(); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); }
+  });
  });
  const out = mainCtx;
  out.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2892,7 +3140,8 @@ _area(cvId, data, title, names) {
  out.drawImage(baseCv, 0, 0, W, H);
  out.drawImage(dataCv, 0, 0, W, H);
  box._plScene = { base: baseCv, data: dataCv, dpr: dpr, W: W, H: H, L: L, w: w };
- const nm = (names || []).map(x => T(x));
+ const nm = data.map(s => s.name);
+ const safeName = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
  const parts = data.map((s, i) => {
   const pts = s.pts; let hi = pts[0], lo = pts[0];
   pts.forEach(p => { if (p[1] > hi[1]) hi = p; if (p[1] < lo[1]) lo = p; });
@@ -2901,13 +3150,13 @@ _area(cvId, data, title, names) {
   return (nm[i] || T('Wert')) + ' ' + T('maximal') + ' ' + fmt(hi[1]) + ' ' + T('um') + ' ' + tH + ', ' + T('zuletzt') + ' ' + fmt(last[1]);
  }).join('; ');
  cv.setAttribute('aria-label', ttlT + ', ' + T('letzte 24 Stunden') + ': ' + parts + '. ' + T('Mit den Pfeiltasten Werte abfragen.'));
- const sig = ttl + '|' + data.map(s => s.pts.length + ':' + s.pts[0][0] + ':' + s.pts[s.pts.length - 1][0]).join('|');
+ const sig = JSON.stringify([ttl, nm, loc, data.map(s => s.pts)]);
  if (sr && box._sig !== sig) {
   box._sig = sig;
   const map = new Map();
   data.forEach((s, i) => s.pts.forEach(p => { const k = Math.round(p[0] / 6e4); const row = map.get(k) || []; row[i] = p[1]; map.set(k, row); }));
   const rows = [...map.entries()].sort((a, b) => a[0] - b[0]).map(([k, row]) => '<tr><td>' + new Date(k * 6e4).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }) + '</td>' + data.map((s, i) => '<td>' + (row[i] === undefined ? '–' : fmt(row[i])) + '</td>').join('') + '</tr>').join('');
-  sr.innerHTML = '<table><caption>' + ttlT + ', ' + T('letzte 24 Stunden') + '</caption><thead><tr><th>' + T('Zeit') + '</th>' + data.map((s, i) => '<th>' + (nm[i] || (T('Wert') + ' ' + (i + 1))) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table>';
+  sr.innerHTML = '<table><caption>' + ttlT + ', ' + T('letzte 24 Stunden') + '</caption><thead><tr><th>' + T('Zeit') + '</th>' + data.map((s, i) => '<th>' + safeName(nm[i] || (T('Wert') + ' ' + (i + 1))) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table>';
  }
  const tset = new Set(); data.forEach(s => s.pts.forEach(p => tset.add(p[0])));
  const P = { box, cv, ov, tip, data, names: nm, title: ttl, W, H, L, Rr, Tp, B, w, h, tMin, tMax, X, Y, fsp, fmt, loc, times: [...tset].sort((a, b) => a - b) };
@@ -2960,7 +3209,7 @@ _areaShow(cvId, t) {
  P.ov.setAttribute('viewBox', '0 0 ' + P.W + ' ' + P.H);
  P.ov.innerHTML = g;
  const tl = new Date(t).toLocaleTimeString(P.loc, { hour: '2-digit', minute: '2-digit' });
- P.tip.innerHTML = '<div class="ctt">' + tl + '</div>' + rows.map(r => '<div class="tr"><span>' + r.name + '</span><b>' + P.fmt(r.v) + '</b></div>').join('');
+ P.tip.innerHTML = '<div class="ctt">' + tl + '</div>' + rows.map(r => '<div class="tr"><span>' + String(r.name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</span><b>' + P.fmt(r.v) + '</b></div>').join('');
  P.tip.classList.add('on');
  const tw = P.tip.offsetWidth, th = P.tip.offsetHeight;
  let left = px + 12; if (left + tw > P.W - 4) left = px - tw - 12; left = Math.max(4, Math.min(P.W - tw - 4, left));
@@ -3003,7 +3252,7 @@ _areaKey(cvId, e) {
 _drawStrings() {
 const c = this._c; if (!c) return;
 const tk = this._tk || {}; const cols = [tk.s1 || [255, 183, 77], tk.s2 || [255, 167, 38], tk.s3 || [239, 108, 0]];
-const strs = c.pv_strings || []; this._area('h24s', strs.map((s, k) => ({ col: cols[k % 3], pts: this._ser(s.entity) })), 'PV-Strings', strs.map((s, k) => (typeof s === 'string' ? ('String ' + (k + 1)) : (s.name || ('String ' + (k + 1))))));
+const strs = c.pv_strings || []; if (!strs.length) { this._area('h24s', [{ col: (this._tk && this._tk.pvLine) || [255, 167, 38], pts: this._pvPts() }], 'Photovoltaik', ['Photovoltaik']); return; } this._area('h24s', strs.map((s, k) => ({ col: cols[k % 3], pts: this._ser(typeof s === 'string' ? s : s && s.entity) })), 'PV-Strings', strs.map((s, k) => (typeof s === 'string' ? ('String ' + (k + 1)) : (s.name || ('String ' + (k + 1))))));
 }
 _drawGrid() {
  const c = this._c; if (!c) return;
@@ -3012,39 +3261,34 @@ _drawGrid() {
  else this._area('h24n', [{ col: (this._tk && this._tk.grid) || [77, 141, 255], pts: this._ser(c.grid) }], 'Netzleistung', ['Netz']);
 }
 
+_combinePower(sources) {
+const inputs = sources.filter(s => s[0]);
+if (!inputs.length) return [];
+const maps = inputs.map(([id, sign]) => new Map(this._ser(id).map(([t,v]) => [t,v*sign])));
+return [...maps[0]].filter(([t]) => maps.every(m => m.has(t))).map(([t]) => [t, maps.reduce((sum,m) => sum + m.get(t),0)]).sort((a,b)=>a[0]-b[0]);
+}
 _gridPts() {
 const c = this._c; if (!c) return [];
-const gi = this._ser(c.grid_import), ge = this._ser(c.grid_export);
-if (!gi.length && !ge.length) return this._ser(c.grid);
-const m = {};
-gi.forEach(p => { m[p[0]] = (m[p[0]] || 0) + p[1]; });
-ge.forEach(p => { m[p[0]] = (m[p[0]] || 0) - p[1]; });
-return Object.keys(m).map(k => [+k, m[k]]).sort((a, b) => a[0] - b[0]);
+const combined = this._combinePower([[c.grid_import, 1],[c.grid_export,-1]]);
+return combined.length ? combined : this._ser(c.grid);
 }
 _battPts() {
 const c = this._c; if (!c) return [];
-const b = this._ser(c.battery);
-if (b.length) return b;
-const bi = this._ser(c.battery_in), bo = this._ser(c.battery_out);
-const m = {};
-bo.forEach(p => { m[p[0]] = (m[p[0]] || 0) + p[1]; });
-bi.forEach(p => { m[p[0]] = (m[p[0]] || 0) - p[1]; });
-return Object.keys(m).map(k => [+k, m[k]]).sort((a, b) => a[0] - b[0]);
+const direct = this._ser(c.battery);
+return direct.length ? direct : this._combinePower([[c.battery_out,1],[c.battery_in,-1]]);
 }
 _pvPts() {
-const c = this._c; if (!c) return [];
-const direct = this._ser(c.pv);
-if (direct.length) return direct;
-const m = {};
-(c.pv_strings || []).forEach(s => this._ser(typeof s === 'string' ? s : (s && s.entity)).forEach(p => { m[p[0]] = (m[p[0]] || 0) + p[1]; }));
-return Object.keys(m).map(k => [+k, m[k]]).sort((a, b) => a[0] - b[0]);
+const c=this._c; if (!c) return [];
+const direct=this._ser(c.pv);
+return direct.length ? direct : this._combinePower((c.pv_strings || []).map(s => [typeof s === 'string' ? s : s && s.entity,1]));
 }
+
 _drawBatt() {
 const c = this._c; if (!c) return;
 this._area('h24b', [{ col: (this._tk && this._tk.batt) || [38, 166, 154], pts: this._battPts() }], 'Batterieleistung', ['Batterie']);
 }
 _drawChart() {
-const c = this._c; if (!c || !this._hc) return;
+const c = this._c; if (!c) return;
 this._area('h24', [
 { col: (this._tk && this._tk.pvLine) || [255, 167, 38], pts: this._pvPts() },
 { col: (this._tk && this._tk.grid) || [77, 141, 255], pts: this._gridPts() },
@@ -3098,7 +3342,7 @@ this._mf = false; this._fl = null; clearTimeout(this._mt);
    ------------------------------------------------------------------ */
 const clone = o => JSON.parse(JSON.stringify(o || {}));
 const isEmpty = v => v === '' || v === undefined || v === null || (typeof v === 'number' && isNaN(v));
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = escapeHTML;
 
 const ENT = { entity: {} };
 const ENT_SENSOR = { entity: { domain: ['sensor'] } };

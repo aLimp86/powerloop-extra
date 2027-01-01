@@ -134,3 +134,9 @@ German and English are built in, following your Home Assistant language. Overrid
 ## License
 
 MIT – see [LICENSE](LICENSE).
+
+## Notes on data and testing
+
+An unavailable reading is not a measured zero. With configured savings/feed-in amount sensors, the Money and Tech cards use those readings where applicable. Otherwise, monetary values derived from energy history use the current tariff and are estimates; net meters cannot identify the original energy source of every battery discharge.
+
+For development on Linux with Node.js 22 or newer, run `npm install` and `npm test`. The tests mount the actual cards in headless Chromium with synthetic Home Assistant state and recorder responses. No Home Assistant instance is needed.
