@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.2.0-beta.1 – 2027-01-01
+
+- Add the new read-only PowerLoop Charge card, with optional wallbox and car sensor configuration, four embedded anonymous EV silhouettes, charging session and source metrics, and a visual editor.
+- Keep all five v3.1.3 companion cards with their existing configuration.
+- Bundle all six cards in a single Home Assistant resource; add model and responsive browser tests.
+- Beta: real vehicle integration coverage is still being validated.
+
 ## 3.1.3 – 2027-01-01
 
 ### Fixed

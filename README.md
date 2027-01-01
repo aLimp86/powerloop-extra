@@ -1,6 +1,6 @@
 # PowerLoop Extra Cards
 
-**The five companion cards to [PowerLoop Card](https://github.com/aLimp86/powerloop-card)** – history charts, cost balance, year comparison, plant data and the consumer list.
+**The six companion cards to [PowerLoop Card](https://github.com/aLimp86/powerloop-card)** – history charts, cost balance, year comparison, plant data, the consumer list and EV charging.
 
 They follow the same idea as the ring: **one click, done.** Add a card and it picks up what your Home Assistant Energy dashboard already knows. One button in the editor fills the rest – prices, year statistics and the consumers that also expose a power sensor.
 
@@ -19,6 +19,7 @@ They follow the same idea as the ring: **one click, done.** Add a card and it pi
 | `custom:powerloop-year-card` | year comparison with monthly bars |
 | `custom:powerloop-tech-card` | technical plant data incl. payback |
 | `custom:powerloop-consumer-card` | device list with its own consumption chart |
+| `custom:powerloop-charge-card` | EV and wallbox charging (beta) |
 
 ## One-click setup
 
@@ -140,3 +141,26 @@ MIT – see [LICENSE](LICENSE).
 An unavailable reading is not a measured zero. With configured savings/feed-in amount sensors, the Money and Tech cards use those readings where applicable. Otherwise, monetary values derived from energy history use the current tariff and are estimates; net meters cannot identify the original energy source of every battery discharge.
 
 For development on Linux with Node.js 22 or newer, run `npm install` and `npm test`. The tests mount the actual cards in headless Chromium with synthetic Home Assistant state and recorder responses. No Home Assistant instance is needed.
+
+
+## Charge Card (beta)
+
+![PowerLoop Charge Card](docs/charge-preview.png)
+
+The all-new **PowerLoop Charge** card is included in the same JavaScript resource. It is read-only and uses actual Home Assistant sensor values, with no demo mode or external artwork requests. Choose from four anonymous EV silhouettes (compact, SUV, sedan, sport). The card can work with just a wallbox sensor; every other field is optional. Configure it using the visual editor or YAML:
+
+```yaml
+type: custom:powerloop-charge-card
+title: Electric mobility
+vehicle_style: compact
+entities:
+  power: sensor.wallbox_charging_power
+  status: sensor.wallbox_status
+  soc: sensor.vehicle_battery_level
+  target_soc: number.vehicle_charge_limit
+  session_energy: sensor.wallbox_session_energy
+```
+
+Replace the example IDs with your own entities. Choose explicitly vehicle-assigned power sensors for the optional solar/grid/battery source split, not household totals. Unconfigured sections are hidden and missing values are marked with a dash, not invented. The card does not control any devices.
+
+See [Charge Card configuration and integrations](docs/charge-card.md) for all options and supported sensor types. The five existing cards retain their configuration. If you previously added the standalone beta resource, remove that duplicate resource once this bundle is loaded. For development, run `npm run build` to regenerate the single JavaScript bundle, and `npm test` to run the regression suites.
