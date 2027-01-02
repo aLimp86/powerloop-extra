@@ -1,7 +1,7 @@
-/*! PowerLoop Charge Card v0.1.0-beta.1 | Read-only Home Assistant EV dashboard | MIT */
+/*! PowerLoop Charge Card v0.1.0 | Read-only Home Assistant EV dashboard | MIT */
 (() => {
 'use strict';
-const VERSION='0.1.0-beta.1';
+const VERSION='0.1.0';
 const ART=/*__ART__*/{};
 const FIELD_GROUPS=[
  ['charging','Laden & Wallbox','Charging & wallbox',[
@@ -349,6 +349,14 @@ ha-card{display:block;overflow:hidden;border-radius:var(--ha-card-border-radius,
 @container pc (min-width:650px){.hero{grid-template-columns:1.45fr 1fr}.hero-picture{max-height:200px}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.columns>.section{margin-top:12px}.columns>.section:only-child{grid-column:1/-1}.shell{padding:18px 22px}}
 @container pc (max-width:360px){.hero{gap:7px;grid-template-columns:1.25fr 1fr;padding:12px 0}.hero-picture{height:100px}.hero-power .value{font-size:29px}.caption{font-size:11px}.name{font-size:14px}.metrics{gap:8px}.metric-value{font-size:18px}.metric-label{font-size:10px}.battery-meta{gap:3px 7px}.time-item{gap:5px}}
 @container pc (max-width:270px){.hero{grid-template-columns:1fr}.hero-picture{height:100px}.hero-power{text-align:left}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.head{align-items:flex-start}.status{max-width:45%}}
+
+.session-metrics:has(.session-energy):has(.session-cost){grid-template-columns:repeat(3,minmax(0,1fr))}
+.session-metrics:has(.session-energy):has(.session-cost):not(:has(.session-duration)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.session-metrics .session-cost{text-align:right}
+@container pc (max-width:360px){
+ .session-metrics:has(.session-energy):has(.session-cost){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .session-metrics:has(.session-energy):has(.session-cost) .session-duration{order:3;grid-column:1/-1}
+}
 :focus-visible{outline:2px solid var(--primary-color,#7297d1);outline-offset:3px}
 `;
 const LABELS={
@@ -378,11 +386,11 @@ function markup(d,locale,open=false){
  }
  let session='';
  const s=d.session;let sessionMetrics='';
- if(d.c.entities.session_energy)sessionMetrics+=metric(l('Geladen','Charged'),s.energy,'kWh',1);
- if(d.c.entities.duration)sessionMetrics+='<div class="metric"><div class="metric-label">'+l('Ladedauer','Duration')+'</div><div class="metric-value duration-value">'+ESC(duration(s.duration))+'</div></div>';
- if(d.c.entities.session_cost)sessionMetrics+=metric(l('Kosten','Cost'),s.cost,({EUR:'€',USD:'$',GBP:'£'}[s.costUnit]||s.costUnit||''),2);
+ if(d.c.entities.session_energy)sessionMetrics+=metric(l('Geladen','Charged'),s.energy,'kWh',1,'','session-energy');
+ if(d.c.entities.duration)sessionMetrics+='<div class="metric session-duration"><div class="metric-label">'+l('Ladedauer','Duration')+'</div><div class="metric-value duration-value">'+ESC(duration(s.duration))+'</div></div>';
+ if(d.c.entities.session_cost)sessionMetrics+=metric(l('Kosten','Cost'),s.cost,({EUR:'€',USD:'$',GBP:'£'}[s.costUnit]||s.costUnit||''),2,'','session-cost');
  const solar=d.c.entities.session_solar_share?'<div class="solar-share"><span>'+l('Solaranteil Session','Session solar share')+'</span><div class="solar-track"><i style="width:'+(s.solar??0)+'%"></i></div><b>'+ESC(f(s.solar))+' %</b></div>':'';
- if(sessionMetrics||solar)session='<section class="section"><div class="section-head"><div class="section-label">'+l('Ladevorgang','Charging session')+'</div></div>'+(sessionMetrics?'<div class="metrics">'+sessionMetrics+'</div>':'')+solar+'</section>';
+ if(sessionMetrics||solar)session='<section class="section"><div class="section-head"><div class="section-label">'+l('Ladevorgang','Charging session')+'</div></div>'+(sessionMetrics?'<div class="metrics session-metrics">'+sessionMetrics+'</div>':'')+solar+'</section>';
  const t=d.technical;
  const row=(name,value)=>'<div class="techrow"><span>'+ESC(name)+'</span><b>'+ESC(value)+'</b></div>';
  const rows=[];
@@ -465,6 +473,6 @@ class PowerLoopChargeEditor extends HTMLElement{
 if(!customElements.get('powerloop-charge-card-editor'))customElements.define('powerloop-charge-card-editor',PowerLoopChargeEditor);
 if(!customElements.get('powerloop-charge-card'))customElements.define('powerloop-charge-card',PowerLoopChargeCard);
 window.customCards=window.customCards||[];
-if(!window.customCards.some(c=>c.type==='powerloop-charge-card'))window.customCards.push({type:'powerloop-charge-card',name:'PowerLoop Charge',description:'Live EV and wallbox charging dashboard',preview:false,documentationURL:'https://github.com/aLimp86/powerloop-extra#charge-card-beta'});
+if(!window.customCards.some(c=>c.type==='powerloop-charge-card'))window.customCards.push({type:'powerloop-charge-card',name:'PowerLoop Charge',description:'Live EV and wallbox charging dashboard',preview:false,documentationURL:'https://github.com/aLimp86/powerloop-extra#charge-card'});
 console.info('PowerLoop Charge '+VERSION);
 })();
