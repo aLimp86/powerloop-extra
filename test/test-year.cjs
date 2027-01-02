@@ -5,8 +5,6 @@ const fs=require('node:fs');
 (async()=>{
  const pkg=(await import(process.env.CHROMIUM_MODULE || '@sparticuz/chromium')).default;
  const br=await chromium.launch({executablePath:await pkg.executablePath(),args:pkg.args,headless:true});
- const main=fs.readFileSync(path.resolve('../powerloop-card/dist/powerloop-card.js'),'utf8');
- const allocate=main.slice(main.indexOf('function allocateLoad('),main.indexOf('const fr = '));
  try {
  for(const file of process.argv.slice(2)){
   const page=await br.newPage({viewport:{width:520,height:800},timezoneId:'Europe/Berlin'});
@@ -14,7 +12,7 @@ const fs=require('node:fs');
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.setContent('<html style="--ha-card-background:#1c1c1c;--primary-text-color:#eee;--secondary-text-color:#aaa"><body><div id="mount"></div></body></html>');
   const source=fs.readFileSync(path.resolve(file),'utf8');
-  if(!source.includes('function allocateLoad(')) await page.addScriptTag({content:allocate});
+  assert.ok(source.includes('function allocateLoad('),'Extra bundle must include the shared allocation function');
   await page.addScriptTag({path:path.resolve(file)});
   await page.evaluate(()=>{
     const ids=['pv','buy','sell','charge','discharge'].map(k=>'sensor.'+k);

@@ -22,6 +22,17 @@ views:
 
       - type: custom:powerloop-money-card
         language: en
+        pv: sensor.pv_power
+        load: sensor.house_power
+        grid_import: sensor.grid_import
+        grid_export: sensor.grid_export
+        battery: sensor.battery_power
+        year:
+          pv: sensor.pv_energy_total
+          buy: sensor.grid_import_total
+          sell: sensor.grid_export_total
+          charge: sensor.battery_charge_total
+          discharge: sensor.battery_discharge_total
         price: input_number.electricity_price
         feed_in_price: input_number.feed_in_price
 
@@ -40,7 +51,7 @@ views:
       - type: custom:powerloop-tech-card
         language: en
         commissioned: "2023-09-25"
-        cost: 16681.65
+        cost: 15000
         strings: 2
         pv_capacity_entity: sensor.pv_capacity
         battery_capacity_entity: sensor.battery_capacity
@@ -60,3 +71,12 @@ views:
           - name: Dryer
             entity: sensor.dryer_power
             icon: mdi:tumble-dryer
+
+      - type: custom:powerloop-charge-card
+        title: Electric mobility
+        vehicle_style: compact
+        entities:
+          power: sensor.wallbox_charging_power
+          status: sensor.wallbox_status
+          soc: sensor.vehicle_battery_level
+          session_energy: sensor.wallbox_session_energy
