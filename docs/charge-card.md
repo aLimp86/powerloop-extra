@@ -1,4 +1,4 @@
-# PowerLoop Charge Card (Beta)
+# PowerLoop Charge Card
 
 Die Karte ist in PowerLoop Extra integriert. Es wird keine zusätzliche JavaScript-Ressource benötigt.
 
