@@ -1,14 +1,15 @@
 /*!
- * PowerLoop Extra Cards v3.2.0-beta.1
- * Optional companion cards for PowerLoop (details, cost, year, plant, consumers)
+ * PowerLoop Extra Cards v3.2.0
+ * Optional companion cards for PowerLoop (details, cost, year, plant, consumers, charge)
  * MIT License · https://github.com/aLimp86/powerloop-extra
  */
 (() => {
-const VERSION = '3.2.0-beta.1';
+const VERSION = '3.2.0';
 
 let LANG = 'de';
-const EN = {"PHOTOVOLTAIK": "PHOTOVOLTAIC", "HAUPTVERBRAUCHER": "MAIN CONSUMER", "HAUSVERBRAUCH": "HOUSE CONSUMPTION", "AUTARKIE": "SELF-SUFFICIENCY", "AUTARKIE HEUTE": "SELF-SUFFICIENCY TODAY", "AUTARKIE JETZT": "SELF-SUFFICIENCY NOW", "SELBSTVERBRAUCH": "SELF-CONSUMPTION", "SELBSTVERBRAUCH HEUTE": "SELF-CONSUMPTION TODAY", "SELBSTVERBRAUCH JETZT": "SELF-CONSUMPTION NOW", "GESPART": "SAVED", "NETZKOSTEN": "GRID COST", "BATTERIE": "BATTERY", "NETZ": "GRID", "ERZEUGUNG": "GENERATION", "VERBRAUCH": "CONSUMPTION", "\u00dcBERSCHUSS": "SURPLUS", "DEFIZIT": "DEFICIT", "BEZUG": "IMPORT", "EINSPEISUNG": "EXPORT", "ALLE": "ALL", "ALLE WERTE": "ALL VALUES", "JETZT": "NOW", "HEUTE": "TODAY", "GESTERN": "YESTERDAY", "TAG": "DAY", "MONAT": "MONTH", "JAHR": "YEAR", "JAHRE": "YEARS", "GESAMT": "TOTAL", "DETAILS": "DETAILS", "KOSTENBILANZ": "COST BALANCE", "JAHRESVERGLEICH": "YEAR COMPARISON", "ANLAGE": "PLANT", "VERBRAUCHER": "CONSUMERS", "GER\u00c4TE": "DEVICES", "TECHNIK": "TECH", "KENNDATEN": "KEY DATA", "INBETRIEBNAHME": "COMMISSIONED", "BETRIEBSDAUER": "OPERATING TIME", "LEISTUNGSDATEN": "POWER DATA", "PV-GR\u00d6SSE": "PV SIZE", "SPEICHER": "STORAGE", "WECHSELRICHTER": "INVERTER", "STRINGS": "STRINGS", "GESAMTERTRAG": "TOTAL YIELD", "ERTRAG": "YIELD", "ERTRAG HEUTE": "YIELD TODAY", "ERTRAG PRO JAHR": "YIELD PER YEAR", "MODELL": "MODEL", "SERIENNUMMER": "SERIAL NUMBER", "SPEICHERTYP": "BATTERY TYPE", "EINSPEISEBEGRENZUNG": "EXPORT LIMIT", "ANSCHAFFUNG": "ACQUISITION", "AMORTISATION": "PAYBACK", "INVESTITION UND TARIFE": "INVESTMENT AND TARIFFS", "STROMPREIS": "ELECTRICITY PRICE", "EINSPEISESATZ": "FEED-IN RATE", "EINSPEISEVERG\u00dcTUNG": "FEED-IN TARIFF", "ERTR\u00c4GE UND PROGNOSE": "YIELD AND FORECAST", "GESPEICHERT": "STORED", "GELADEN": "CHARGED", "ENTLADEN": "DISCHARGING", "LADEMODUS": "CHARGE MODE", "BACKUP-MODUS": "BACKUP MODE", "ERL\u00d6S": "REVENUE", "PROGNOSE": "FORECAST", "GESAMTJAHR": "FULL YEAR", "BIS HEUTE": "TO DATE", "ERWARTET": "EXPECTED", "GLEICHER ZEITRAUM": "SAME PERIOD", "RESTBETRAG": "REMAINING", "EINSPARUNG UND EINSPEISUNG": "SAVINGS AND EXPORT", "STROMKOSTEN GESPART": "ELECTRICITY COST SAVED", "KOSTEN": "COSTS", "JETZT \u00b7 AUFTEILUNG DER LAST": "NOW \u00b7 LOAD BREAKDOWN", "BEREIT": "READY", "RUHT": "IDLE", "L\u00c4DT": "CHARGING", "L\u00c4DT \u2026": "CHARGING\u2026", "ENTL\u00c4DT": "DISCHARGING", "KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE", "MOMENTAN KEINE LAST": "NO LOAD RIGHT NOW", "VERBRAUCHER W\u00c4HLEN": "SELECT CONSUMER", "DATEN WERDEN GELADEN \u2026": "LOADING DATA\u2026", "VERLAUF ANZEIGEN": "SHOW HISTORY", "ERST AB MONAT": "MONTHLY ONWARDS", "SONNENAUFGANG": "SUNRISE", "SONNENUNTERGANG": "SUNSET", "TECHNISCHE FAKTEN ZUR ANLAGE": "TECHNICAL FACTS ABOUT THE PLANT", "VORJAHR": "PREVIOUS YEAR", "LAUFEND": "CURRENT", "MWh/Jahr": "MWh/year", "\u20ac/Jahr": "\u20ac/year", "\u20ac/JAHR": "\u20ac/YEAR", "AUS": "OFF", "EIN": "ON", "JAHRESVERGLEICH (STATISTIKEN)": "YEAR COMPARISON (STATISTICS)", "Allgemein": "General", "Live-Leistung (W)": "Live power (W)", "Preise": "Prices", "Tageswerte (kWh)": "Daily values (kWh)", "Monatswerte (kWh)": "Monthly values (kWh)", "Batterie, Autarkie & Modi": "Battery, self-sufficiency & modes", "Kosten & Verg\u00fctung (\u20ac)": "Cost & feed-in (\u20ac)", "Jahresvergleich (Statistiken)": "Year comparison (statistics)", "Referenzwerte f\u00fcr Skalen": "Reference values for scales", "Anlage (Kartentyp \u201eAnlage\u201c)": "Plant (card type \"Plant\")", "PV-Strings": "PV strings", "Verbraucher (Kartentyp \u201eVerbraucher\u201c)": "Consumers (card type \"Consumers\")", "Hauptverbraucher (optional)": "Main consumers (optional)", "Anlagen-Kennzahlen": "Plant figures", "Batterieleistung (Vorzeichen, + = entladen)": "Battery power (signed, + = discharging)", "Batterie laden (W)": "Battery charging (W)", "Batterie entladen (W)": "Battery discharging (W)", "Batterieladung (kWh-Z\u00e4hler)": "Battery charge (kWh counter)", "Batterieentladung (kWh-Z\u00e4hler)": "Battery discharge (kWh counter)", "Netzleistung (Vorzeichen, + = Bezug)": "Grid power (signed, + = import)", "Netzbezug (W)": "Grid import (W)", "Netzeinspeisung (W)": "Grid export (W)", "Netzleistung": "Grid power", "Batterieleistung": "Battery power", "Batterie-Ladestand": "Battery level", "Batteriekapazit\u00e4t": "Battery capacity", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte. Ladezustand verbessert die Genauigkeit.": "Required: PV generation and house consumption. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones. State of charge improves accuracy.", "Optional: je String ein Leistungssensor. Ohne eigenen PV-Gesamtsensor summiert die Karte die Strings.": "Optional: one power sensor per string. Without a total PV sensor the card adds the strings up.", "Pflicht: PV-Erzeugung und Hausverbrauch. Batterie: ein Sensor mit Vorzeichen <b>oder</b> zwei (laden/entladen). Netz und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Battery: one signed sensor <b>or</b> two (charge/discharge). Grid and state of charge improve accuracy.", "Langzeitstatistiken (kWh-Z\u00e4hler). Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation. Ein Leistungssensor (W) allein liefert keine Tages- oder Jahreswerte.": "Long-term statistics (kWh counters). The card derives day, month, year and the payback from them. A power sensor (W) alone gives no daily or yearly values.", "Diese Karte nutzt keine der Werte aus dem Energie-Dashboard.": "This card does not use any of the Energy dashboard values.", "PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "PV: <b>one</b> total sensor <b>or</b> the strings below. House consumption: its own sensor <b>or</b> derived from PV + grid. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Pflicht ist die PV-Erzeugung. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Only PV generation is required. House consumption: its own sensor <b>or</b> derived from PV + grid. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch steht nicht im Energie-Dashboard \u2013 die Karte berechnet ihn aus PV, Netz und Batterie. Du kannst ihn jederzeit selbst setzen.": "House consumption is not part of the Energy dashboard \u2013 the card derives it from PV, grid and battery. You can set it yourself at any time.", "Hausverbrauch steht nicht im Energie-Dashboard \u2013 bitte im Feld \u201eHausverbrauch\u201c selbst ausw\u00e4hlen.": "House consumption is not part of the Energy dashboard \u2013 please pick it in the \u201cHouse consumption\u201d field.", "PV wird aus den Strings summiert \u2013 ein eigener Gesamtsensor ist nicht n\u00f6tig.": "PV is summed from the strings \u2013 no separate total sensor needed.", "Tageswerte (kWh) (optional)": "Daily values (kWh) (optional)", "Monatswerte (kWh) (optional)": "Monthly values (kWh) (optional)", "Batterie & Modi (optional)": "Battery & modes (optional)", "Referenzwerte f\u00fcr Skalen (optional)": "Reference values for scales (optional)", "PV-Strings (optional)": "PV strings (optional)", "Nur Darstellung \u2013 Titel, Sprache, Zeitraum-Schalter, Design und Hintergrund.": "Display only \u2013 title, language, period switch, design and background.", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz, Batterie und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Grid, battery and state of charge improve accuracy.", "Wird f\u00fcr Kosten, Ersparnis und Verg\u00fctung gebraucht \u2013 Zahl oder Entit\u00e4t. Ohne Preis zeigt die Karte keine Kosten an.": "Used for cost, savings and feed-in \u2013 a number or an entity. Without a price the card shows no cost figures.", "Nur n\u00f6tig, wenn du eigene Tagesz\u00e4hler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own daily counters. Otherwise the statistics are used.", "Nur n\u00f6tig, wenn du eigene Monatsz\u00e4hler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own monthly counters. Otherwise the statistics are used.", "Kapazit\u00e4t f\u00fcr Ladezeit und Winter-Reserve. Status und Modi gelten nur f\u00fcr die Detailkarte.": "Capacity for charge time and winter reserve. Status and modes apply to the details card only.", "Langzeitstatistiken. Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation.": "Long-term statistics. The card derives day, month, year and the payback from them.", "Nur wenn die Balken anders skaliert werden sollen als aus deinen Werten.": "Only if the bars should be scaled differently than from your values.", "Alles optional \u2013 leere Felder werden ausgeblendet.": "Everything optional \u2013 empty fields are hidden.", "Optional: je String ein Leistungssensor.": "Optional: one power sensor per string.", "Optional \u2013 der Ring zeigt den gr\u00f6\u00dften Verbraucher, die Verbraucherkarte alle.": "Optional \u2013 the ring shows the largest consumer, the consumer card all of them.", "Kartentyp": "Card type", "Ring (Live-\u00dcbersicht)": "Ring (live overview)", "Details (Verlaufsgrafen)": "Details (history charts)", "Kosten- und Einspeisebilanz": "Cost and feed-in balance", "Anlage (technische Daten)": "Plant (technical data)", "Verbraucher (Ger\u00e4teliste + Grafik)": "Consumers (device list + chart)", "Titel": "Title", "Untertitel": "Subtitle", "Zahlenformat (Locale)": "Number format (locale)", "Zeitraum-Schalter anzeigen": "Show period switch", "Farbspirale im Hintergrund": "Color spiral in background", "PV-Erzeugung": "PV generation", "PV-Erzeugung (Gesamtleistung)": "PV generation (total power)", "Pflicht: PV-Erzeugung und Hausverbrauch. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Required: PV generation and house consumption. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch": "House consumption", "Netzbezug": "Grid import", "Netzeinspeisung": "Grid export", "Batterieleistung (vorzeichenbehaftet)": "Battery power (signed)", "Batterie-Ladestand (%)": "Battery level (%)", "Sonnenstand": "Sun position", "Skala Maximalleistung": "Scale maximum power", "Skala Maximalleistung (leer = automatisch)": "Scale maximum power (empty = automatic)", "Strompreis": "Electricity price", "Einspeiseverg\u00fctung": "Feed-in tariff", "PV-Erzeugung heute": "PV generation today", "Verbrauch heute": "Consumption today", "Netzbezug heute": "Grid import today", "Einspeisung heute": "Grid export today", "Batterie-Entladung heute": "Battery discharge today", "PV-Erzeugung Monat": "PV generation this month", "Verbrauch Monat": "Consumption this month", "Netzbezug Monat": "Grid import this month", "Einspeisung Monat": "Grid export this month", "Batterie-Ladung Monat": "Battery charge this month", "Batterie-Entladung Monat": "Battery discharge this month", "Autarkie heute": "Self-sufficiency today", "Selbstverbrauch heute": "Self-consumption today", "Batterie-Status": "Battery status", "Lademodus": "Charge mode", "Backup-Modus": "Backup mode", "Wintermodus": "Winter mode", "Backup-Reserve (%)": "Backup reserve (%)", "Sicherheits-SOC (%)": "Safety SOC (%)", "Winter-Reserve (0\u20131)": "Winter reserve (0\u20131)", "Gespart \u2013 aktuell": "Saved \u2013 current", "Gespart \u2013 heute": "Saved \u2013 today", "Gespart \u2013 Monat": "Saved \u2013 month", "Gespart \u2013 Jahr": "Saved \u2013 year", "Gespart \u2013 gesamt": "Saved \u2013 total", "Verg\u00fctung \u2013 aktuell": "Feed-in \u2013 current", "Verg\u00fctung \u2013 heute": "Feed-in \u2013 today", "Verg\u00fctung \u2013 Monat": "Feed-in \u2013 month", "Verg\u00fctung \u2013 Jahr": "Feed-in \u2013 year", "Verg\u00fctung \u2013 gesamt": "Feed-in \u2013 total", "PV-Erzeugung \u2013 mehrere Statistik-IDs": "PV generation \u2013 several statistic IDs", "Startjahr": "Start year", "Referenz Tag (kWh)": "Reference day (kWh)", "Referenz Monat (kWh)": "Reference month (kWh)", "Referenz Jahr (kWh)": "Reference year (kWh)", "Inbetriebnahme (JJJJ-MM-TT)": "Commissioned (YYYY-MM-DD)", "Anlagenkosten": "Plant cost", "PV-Leistung (kWp)": "PV capacity (kWp)", "Batteriekapazit\u00e4t (kWh)": "Battery capacity (kWh)", "Wechselrichter-Leistung": "Inverter power", "Anzahl Strings": "Number of strings", "PV-Gesamterzeugung \u2013 Summe mehrerer Sensoren": "PV total \u2013 sum of several sensors", "Wechselrichter-Modell": "Inverter model", "Wechselrichter-Seriennr.": "Inverter serial", "Batterietyp": "Battery type", "Einspeisebegrenzung (%)": "Export limit (%)", "PMS-Version": "PMS version", "PMS-Build": "PMS build", "PCS-Version": "PCS version", "BMS-Version": "BMS version", "AUT.": "SELF-SUFF.", "SV": "SELF-CONS.", "SELBSTVERBR.": "SELF-CONS.", "ERZEUGT": "PRODUCING", "AUSGEGLICHEN": "BALANCED", "PFLEGE": "CARE", "SCHNELL": "FAST", "EINFACH": "SIMPLE", "VORMONAT": "PREVIOUS MONTH", "VORHER": "PREVIOUS", "LETZTES JAHR": "LAST YEAR", "VOR 2 JAHREN": "2 YEARS AGO", "BILANZ": "BALANCE", "BILANZ · PRO STUNDE": "BALANCE · PER HOUR", "BILANZ · PRO TAG": "BALANCE · PER DAY", "BILANZ · PRO MONAT": "BALANCE · PER MONTH", "BILANZ · PRO JAHR": "BALANCE · PER YEAR", "ÜBERSICHT": "OVERVIEW", "Name": "Name", "Leistungssensor": "Power sensor", "Icon": "Icon", "Statistik-ID": "Statistic ID", "Sensor": "Sensor", "String": "String", "Ger\u00e4t": "Device", "Eintrag": "Entry", "Entit\u00e4t": "Entity", "Batterie-Ladung": "Battery charge", "Batterie-Entladung": "Battery discharge", "Sprache": "Language", "Automatisch (Home-Assistant-Sprache)": "Automatic (Home Assistant language)", "Deutsch": "German", "English": "English", "Noch keine Eintr\u00e4ge.": "No entries yet.", "Standardm\u00e4\u00dfig wird die Sprache von Home Assistant verwendet.": "Home Assistant\u2019s language is used by default.", "ZEITRAUM": "PERIOD", "BEREICH": "AREA", "ZEITRAUM KOSTENBILANZ": "COST PERIOD", "ANLAGENANSICHT": "PLANT VIEW", "KENNZAHL": "METRIC", "VERGLEICHSJAHR": "COMPARISON YEAR", "ZEITRAUM VERBRAUCH": "CONSUMPTION PERIOD", "LIVE": "LIVE", "WERT": "VALUE", "ZEIT": "TIME", "LEISTUNG": "POWER", "LEISTUNGSVERLAUF": "POWER HISTORY", "NETZBEZUG UND EINSPEISUNG": "GRID IMPORT AND EXPORT", "NETZLEISTUNG": "GRID POWER", "BATTERIELEISTUNG": "BATTERY POWER", "VERBRAUCHSVERLAUF": "CONSUMPTION HISTORY", "MIT DEN PFEILTASTEN WERTE ABFRAGEN.": "USE THE ARROW KEYS TO INSPECT VALUES.", "PFEILTASTEN: WERTE": "ARROW KEYS: VALUES", "LETZTE 24 STUNDEN": "LAST 24 HOURS", "LETZTE 7 TAGE": "LAST 7 DAYS", "MAXIMAL": "MAX", "MAXIMUM": "MAXIMUM", "MINIMUM": "MINIMUM", "ZULETZT": "LATEST", "UM": "AT", "BEI": "AT", "NOCH KEINE DATEN": "NO DATA YET", "NOCH KEINE MESSWERTE F\u00dcR DIE LETZTEN 24 STUNDEN": "NO READINGS FOR THE LAST 24 HOURS YET", "KEINE DATEN IN DEN LETZTEN 24 STUNDEN": "NO DATA IN THE LAST 24 HOURS", "KEINE DATEN VERF\u00dcGBAR": "NO DATA AVAILABLE", "KEINE MESSWERTE F\u00dcR DIE LETZTEN 24 STUNDEN": "NO READINGS FOR THE LAST 24 HOURS", "KEIN GER\u00c4T GEW\u00c4HLT": "NO DEVICE SELECTED", "UNBEKANNT": "UNKNOWN", "PRO STUNDE": "PER HOUR", "PRO TAG": "PER DAY", "PRO MONAT": "PER MONTH", "PRO JAHR": "PER YEAR", "MONATSVERGLEICH": "MONTHLY COMPARISON", "SKALA 0 BIS": "SCALE 0 TO", "DATEN ERST AB MONAT": "DATA ONLY FROM MONTH", "VOLLST\u00c4NDIG": "COMPLETE", "DATEN KONNTEN NICHT GELADEN WERDEN": "DATA COULD NOT BE LOADED", "ENTFERNEN": "REMOVE", "SALDO": "BALANCE", "AUFTEILUNG DER LAST": "LOAD BREAKDOWN", "TAG ": "DAY", "WOCHE": "WEEK", "PFEILTASTEN": "ARROW KEYS", "GEGEN": "VS", "DATEN": "DATA", "UND": "AND", "SKALA": "SCALE", "MONATSWERTE IN KWH": "MONTHLY VALUES IN kWh", "MOMENTAN KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE RIGHT NOW", "KEINE GER\u00c4TE KONFIGURIERT": "NO DEVICES CONFIGURED", "WEITERES GER\u00c4T": "MORE DEVICES", "WEITERE GER\u00c4TE": "MORE DEVICES", "Energiewerte unter Euro-Betr\u00e4gen anzeigen": "Show energy values below euro amounts"};
+const EN = {"PHOTOVOLTAIK": "PHOTOVOLTAIC", "HAUPTVERBRAUCHER": "MAIN CONSUMER", "HAUSVERBRAUCH": "HOUSE CONSUMPTION", "AUTARKIE": "SELF-SUFFICIENCY", "AUTARKIE HEUTE": "SELF-SUFFICIENCY TODAY", "AUTARKIE JETZT": "SELF-SUFFICIENCY NOW", "SELBSTVERBRAUCH": "SELF-CONSUMPTION", "SELBSTVERBRAUCH HEUTE": "SELF-CONSUMPTION TODAY", "SELBSTVERBRAUCH JETZT": "SELF-CONSUMPTION NOW", "GESPART": "SAVED", "NETZKOSTEN": "GRID COST", "BATTERIE": "BATTERY", "NETZ": "GRID", "ERZEUGUNG": "GENERATION", "VERBRAUCH": "CONSUMPTION", "\u00dcBERSCHUSS": "SURPLUS", "DEFIZIT": "DEFICIT", "BEZUG": "IMPORT", "EINSPEISUNG": "EXPORT", "ALLE": "ALL", "ALLE WERTE": "ALL VALUES", "JETZT": "NOW", "HEUTE": "TODAY", "GESTERN": "YESTERDAY", "TAG": "DAY", "MONAT": "MONTH", "JAHR": "YEAR", "JAHRE": "YEARS", "GESAMT": "TOTAL", "DETAILS": "DETAILS", "KOSTENBILANZ": "COST BALANCE", "JAHRESVERGLEICH": "YEAR COMPARISON", "ANLAGE": "PLANT", "VERBRAUCHER": "CONSUMERS", "GER\u00c4TE": "DEVICES", "TECHNIK": "TECH", "KENNDATEN": "KEY DATA", "INBETRIEBNAHME": "COMMISSIONED", "BETRIEBSDAUER": "OPERATING TIME", "LEISTUNGSDATEN": "POWER DATA", "PV-GR\u00d6SSE": "PV SIZE", "SPEICHER": "STORAGE", "WECHSELRICHTER": "INVERTER", "STRINGS": "STRINGS", "GESAMTERTRAG": "TOTAL YIELD", "ERTRAG": "YIELD", "ERTRAG HEUTE": "YIELD TODAY", "ERTRAG PRO JAHR": "YIELD PER YEAR", "MODELL": "MODEL", "SERIENNUMMER": "SERIAL NUMBER", "SPEICHERTYP": "BATTERY TYPE", "EINSPEISEBEGRENZUNG": "EXPORT LIMIT", "ANSCHAFFUNG": "ACQUISITION", "AMORTISATION": "PAYBACK", "INVESTITION UND TARIFE": "INVESTMENT AND TARIFFS", "STROMPREIS": "ELECTRICITY PRICE", "EINSPEISESATZ": "FEED-IN RATE", "EINSPEISEVERG\u00dcTUNG": "FEED-IN TARIFF", "ERTR\u00c4GE UND PROGNOSE": "YIELD AND FORECAST", "GESPEICHERT": "STORED", "GELADEN": "CHARGED", "ENTLADEN": "DISCHARGING", "LADEMODUS": "CHARGE MODE", "BACKUP-MODUS": "BACKUP MODE", "ERL\u00d6S": "REVENUE", "PROGNOSE": "FORECAST", "GESAMTJAHR": "FULL YEAR", "BIS HEUTE": "TO DATE", "ERWARTET": "EXPECTED", "GLEICHER ZEITRAUM": "SAME PERIOD", "RESTBETRAG": "REMAINING", "EINSPARUNG UND EINSPEISUNG": "SAVINGS AND EXPORT", "STROMKOSTEN GESPART": "ELECTRICITY COST SAVED", "KOSTEN": "COSTS", "JETZT \u00b7 AUFTEILUNG DER LAST": "NOW \u00b7 LOAD BREAKDOWN", "BEREIT": "READY", "RUHT": "IDLE", "L\u00c4DT": "CHARGING", "L\u00c4DT \u2026": "CHARGING\u2026", "ENTL\u00c4DT": "DISCHARGING", "KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE", "MOMENTAN KEINE LAST": "NO LOAD RIGHT NOW", "VERBRAUCHER W\u00c4HLEN": "SELECT CONSUMER", "DATEN WERDEN GELADEN \u2026": "LOADING DATA\u2026", "VERLAUF ANZEIGEN": "SHOW HISTORY", "ERST AB MONAT": "MONTHLY ONWARDS", "SONNENAUFGANG": "SUNRISE", "SONNENUNTERGANG": "SUNSET", "TECHNISCHE FAKTEN ZUR ANLAGE": "TECHNICAL FACTS ABOUT THE PLANT", "VORJAHR": "PREVIOUS YEAR", "LAUFEND": "CURRENT", "MWh/Jahr": "MWh/year", "\u20ac/Jahr": "\u20ac/year", "\u20ac/JAHR": "\u20ac/YEAR", "AUS": "OFF", "EIN": "ON", "JAHRESVERGLEICH (STATISTIKEN)": "YEAR COMPARISON (STATISTICS)", "Allgemein": "General", "Live-Leistung (W)": "Live power (W)", "Preise": "Prices", "Tageswerte (kWh)": "Daily values (kWh)", "Monatswerte (kWh)": "Monthly values (kWh)", "Batterie, Autarkie & Modi": "Battery, self-sufficiency & modes", "Kosten & Verg\u00fctung (\u20ac)": "Cost & feed-in (\u20ac)", "Jahresvergleich (Statistiken)": "Year comparison (statistics)", "Referenzwerte f\u00fcr Skalen": "Reference values for scales", "Anlage (Kartentyp \u201eAnlage\u201c)": "Plant (card type \"Plant\")", "PV-Strings": "PV strings", "Verbraucher (Kartentyp \u201eVerbraucher\u201c)": "Consumers (card type \"Consumers\")", "Hauptverbraucher (optional)": "Main consumers (optional)", "Anlagen-Kennzahlen": "Plant figures", "Batterieleistung (Vorzeichen, + = entladen)": "Battery power (signed, + = discharging)", "Batterie laden (W)": "Battery charging (W)", "Batterie entladen (W)": "Battery discharging (W)", "Batterieladung (kWh-Z\u00e4hler)": "Battery charge (kWh counter)", "Batterieentladung (kWh-Z\u00e4hler)": "Battery discharge (kWh counter)", "Netzleistung (Vorzeichen, + = Bezug)": "Grid power (signed, + = import)", "Netzbezug (W)": "Grid import (W)", "Netzeinspeisung (W)": "Grid export (W)", "Netzleistung": "Grid power", "Batterieleistung": "Battery power", "Batterie-Ladestand": "Battery level", "Batteriekapazit\u00e4t": "Battery capacity", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte. Ladezustand verbessert die Genauigkeit.": "Required: PV generation and house consumption. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones. State of charge improves accuracy.", "Optional: je String ein Leistungssensor. Ohne eigenen PV-Gesamtsensor summiert die Karte die Strings.": "Optional: one power sensor per string. Without a total PV sensor the card adds the strings up.", "Pflicht: PV-Erzeugung und Hausverbrauch. Batterie: ein Sensor mit Vorzeichen <b>oder</b> zwei (laden/entladen). Netz und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Battery: one signed sensor <b>or</b> two (charge/discharge). Grid and state of charge improve accuracy.", "Langzeitstatistiken (kWh-Z\u00e4hler). Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation. Ein Leistungssensor (W) allein liefert keine Tages- oder Jahreswerte.": "Long-term statistics (kWh counters). The card derives day, month, year and the payback from them. A power sensor (W) alone gives no daily or yearly values.", "Diese Karte nutzt keine der Werte aus dem Energie-Dashboard.": "This card does not use any of the Energy dashboard values.", "PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "PV: <b>one</b> total sensor <b>or</b> the strings below. House consumption: its own sensor <b>or</b> derived from PV + grid. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Pflicht ist die PV-Erzeugung. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Only PV generation is required. House consumption: its own sensor <b>or</b> derived from PV + grid. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch steht nicht im Energie-Dashboard \u2013 die Karte berechnet ihn aus PV, Netz und Batterie. Du kannst ihn jederzeit selbst setzen.": "House consumption is not part of the Energy dashboard \u2013 the card derives it from PV, grid and battery. You can set it yourself at any time.", "Hausverbrauch steht nicht im Energie-Dashboard \u2013 bitte im Feld \u201eHausverbrauch\u201c selbst ausw\u00e4hlen.": "House consumption is not part of the Energy dashboard \u2013 please pick it in the \u201cHouse consumption\u201d field.", "PV wird aus den Strings summiert \u2013 ein eigener Gesamtsensor ist nicht n\u00f6tig.": "PV is summed from the strings \u2013 no separate total sensor needed.", "Tageswerte (kWh) (optional)": "Daily values (kWh) (optional)", "Monatswerte (kWh) (optional)": "Monthly values (kWh) (optional)", "Batterie & Modi (optional)": "Battery & modes (optional)", "Referenzwerte f\u00fcr Skalen (optional)": "Reference values for scales (optional)", "PV-Strings (optional)": "PV strings (optional)", "Nur Darstellung \u2013 Titel, Sprache, Zeitraum-Schalter, Design und Hintergrund.": "Display only \u2013 title, language, period switch, design and background.", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz, Batterie und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Grid, battery and state of charge improve accuracy.", "Wird f\u00fcr Kosten, Ersparnis und Verg\u00fctung gebraucht \u2013 Zahl oder Entit\u00e4t. Ohne Preis zeigt die Karte keine Kosten an.": "Used for cost, savings and feed-in \u2013 a number or an entity. Without a price the card shows no cost figures.", "Nur n\u00f6tig, wenn du eigene Tagesz\u00e4hler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own daily counters. Otherwise the statistics are used.", "Nur n\u00f6tig, wenn du eigene Monatsz\u00e4hler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own monthly counters. Otherwise the statistics are used.", "Kapazit\u00e4t f\u00fcr Ladezeit und Winter-Reserve. Status und Modi gelten nur f\u00fcr die Detailkarte.": "Capacity for charge time and winter reserve. Status and modes apply to the details card only.", "Langzeitstatistiken. Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation.": "Long-term statistics. The card derives day, month, year and the payback from them.", "Nur wenn die Balken anders skaliert werden sollen als aus deinen Werten.": "Only if the bars should be scaled differently than from your values.", "Alles optional \u2013 leere Felder werden ausgeblendet.": "Everything optional \u2013 empty fields are hidden.", "Optional: je String ein Leistungssensor.": "Optional: one power sensor per string.", "Optional \u2013 der Ring zeigt den gr\u00f6\u00dften Verbraucher, die Verbraucherkarte alle.": "Optional \u2013 the ring shows the largest consumer, the consumer card all of them.", "Kartentyp": "Card type", "Ring (Live-\u00dcbersicht)": "Ring (live overview)", "Details (Verlaufsgrafen)": "Details (history charts)", "Kosten- und Einspeisebilanz": "Cost and feed-in balance", "Anlage (technische Daten)": "Plant (technical data)", "Verbraucher (Ger\u00e4teliste + Grafik)": "Consumers (device list + chart)", "Titel": "Title", "Untertitel": "Subtitle", "Zahlenformat (Locale)": "Number format (locale)", "Zeitraum-Schalter anzeigen": "Show period switch", "Farbspirale im Hintergrund": "Color spiral in background", "PV-Erzeugung": "PV generation", "PV-Erzeugung (Gesamtleistung)": "PV generation (total power)", "Pflicht: PV-Erzeugung und Hausverbrauch. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Required: PV generation and house consumption. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch": "House consumption", "Netzbezug": "Grid import", "Netzeinspeisung": "Grid export", "Batterieleistung (vorzeichenbehaftet)": "Battery power (signed)", "Batterie-Ladestand (%)": "Battery level (%)", "Sonnenstand": "Sun position", "Skala Maximalleistung": "Scale maximum power", "Skala Maximalleistung (leer = automatisch)": "Scale maximum power (empty = automatic)", "Strompreis": "Electricity price", "Einspeiseverg\u00fctung": "Feed-in tariff", "PV-Erzeugung heute": "PV generation today", "Verbrauch heute": "Consumption today", "Netzbezug heute": "Grid import today", "Einspeisung heute": "Grid export today", "Batterie-Entladung heute": "Battery discharge today", "PV-Erzeugung Monat": "PV generation this month", "Verbrauch Monat": "Consumption this month", "Netzbezug Monat": "Grid import this month", "Einspeisung Monat": "Grid export this month", "Batterie-Ladung Monat": "Battery charge this month", "Batterie-Entladung Monat": "Battery discharge this month", "Autarkie heute": "Self-sufficiency today", "Selbstverbrauch heute": "Self-consumption today", "Batterie-Status": "Battery status", "Lademodus": "Charge mode", "Backup-Modus": "Backup mode", "Wintermodus": "Winter mode", "Backup-Reserve (%)": "Backup reserve (%)", "Sicherheits-SOC (%)": "Safety SOC (%)", "Winter-Reserve (0\u20131)": "Winter reserve (0\u20131)", "Gespart \u2013 aktuell": "Saved \u2013 current", "Gespart \u2013 heute": "Saved \u2013 today", "Gespart \u2013 Monat": "Saved \u2013 month", "Gespart \u2013 Jahr": "Saved \u2013 year", "Gespart \u2013 gesamt": "Saved \u2013 total", "Verg\u00fctung \u2013 aktuell": "Feed-in \u2013 current", "Verg\u00fctung \u2013 heute": "Feed-in \u2013 today", "Verg\u00fctung \u2013 Monat": "Feed-in \u2013 month", "Verg\u00fctung \u2013 Jahr": "Feed-in \u2013 year", "Verg\u00fctung \u2013 gesamt": "Feed-in \u2013 total", "PV-Erzeugung \u2013 mehrere Statistik-IDs": "PV generation \u2013 several statistic IDs", "Startjahr": "Start year", "Referenz Tag (kWh)": "Reference day (kWh)", "Referenz Monat (kWh)": "Reference month (kWh)", "Referenz Jahr (kWh)": "Reference year (kWh)", "Inbetriebnahme (JJJJ-MM-TT)": "Commissioned (YYYY-MM-DD)", "Anlagenkosten": "Plant cost", "PV-Leistung (kWp)": "PV capacity (kWp)", "Batteriekapazit\u00e4t (kWh)": "Battery capacity (kWh)", "Wechselrichter-Leistung": "Inverter power", "Anzahl Strings": "Number of strings", "PV-Gesamterzeugung \u2013 Summe mehrerer Sensoren": "PV total \u2013 sum of several sensors", "Wechselrichter-Modell": "Inverter model", "Wechselrichter-Seriennr.": "Inverter serial", "Batterietyp": "Battery type", "Einspeisebegrenzung (%)": "Export limit (%)", "PMS-Version": "PMS version", "PMS-Build": "PMS build", "PCS-Version": "PCS version", "BMS-Version": "BMS version", "AUT.": "SELF-SUFF.", "SV": "SELF-CONS.", "SELBSTVERBR.": "SELF-CONS.", "ERZEUGT": "PRODUCING", "AUSGEGLICHEN": "BALANCED", "PFLEGE": "CARE", "SCHNELL": "FAST", "EINFACH": "SIMPLE", "VORMONAT": "PREVIOUS MONTH", "VORHER": "PREVIOUS", "LETZTES JAHR": "LAST YEAR", "VOR 2 JAHREN": "2 YEARS AGO", "BILANZ": "BALANCE", "BILANZ · PRO STUNDE": "BALANCE · PER HOUR", "BILANZ · PRO TAG": "BALANCE · PER DAY", "BILANZ · PRO MONAT": "BALANCE · PER MONTH", "BILANZ · PRO JAHR": "BALANCE · PER YEAR", "ÜBERSICHT": "OVERVIEW", "Name": "Name", "Leistungssensor": "Power sensor", "Icon": "Icon", "Statistik-ID": "Statistic ID", "Sensor": "Sensor", "String": "String", "Ger\u00e4t": "Device", "Eintrag": "Entry", "Entit\u00e4t": "Entity", "Batterie-Ladung": "Battery charge", "Batterie-Entladung": "Battery discharge", "Sprache": "Language", "Automatisch (Home-Assistant-Sprache)": "Automatic (Home Assistant language)", "Deutsch": "German", "English": "English", "Noch keine Eintr\u00e4ge.": "No entries yet.", "Standardm\u00e4\u00dfig wird die Sprache von Home Assistant verwendet.": "Home Assistant\u2019s language is used by default.", "ZEITRAUM": "PERIOD", "BEREICH": "AREA", "ZEITRAUM KOSTENBILANZ": "COST PERIOD", "ANLAGENANSICHT": "PLANT VIEW", "KENNZAHL": "METRIC", "VERGLEICHSJAHR": "COMPARISON YEAR", "ZEITRAUM VERBRAUCH": "CONSUMPTION PERIOD", "LIVE": "LIVE", "WERT": "VALUE", "ZEIT": "TIME", "LEISTUNG": "POWER", "LEISTUNGSVERLAUF": "POWER HISTORY", "NETZBEZUG UND EINSPEISUNG": "GRID IMPORT AND EXPORT", "NETZLEISTUNG": "GRID POWER", "BATTERIELEISTUNG": "BATTERY POWER", "VERBRAUCHSVERLAUF": "CONSUMPTION HISTORY", "MIT DEN PFEILTASTEN WERTE ABFRAGEN.": "USE THE ARROW KEYS TO INSPECT VALUES.", "PFEILTASTEN: WERTE": "ARROW KEYS: VALUES", "LETZTE 24 STUNDEN": "LAST 24 HOURS", "LETZTE 7 TAGE": "LAST 7 DAYS", "MAXIMAL": "MAX", "MAXIMUM": "MAXIMUM", "MINIMUM": "MINIMUM", "ZULETZT": "LATEST", "UM": "AT", "BEI": "AT", "NOCH KEINE DATEN": "NO DATA YET", "NOCH KEINE MESSWERTE F\u00dcR DIE LETZTEN 24 STUNDEN": "NO READINGS FOR THE LAST 24 HOURS YET", "KEINE DATEN IN DEN LETZTEN 24 STUNDEN": "NO DATA IN THE LAST 24 HOURS", "KEINE DATEN VERF\u00dcGBAR": "NO DATA AVAILABLE", "KEINE MESSWERTE F\u00dcR DIE LETZTEN 24 STUNDEN": "NO READINGS FOR THE LAST 24 HOURS", "KEIN GER\u00c4T GEW\u00c4HLT": "NO DEVICE SELECTED", "UNBEKANNT": "UNKNOWN", "PRO STUNDE": "PER HOUR", "PRO TAG": "PER DAY", "PRO MONAT": "PER MONTH", "PRO JAHR": "PER YEAR", "MONATSVERGLEICH": "MONTHLY COMPARISON", "SKALA 0 BIS": "SCALE 0 TO", "DATEN ERST AB MONAT": "DATA ONLY FROM MONTH", "VOLLST\u00c4NDIG": "COMPLETE", "DATEN KONNTEN NICHT GELADEN WERDEN": "DATA COULD NOT BE LOADED", "ENTFERNEN": "REMOVE", "SALDO": "BALANCE", "AUFTEILUNG DER LAST": "LOAD BREAKDOWN", "TAG ": "DAY", "WOCHE": "WEEK", "PFEILTASTEN": "ARROW KEYS", "GEGEN": "VS", "DATEN": "DATA", "UND": "AND", "SKALA": "SCALE", "MONATSWERTE IN KWH": "MONTHLY VALUES IN kWh", "MOMENTAN KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE RIGHT NOW", "KEINE GER\u00c4TE KONFIGURIERT": "NO DEVICES CONFIGURED", "WEITERES GER\u00c4T": "MORE DEVICES", "WEITERE GER\u00c4TE": "MORE DEVICES", "Energiewerte unter Euro-Betr\u00e4gen anzeigen": "Show energy values next to euro amounts"};
 const CICO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8z"/><path d="M12 17v5"/></svg>';
+EN["VERLAUF"] = "HISTORY";
 const EN_LC = {};
 Object.keys(EN).forEach(k => { EN_LC[k.toLowerCase()] = EN[k]; });
 const RULES = [
@@ -113,6 +114,11 @@ function allocateLoad(pv, bought, exported, charged, discharged, pvChargeHint) {
 }
 const fr = x => x - Math.floor(x);
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const recordedRefs = value => {
+ const a=Array.isArray(value)?value.flat(Infinity):[value];
+ return a.length&&a.every(id=>typeof id==='string'&&/^[a-z_][a-z0-9_]*[.:][^\s]+$/i.test(id))?a:null;
+};
+const statisticStartYear = (year, now=new Date()) => {const y=Number(year?.start_year),current=now.getFullYear();return Number.isInteger(y)&&y>=2000&&y<=current?y:current-3;};
 const MET = [
 { k: 'pv', n: 'Erzeugung', s: 'PV', c: '#ffa726', good: 1 },
 { k: 'load', n: 'Verbrauch', s: 'Verbrauch', c: '#42a5f5', good: 0 },
@@ -121,13 +127,160 @@ const MET = [
 ];
 const CSS = `:host{display:block}:host{--pl-pv:var(--warning-color, var(--accent-color, var(--primary-color, #8a8f98)));--pl-pv-line:var(--pl-pv);--pl-pv-viv:var(--pl-pv);--pl-pv-ink:var(--pl-pv);--pl-nav:var(--primary-color, var(--accent-color, #8a8f98));--pl-nav-ink:var(--pl-nav);--pl-grid:var(--info-color, var(--primary-color, #8a8f98));--pl-grid-ink:var(--pl-grid);--pl-batt:var(--primary-color, var(--success-color, var(--accent-color, #8a8f98)));--pl-batt-ink:var(--pl-batt);--pl-load:var(--accent-color, var(--primary-color, #8a8f98));--pl-load-ink:var(--pl-load);--pl-cons:var(--disabled-text-color, var(--secondary-text-color, #8f9298));--pl-money:var(--accent-color, var(--primary-color, #8a8f98));--pl-money-ink:var(--pl-money);--pl-ok:var(--success-color, var(--accent-color, #8a8f98));--pl-ok-ink:var(--pl-ok);--pl-bad:var(--error-color, var(--accent-color, #8a8f98));--pl-focus:var(--accent-color, var(--primary-color, #8a8f98));--pl-bar:var(--primary-color, #8a8f98);--pl-s1:var(--warning-color, var(--accent-color, #8a8f98));--pl-s2:var(--accent-color, var(--primary-color, #8a8f98));--pl-s3:var(--primary-color, #8a8f98);--pl-track:var(--divider-color, rgba(128,128,128,.2));--pl-on-accent:#14151a;--pl-on-bright:#14151a;--pl-fs-xs:max(12px,.78rem);--pl-fs-sm:max(12.5px,.82rem);--pl-fs-md:max(13.5px,.88rem);--pl-ymonth:calc(var(--pl-fs-sm) * 1.2 + 6px);--pl-card-bg-solid:var(--ha-card-background, var(--card-background-color, #1f2027));--pl-scroll:rgba(255,255,255,.32);--pl-scroll-hover:rgba(255,255,255,.5);--pl-card-divider:var(--divider-color, rgba(255,255,255,.14))}:host([data-pl-theme="light"]){--pl-track:var(--divider-color, rgba(100,116,139,.22));--pl-on-accent:#ffffff;--pl-on-bright:#14151a;--pl-card-bg-solid:var(--ha-card-background, var(--card-background-color, #fefaf8));--pl-scroll:rgba(71,85,105,.35);--pl-scroll-hover:rgba(51,65,85,.55);--pl-card-divider:var(--divider-color, rgba(71,85,105,.18))}:host(:not(.ring)){height:100%}ha-card{background:var(--ha-card-background,var(--lumina-card-background,var(--card-background-color,var(--primary-background-color))))!important;border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,var(--divider-color,transparent))!important;border-radius:var(--ha-card-border-radius,var(--lumina-card-radius,var(--ha-border-radius-lg,12px)))!important;box-shadow:var(--ha-card-box-shadow,var(--lumina-card-shadow,none))!important;backdrop-filter:var(--ha-card-backdrop-filter,var(--lumina-card-blur,none))!important;-webkit-backdrop-filter:var(--ha-card-backdrop-filter,var(--lumina-card-blur,none))!important;padding:4px;color:var(--primary-text-color)}:host(:not(.ring)) ha-card{box-sizing:border-box;height:100%;display:flex;flex-direction:column}:host(.ring) ha-card{padding:0}:host(.ring) .hdr{padding:0 4px}.hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;flex:0 0 auto}.ttl{display:flex;align-items:center;gap:8px;padding:4px 2px;min-width:0}.ttl .ic{display:flex;align-items:center;color:var(--pl-pv)}.ttl svg{width:15px;height:15px;flex:none;color:inherit}.ttl span{font-size:var(--pl-fs-xs);letter-spacing:.14em;color:var(--secondary-text-color);white-space:nowrap;text-transform:uppercase}.ttl b{font-size:max(11px,0.875rem);font-weight:600;color:var(--primary-text-color);white-space:nowrap}.r{margin-left:auto}.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.segwrap{display:flex;align-items:center;flex:0 0 auto;justify-content:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:14px 0 2px}.segwrap::-webkit-scrollbar{display:none}.seg{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.22);margin:0 auto;flex:0 0 auto}.seg button{all:unset;cursor:pointer;box-sizing:border-box;min-height:34px;min-width:44px;position:relative;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border-radius:999px;font-size:var(--pl-fs-sm);letter-spacing:.14em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap;touch-action:manipulation;transition:background .22s,color .22s,box-shadow .22s}.seg button::after{content:'';position:absolute;left:0;right:0;top:-5px;bottom:-5px}.seg button:hover{color:var(--primary-text-color)}.seg button.on{color:var(--pl-pv);font-weight:500;background:color-mix(in srgb, var(--pl-pv-viv) 18%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-pv-viv) 55%, transparent)}.sun{display:flex;align-items:center;gap:8px;padding:4px 2px}.sun svg{width:15px;height:15px;flex:none;color:var(--pl-pv)}.sun span{font-size:var(--pl-fs-xs);letter-spacing:.14em;color:var(--secondary-text-color);white-space:nowrap}.sun b{font-size:max(11px,0.875rem);font-weight:600;font-variant-numeric:tabular-nums;color:var(--primary-text-color)}.cnt{max-width:1400px;margin:0 auto;container-type:inline-size;container-name:card;overflow:hidden;display:flex;flex-direction:column;flex:1 1 auto;width:100%;min-height:0}.cnt small{margin-left:.26em}.rw{position:relative;margin:6px auto 4px;width:100%;aspect-ratio:1/.78;max-height:860px}canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.ctr{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}.big{font-weight:500;line-height:1;font-variant-numeric:tabular-nums}.lbl{margin-top:.32em;letter-spacing:.2em;color:var(--secondary-text-color)}.ctr .big, .ctr .lbl{position:relative;z-index:1}.ov{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none;will-change:transform;transition:opacity .38s ease;line-height:1}.ov .ic{display:flex;align-items:center;justify-content:center}.ov svg{display:block;width:18px;height:18px;flex:none}.ov b{display:block;font-weight:600;font-size:max(11px,0.9375rem);line-height:1.05;letter-spacing:.01em}.ov small{display:inline-block;font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color,#8d97ab);vertical-align:baseline}.ov.pv{color:var(--pl-pv)}.ov.gr{color:var(--pl-grid)}.ov.ba{color:var(--pl-batt)}.ov.fade{opacity:0;transition:opacity .42s ease}.ov.off, .ov.z{opacity:0}#bbt{position:absolute;left:100%;top:-1px;display:flex;opacity:0;pointer-events:none;transition:opacity .5s ease}#bbt svg{width:11px;height:11px}.ov .ic{position:relative}.hero{position:relative;box-sizing:border-box;padding:8px 14px 16px;border-radius:var(--ha-card-border-radius,var(--lumina-card-radius,var(--ha-border-radius-lg,12px)));box-shadow:inset 0 0 26px -16px var(--ring-glow,transparent)}.hero::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--ring-bg,none);-webkit-mask-image:radial-gradient(circle at 50% var(--ring-cy,50%),rgba(0,0,0,.15) 0%,rgba(0,0,0,.10) 55%,rgba(0,0,0,.075) 100%);mask-image:radial-gradient(circle at 50% var(--ring-cy,50%),rgba(0,0,0,.15) 0%,rgba(0,0,0,.10) 55%,rgba(0,0,0,.075) 100%);pointer-events:none;z-index:0}.ktc{text-align:center}.ktc .kbs{margin:3px auto 0;font-size:var(--pl-fs-xs);color:var(--pl-money);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22ch}.kbolt svg{width:1.15em;height:1.15em;color:var(--pl-batt);vertical-align:-.16em;margin-left:.35em}.kbv{margin-top:6px;font-size:max(11px,1.5rem);font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}.kbv small{font-size:max(11px,0.875rem);font-weight:400;color:var(--secondary-text-color,#8d97ab)}@container card (max-width:520px){.ttl{flex-direction:column;align-items:flex-start;gap:1px}.ttl .ic{display:none}.ttl span{font-size:var(--pl-fs-xs);letter-spacing:.08em}.ttl b{font-size:max(11px,0.8125rem)}.hdr{gap:6px}.ktc .kbs{font-size:var(--pl-fs-xs)}.kbv{font-size:max(11px,1.1875rem)}.seg button{padding:0 11px;font-size:var(--pl-fs-xs);letter-spacing:.08em;min-height:34px}.segwrap{margin:10px 0 0}.sun span{font-size:var(--pl-fs-xs);letter-spacing:.06em}.sun b{font-size:max(11px,0.8125rem)}.ov b{font-size:max(11px,0.7812rem)}.ov small{font-size:var(--pl-fs-xs)}.ov svg{width:15px;height:15px}}.tl{font-size:var(--pl-fs-sm);letter-spacing:.16em;color:var(--secondary-text-color);min-height:2.9em}.yr{padding:16px 18px;border-radius:16px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.2)}.st{min-width:0}.st .l{font-size:var(--pl-fs-sm);letter-spacing:.12em;color:var(--secondary-text-color)}.st .v{margin-top:4px;font-size:max(11px,1.5rem);font-weight:600;white-space:nowrap}.st .v small{font-size:max(11px,0.8125rem);font-weight:400;color:var(--secondary-text-color)}.st .d{margin-top:3px;font-size:max(11px,0.875rem);min-height:18px}.ybars{display:flex;gap:6px;height:clamp(96px,15vw,150px);margin-top:16px;align-items:stretch;border-bottom:1px solid var(--pl-track);position:relative}.ybrw{display:flex;align-items:stretch;gap:8px;margin-top:16px}.ybrw .ybars{margin-top:0;flex:1;min-width:0}.yax{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding-bottom:var(--pl-ymonth);min-width:58px;font-size:var(--pl-fs-xs);line-height:1;color:var(--secondary-text-color);font-variant-numeric:tabular-nums;white-space:nowrap}.yax .sk{width:38px;height:10px}.mg{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;position:relative}.mg[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%) translateY(4px);background:rgba(24,24,28,.94);color:#f2f2f4;font-size:var(--pl-fs-xs);font-weight:500;letter-spacing:0;line-height:1.35;padding:6px 10px;border-radius:9px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;z-index:6;box-shadow:0 8px 20px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.12)}.mg[data-tip]:focus::after, .mg[data-tip].tipon::after{opacity:1;transform:translateX(-50%)}.mg:first-child[data-tip]::after{left:0;transform:translateY(4px)}.mg:first-child[data-tip]:focus::after, .mg:first-child[data-tip].tipon::after{transform:none}.mg:last-child[data-tip]::after{left:auto;right:0;transform:translateY(4px)}.mg:last-child[data-tip]:focus::after, .mg:last-child[data-tip].tipon::after{transform:none}@media (hover:hover) and (pointer:fine){.mg[data-tip]:hover::after{opacity:1;transform:translateX(-50%)}.mg:first-child[data-tip]:hover::after, .mg:last-child[data-tip]:hover::after{transform:none}}.mb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}.mb i{display:block;flex:1;max-width:14px;border-radius:4px 4px 0 0;transition:height .8s ease;height:0}.mb i.p{background:linear-gradient(180deg,color-mix(in srgb,var(--pl-ym,var(--pl-bar)) 30%,transparent),color-mix(in srgb,var(--pl-ym,var(--pl-bar)) 15%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pl-ym,var(--pl-bar)) 42%,transparent)}.mg span{margin-top:6px;font-size:var(--pl-fs-sm);color:var(--secondary-text-color)}.mg.cur span{color:var(--primary-text-color);font-weight:700}.mg:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px;border-radius:4px}.ylg b.swp{background:linear-gradient(180deg,color-mix(in srgb,var(--pl-ym,var(--pl-bar)) 34%,transparent),color-mix(in srgb,var(--pl-ym,var(--pl-bar)) 18%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pl-ym,var(--pl-bar)) 46%,transparent)}.ylg .yunit{margin-left:auto;font-variant-numeric:tabular-nums}.ylg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:var(--pl-fs-sm);letter-spacing:.02em;color:var(--secondary-text-color)}.ylg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}.yr{border-radius:24px;padding:8px 19px 10px;border:1px solid transparent;transition:background .3s ease,border-color .3s ease}.yr.pv{--pl-ym:var(--pl-pv-viv);background:linear-gradient(160deg,color-mix(in srgb, var(--pl-pv-viv) 13%, transparent),color-mix(in srgb, var(--pl-pv-viv) 3%, transparent));border-color:color-mix(in srgb, var(--pl-pv-viv) 24%, transparent)}.yr.load{--pl-ym:var(--pl-load);background:linear-gradient(160deg,color-mix(in srgb, var(--pl-load) 13%, transparent),color-mix(in srgb, var(--pl-load) 3%, transparent));border-color:color-mix(in srgb, var(--pl-load) 24%, transparent)}.yr.buy{--pl-ym:var(--pl-grid);background:linear-gradient(160deg,color-mix(in srgb, var(--pl-grid) 13%, transparent),color-mix(in srgb, var(--pl-grid) 3%, transparent));border-color:color-mix(in srgb, var(--pl-grid) 24%, transparent)}.yr.sell{--pl-ym:var(--pl-ok);background:linear-gradient(160deg,color-mix(in srgb, var(--pl-ok) 13%, transparent),color-mix(in srgb, var(--pl-ok) 3%, transparent));border-color:color-mix(in srgb, var(--pl-ok) 24%, transparent)}#mp button.on[data-m="pv"]{color:var(--pl-pv);background:color-mix(in srgb, var(--pl-pv-viv) 18%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-pv-viv) 55%, transparent)}#mp button.on[data-m="load"]{color:var(--pl-load);background:color-mix(in srgb, var(--pl-load) 18%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-load) 55%, transparent)}#mp button.on[data-m="buy"]{color:var(--pl-grid);background:color-mix(in srgb, var(--pl-grid) 18%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-grid) 55%, transparent)}#mp button.on[data-m="sell"]{color:var(--pl-ok);background:color-mix(in srgb, var(--pl-ok) 18%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-ok) 55%, transparent)}.ycatseg{margin:12px 0 0}.segcats{max-width:100%}.segcats button{box-sizing:border-box;min-height:34px;min-width:52px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 7px;font-size:var(--pl-fs-xs);letter-spacing:0;white-space:nowrap}.segcats button i{width:6px;height:6px;border-radius:2px;display:inline-block;flex:0 0 auto}.ycap{margin:0 0 11px;font-size:var(--pl-fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--secondary-text-color)}.ygrp{margin-top:11px}.ygrp .kst{height:auto;min-height:44px}.ygrp .kst .krow{min-height:29px}.ygrp .kst .v{font-size:max(11px,1.5625rem);line-height:1.15}.ygrp .kst .v small{font-size:var(--pl-fs-sm)}.ygrp .kst .cmp{min-height:16px;margin-top:1px}.ydiv{height:1px;background:rgba(128,128,128,.2);margin:12px 0}.yr .ybars{height:clamp(82px,5.125rem,180px);margin-top:0}.yr .ybrw{margin-top:10px}.ybars::before{content:'';position:absolute;left:0;right:0;top:calc((100% - var(--pl-ymonth))/2);border-top:1px dashed var(--pl-track);pointer-events:none;z-index:0}.ybars::after{content:'';position:absolute;left:0;right:0;top:0;border-top:1px solid var(--pl-track);pointer-events:none;z-index:0}.ybars>.mg, .ybars>.ysk{position:relative;z-index:1}.yr .ylg{margin-top:8px}.ysegwrap{display:flex;justify-content:center;margin:10px 0 0}@container card (min-width:381px){.yr .ybars{height:clamp(102px,6.375rem,218px)}}.panels{display:grid;gap:12px;margin-top:0}.pan.money{min-width:0}.pan.money .kst, .pan.money .krow, .pan.money .cmp, .pan.money .kstats{min-width:0}.pan.money .krow .l{min-width:0;overflow:hidden;text-overflow:ellipsis}.pan.money .cmp>div{min-width:0;overflow:hidden}.pan.money .cmp .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@container card (max-width:400px){.pan.money .krow .l{font-size:var(--pl-fs-xs);letter-spacing:.03em}.pan.money .kst .v{font-size:max(11px,1.25rem)}.pan.money .kgt{font-size:var(--pl-fs-xs);letter-spacing:.08em}}@container card (max-width:340px){.pan.money .seg button{padding:0 7px;font-size:var(--pl-fs-xs);letter-spacing:.01em;min-height:34px}.pan.money .seg{gap:2px}.pan.money .segwrap{overflow-x:auto;scrollbar-width:none}.ptabwrap .seg button{padding:0 7px;font-size:var(--pl-fs-xs);letter-spacing:.01em;min-height:34px}.ptabwrap .seg{gap:2px}.ptabwrap .segwrap{overflow-x:auto;scrollbar-width:none}}.psegwrap{display:flex;justify-content:center;margin:10px 0 6px}.ptab{display:grid;min-height:466px}@container card (min-width:381px){.ptab{min-height:480px}}.ptab>.pan{grid-area:1/1;visibility:hidden;pointer-events:none}.ptab>.pan.act{visibility:visible;pointer-events:auto}.pan.ba .ctl{margin-top:auto}.tcard{border-radius:24px;padding:8px 15px 14px;border:1px solid rgba(128,128,128,.22);background:linear-gradient(160deg,rgba(128,128,128,.1),rgba(128,128,128,.03))}.tsegwrap{display:flex;justify-content:center;margin:10px 0 6px}.ttab{display:grid;min-height:466px}@container card (min-width:381px){.ttab{min-height:480px}}.ttab>.pan{grid-area:1/1;visibility:hidden;pointer-events:none;padding:4px 2px 0;background:transparent;border-color:transparent}.ttab>.pan.act{visibility:visible;pointer-events:auto}.tcard .kst{height:auto;min-height:44px}.tcard .kst .krow{min-height:28px}.tcard .kst .l{font-size:var(--pl-fs-xs);letter-spacing:.08em}.tcard .kst .v{font-size:max(11px,1.375rem);line-height:1.2}.tcard .kst .v small{font-size:var(--pl-fs-xs);margin-left:.22em}.tcard .kst .v.txt{font-size:var(--pl-fs-xs);font-weight:600;white-space:nowrap}.tcard .kgt{margin:0 0 11px}.tcard .kgt:first-child{margin-top:0}.tcard .kdiv{margin:12px 0}#pseg button.on[data-p="nz"]{color:var(--pl-grid);background:color-mix(in srgb, var(--pl-grid) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-grid) 50%, transparent)}#pseg button.on[data-p="ba"]{color:var(--pl-batt);background:color-mix(in srgb, var(--pl-batt) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-batt) 50%, transparent)}.pan{padding:16px 18px;border-radius:18px;border:1px solid rgba(128,128,128,.18);background:linear-gradient(160deg,rgba(128,128,128,.055),rgba(128,128,128,.055)),var(--ha-card-background,var(--card-background-color,#1c1c1c))}.pan.ba{background:linear-gradient(160deg,color-mix(in srgb, var(--pl-batt) 13%, transparent),color-mix(in srgb, var(--pl-batt) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:color-mix(in srgb, var(--pl-batt) 26%, transparent)}.pan.money{background:linear-gradient(160deg,color-mix(in srgb, var(--pl-money) 15%, transparent),color-mix(in srgb, var(--pl-money) 3%, transparent));border-color:color-mix(in srgb, var(--pl-money) 30%, transparent)}.ksegbot{display:flex;justify-content:center;margin:18px 0 0}.kstats{margin-top:14px}.kgt{margin:0 0 8px;font-size:var(--pl-fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--secondary-text-color)}:host(.cons){height:100%}.ptabwrap, .panels, .yr, .tcard, .cpanel{flex:1 1 auto;min-height:0}.ptab, .ttab{flex:1 1 auto}.panels{display:flex;flex-direction:column}.pan.money{flex:1 1 auto;min-height:0}.cpanel{height:560px;box-sizing:border-box;border-radius:24px;padding:10px 16px 14px;border:1px solid color-mix(in srgb, var(--pl-cons) 30%, transparent);background:linear-gradient(160deg,color-mix(in srgb, var(--pl-cons) 15%, transparent),color-mix(in srgb, var(--pl-cons) 3%, transparent))}.clist{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;padding:0;min-width:0;scrollbar-width:thin;overscroll-behavior:contain}:host(.cons) .cnt{display:flex;flex-direction:column;height:100%}:host(.cons) .cpanel{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;min-height:0}:host(.cons) .clist{flex:1 1 auto}.clist .crow{position:relative;display:flex;flex:0 0 auto;align-items:baseline;justify-content:space-between;gap:12px;min-height:44px;border-bottom:1px solid rgba(128,128,128,.12);cursor:pointer;border-radius:8px;padding:6px 8px;margin:0;touch-action:manipulation;transition:background .18s}.clist .crow:hover{background:rgba(128,128,128,.08)}.clist .crow.sel{background:color-mix(in srgb, var(--pl-cons) 12%, transparent)}.clist .crow.sel .l{color:var(--primary-text-color)}.clist .crow.sel .cb b{background:linear-gradient(90deg,var(--pl-cons),color-mix(in srgb, var(--pl-cons) 45%, transparent))}.clist .crow:last-child{border-bottom:none}.clist .crow .l{font-size:var(--pl-fs-xs);letter-spacing:.08em;color:var(--secondary-text-color);white-space:normal;overflow-wrap:anywhere}.clist .crow .v{font-size:max(11px,1.0625rem);font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.clist .crow .cb{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:color-mix(in srgb, var(--pl-cons) 14%, transparent);overflow:hidden}.clist .crow .cb b{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--pl-cons),color-mix(in srgb, var(--pl-cons) 50%, transparent))}.cpanel .kgt{color:var(--pl-cons)}.kdiv{height:1px;background:rgba(128,128,128,.2);margin:12px 0 12px}.kue{margin-top:1px;text-align:right;font-size:var(--pl-fs-xs);line-height:1.35;color:var(--secondary-text-color);font-variant-numeric:tabular-nums}.kue:empty{display:none}.kue small{font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color);margin-left:.22em}.kst{min-height:66px}.kst+.kst{margin-top:2px}.kst .krow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:29px}.kst .l{font-size:var(--pl-fs-xs);letter-spacing:.12em;color:var(--secondary-text-color);white-space:normal;overflow-wrap:anywhere}.kst .v{font-size:max(11px,1.375rem);font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.kst .v small{font-size:var(--pl-fs-sm);font-weight:400;color:var(--secondary-text-color);margin-left:.26em}.kwrap{margin-top:22px;padding-top:14px;border-top:1px solid rgba(128,128,128,.2)}.khead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}.klab{font-size:var(--pl-fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap}.kleg{display:flex;align-items:center;gap:5px;font-size:var(--pl-fs-xs);letter-spacing:.02em;color:var(--secondary-text-color);white-space:nowrap}.kleg i{width:7px;height:7px;border-radius:2px;display:inline-block}.kleg i.up{background:var(--pl-ok)}.kleg i.dn{background:var(--pl-bad);margin-left:8px}.kchart{position:relative;height:clamp(128px,8rem,248px)}.klv{display:none;flex-direction:column;justify-content:center;gap:13px;height:100%}.klvbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(128,128,128,.10);opacity:.38}.klvbar i{display:block;height:100%;transition:width .4s ease}.klvleg{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:var(--pl-fs-xs);color:var(--secondary-text-color);font-variant-numeric:tabular-nums;opacity:.62}.klvleg span{white-space:nowrap}.klvleg b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}.klvemp{font-size:var(--pl-fs-xs);color:var(--secondary-text-color);letter-spacing:.04em;opacity:.62}.kchart canvas{display:block;width:100%;height:100%;cursor:crosshair;outline:none;touch-action:pan-y}.kchart canvas:focus-visible{outline:2px solid var(--pl-focus);outline-offset:-2px;border-radius:8px}@container card (max-width:380px){.kchart{height:clamp(118px,7.4rem,228px)}.kst .v{font-size:max(11px,1.3125rem)}.kst .l{font-size:var(--pl-fs-xs)}.ygrp .kst .v, .tcard .kst .v{font-size:max(11px,1.3125rem)}}#kseg button.on{color:var(--pl-money);background:color-mix(in srgb, var(--pl-money) 18%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-money) 55%, transparent)}#kseg button.on:hover{color:var(--pl-money)}.kbal{font-size:max(11px,1.25rem)}.cmp{margin-top:2px;font-size:var(--pl-fs-xs);line-height:1.5;color:var(--secondary-text-color);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:1px 12px}.cmp>div{white-space:normal}.cmp b{font-weight:600;font-size:var(--pl-fs-xs)}.cmp b.up{color:var(--pl-ok)}.cmp b.dn{color:var(--pl-bad)}.cmp b.eq{color:var(--secondary-text-color)}.cmp small{font-size:var(--pl-fs-xs);margin-left:2px;font-weight:400;color:var(--secondary-text-color)}.cmp .lb{margin-left:5px;font-size:var(--pl-fs-xs);letter-spacing:.05em;text-transform:uppercase}.ylab{font-size:var(--pl-fs-sm);letter-spacing:.03em;color:var(--secondary-text-color);font-weight:700}.ptabwrap{border-radius:24px;padding:8px 14px 14px 13px;border:1px solid transparent;transition:background .3s ease,border-color .3s ease}.ptabwrap.pv{background:linear-gradient(160deg,color-mix(in srgb, var(--pl-pv-viv) 14%, transparent),color-mix(in srgb, var(--pl-pv-viv) 3%, transparent));border-color:color-mix(in srgb, var(--pl-pv-viv) 26%, transparent)}.ptabwrap.nz{background:linear-gradient(160deg,color-mix(in srgb, var(--pl-grid) 14%, transparent),color-mix(in srgb, var(--pl-grid) 3%, transparent));border-color:color-mix(in srgb, var(--pl-grid) 26%, transparent)}.ptabwrap.ba{background:linear-gradient(160deg,color-mix(in srgb, var(--pl-batt) 13%, transparent),color-mix(in srgb, var(--pl-batt) 3%, transparent));border-color:color-mix(in srgb, var(--pl-batt) 26%, transparent)}.ptabwrap.all{background:linear-gradient(160deg,rgba(128,128,128,.16),rgba(128,128,128,.04));border-color:rgba(128,128,128,.30)}.chartbox{position:relative;width:100%;height:102px;margin-top:12px;pointer-events:none}.chartbox canvas{pointer-events:auto;cursor:crosshair;outline:none;touch-action:pan-y}.chartbox canvas:focus-visible{outline:2px solid var(--pl-focus);outline-offset:-2px;border-radius:4px}.chov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.chmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:var(--pl-fs-xs);color:var(--secondary-text-color);pointer-events:none;text-align:center;padding:0 12px}.chmsg[hidden]{display:none}.chtip, .ktip{position:absolute;min-width:104px;padding:7px 10px;border-radius:10px;background:rgba(24,24,28,.94);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 24px rgba(0,0,0,.35);font-size:var(--pl-fs-xs);color:#f2f2f4;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;pointer-events:none;z-index:6}.chtip.on, .ktip.on{opacity:1;transform:none}.chint{position:absolute;right:8px;top:6px;z-index:5;font-size:var(--pl-fs-xs);line-height:1.3;color:#f2f2f4;background:rgba(24,24,28,.92);border:1px solid rgba(255,255,255,.12);padding:3px 8px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .12s;white-space:nowrap}.chartbox:focus-within .chint, .kchart:focus-within .chint, .cplot:focus-within .chint, .chint.on{opacity:1!important}@media (hover:none){.chint{display:none!important}}.chtip .ctt, .ktip .ctt, .ctip .ctt{font-size:max(11px,0.6875rem);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:3px}.chtip .tr, .ktip .tr{display:flex;align-items:center;gap:8px;line-height:1.5;white-space:nowrap}.chtip .tr b, .ktip .tr b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}.allk{margin-top:14px}.cat{display:inline-block;width:6px;height:6px;border-radius:2px;margin-right:7px;vertical-align:1px}.cat.pv{background:var(--pl-pv-line)}.cat.nz{background:var(--pl-grid);border-radius:50%}.cat.ba{background:var(--pl-batt);width:7px;height:7px;border-radius:1px;transform:rotate(45deg)}.cat.nzi{background:var(--pl-grid)}.cat.nze{background:var(--pl-ok)}.cat.s1{background:var(--pl-s1)}.cat.s2{background:var(--pl-s2);border-radius:50%}.cat.s3{background:var(--pl-s3);width:7px;height:7px;border-radius:1px;transform:rotate(45deg)}.cmpx{margin-top:2px;font-size:var(--pl-fs-xs);color:var(--secondary-text-color);letter-spacing:.02em}.ptab>.pan{position:relative}.pvtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:4px}.ptab>.pan .pvtop .big2{font-size:max(11px,2.125rem);line-height:1.05}.pvtop .bsub{margin:0;font-size:var(--pl-fs-sm);text-align:right;white-space:nowrap}.ptab>.pan:not(.all) .kst{min-height:42px}.ptab>.pan:not(.all) .krow{min-height:26px}.ptab>.pan:not(.all) .kst .v{font-size:max(11px,1.25rem)}.ptab>.pan:not(.all) .allk{margin-top:12px}.ptab>.pan:not(.all) .allk+.allk{border-top:1px solid rgba(128,128,128,.16);margin-top:10px;padding-top:7px}.ptab>.pan:not(.all) .kgt{margin:0 0 4px}.ptab>.pan:not(.all) .chartbox{position:absolute;left:0;right:0;bottom:0;height:clamp(144px,9rem,280px);margin:0;opacity:1;pointer-events:none;z-index:0}.ptab>.pan:not(.all) .ph, .ptab>.pan:not(.all) .pvtop, .ptab>.pan:not(.all) .allk, .ptab>.pan:not(.all) .ctl{position:relative;z-index:1}.ptab>.pan.ba .chartbox{opacity:.5;
 -webkit-mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,transparent 100%);
-mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,transparent 100%)}.ptab>.pan.all .chartbox{position:absolute;left:0;right:0;bottom:0;height:clamp(136px,8.5rem,264px);margin:0;opacity:1;pointer-events:none;z-index:0}.ptab>.pan.all .ph, .ptab>.pan.all .allk{position:relative;z-index:1}.chartbox canvas{display:block;width:100%;height:100%}.ptabwrap .ptab>.pan{background:transparent;border-color:transparent;padding:10px 4px 0}.ptabwrap, .ptabwrap.pv, .ptabwrap.nz, .ptabwrap.ba, .ptabwrap.all, .yr, .yr.pv, .yr.load, .yr.buy, .yr.sell, .cpanel, .tcard, .pan.money{background-color:var(--ha-card-background,var(--card-background-color,#1c1c1c))}.pan.pv{background:linear-gradient(160deg,color-mix(in srgb, var(--pl-pv-viv) 14%, transparent),color-mix(in srgb, var(--pl-pv-viv) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:color-mix(in srgb, var(--pl-pv-viv) 26%, transparent)}.pan.nz{background:linear-gradient(160deg,color-mix(in srgb, var(--pl-grid) 14%, transparent),color-mix(in srgb, var(--pl-grid) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:color-mix(in srgb, var(--pl-grid) 26%, transparent)}.ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.pt{font-size:var(--pl-fs-sm);letter-spacing:.16em;color:var(--secondary-text-color)}.pn{font-size:max(11px,0.9375rem);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.pn small{font-size:.72em;font-weight:400;color:var(--secondary-text-color)}.big2{font-size:max(11px,2.375rem);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.big2 small{font-size:.44em;font-weight:400;color:var(--secondary-text-color)}.bar{margin-top:10px;height:8px;border-radius:4px;background:rgba(128,128,128,.22);overflow:hidden;position:relative}.bar b{position:absolute;top:0;bottom:0;width:2px;background:rgba(10,14,20,.55);display:none}.bar i{display:block;height:100%;border-radius:4px;transition:width .5s ease,background .5s ease}.bsub{margin-top:8px;font-size:max(11px,0.875rem);color:var(--secondary-text-color)}.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:4px;padding-top:6px;border-top:1px solid rgba(128,128,128,.2)}.cl{font-size:var(--pl-fs-sm);letter-spacing:.14em;color:var(--secondary-text-color);margin-bottom:4px}.mp2{display:flex;flex-wrap:wrap;gap:8px}.mp2 button{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 9px;border-radius:999px;font-size:var(--pl-fs-sm);letter-spacing:.01em;font-family:inherit;color:var(--secondary-text-color);background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.22);touch-action:manipulation;transition:background .2s,color .2s,border-color .2s}.mp2 button:hover{background:rgba(128,128,128,.18)}.pan.ba .mp2 button.on{color:var(--pl-batt);font-weight:500;background:color-mix(in srgb, var(--pl-batt) 18%, transparent);border-color:color-mix(in srgb, var(--pl-batt) 55%, transparent)}.bsub{min-height:2.7em}.kc{position:absolute;pointer-events:none;z-index:2;transition:opacity .38s ease}.kc .tl{min-height:0;white-space:normal;line-height:1.25}.kc .kbs{margin-top:3px}.side{position:absolute;top:50%;transform:translateY(-50%);width:78px;pointer-events:none;z-index:2}.side.lf{left:0;text-align:left}.side.rt{right:0;text-align:right}.side .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em;line-height:1.2;min-height:0;color:var(--secondary-text-color);white-space:nowrap}.side .kbv{margin-top:2px;font-size:max(11px,0.875rem);font-weight:600;line-height:1.1;white-space:nowrap}.side .kbv small{font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color);margin-left:.15em}.side .ksub{margin-top:2px;font-size:var(--pl-fs-xs);line-height:1.2;color:var(--primary-text-color);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.side .ksub small,.kc.kfd .ksub small{font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color);margin-left:.15em}.kc.kfd .ksub{margin-top:1px;font-size:var(--pl-fs-xs);line-height:1.2;color:var(--primary-text-color);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.side .tri{font-size:var(--pl-fs-xs);margin-left:2px;vertical-align:1px;line-height:1}.side .tri.up{color:var(--pl-ok)}.side .tri.down{color:var(--pl-bad)}.kc.kfd{opacity:0;transition:opacity .26s ease}.rw.nolive .kc.kfd{opacity:1;transition:opacity .35s ease .50s}.kc.kfd .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em;line-height:1.2;color:var(--secondary-text-color);white-space:nowrap}.kc.kfd .kbv{margin-top:2px;font-size:max(11px,0.875rem);font-weight:600;line-height:1.1;white-space:nowrap}.kc.kfd .kbv small{font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color);margin-left:.15em}.kc.kfd .tri{font-size:var(--pl-fs-xs);margin-left:2px;vertical-align:1px;line-height:1}.kc.kfd .tri.up{color:var(--pl-ok)}.kc.kfd .tri.down{color:var(--pl-bad)}.rw.nolive .kc.k5, .rw.nolive .kc.k3{opacity:0}.rw.nolive .kc.k5{transition:opacity .32s ease}.rw:not(.nolive) .kc.k5{transition:opacity .35s ease .30s}.rw.nolive .ov b{font-size:max(11px,0.8125rem)}.rw.nolive .ov small{font-size:var(--pl-fs-xs)}.segbot{margin:6px 0 0}.kc.k4, .kc.k3, .kc.k1, .kc.k2{display:none}.kc.k5{min-height:56px}.kc.k5 .tl{font-size:var(--pl-fs-xs);letter-spacing:.08em;line-height:1.2}.kc.k5 .kbv{margin-top:3px;font-size:max(11px,1.3125rem);line-height:1.1}.kc.k5 .kbs{margin-top:2px;font-size:var(--pl-fs-xs)}.arcs{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}.ag{transition:opacity .38s ease}.agt{fill:none;stroke:rgba(128,128,128,.24);stroke-width:5;stroke-linecap:round}.agf{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .9s ease,stroke .5s ease}.agw{fill:none;stroke-linecap:round;opacity:0;pointer-events:none;stroke-dasharray:100 100;stroke-dashoffset:100}.agwo{stroke:var(--pl-batt);stroke-width:5;}.agwi{stroke:#a8f7ec;stroke-width:5;}:host([data-pl-theme="light"]) .agwi{stroke:#5eead4}.agb{fill:var(--pl-pv-viv);opacity:0;pointer-events:none;transition:opacity .35s ease}.ag.chg .agb{opacity:1}@media (prefers-reduced-motion:reduce){.ag.chg .agw{animation:none}.ag.chg .agwi{opacity:.5}}.agl{font-size:var(--pl-fs-xs);letter-spacing:.14em;fill:var(--secondary-text-color,#8d97ab)}.agv{font-size:max(11px,0.9375rem);font-weight:600}.agtm{font-size:var(--pl-fs-xs);letter-spacing:.06em;font-weight:600;fill:var(--pl-batt)}@container card (max-width:520px){.rw{aspect-ratio:1/.92}.agl{font-size:var(--pl-fs-xs);letter-spacing:.06em}.agv{font-size:max(11px,0.7812rem)}.agtm{font-size:var(--pl-fs-xs);letter-spacing:.01em}.kc .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em}.kc .kbv{font-size:max(11px,1.1875rem)}.side .tl, .kc.kfd .tl{font-size:var(--pl-fs-xs)}}.cchart{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid color-mix(in srgb, var(--pl-cons) 18%, transparent);background:none;position:relative;display:flex;flex-direction:column;flex:0 0 auto;min-width:0}.chdr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:6px;min-width:0}.chdr .cl{font-size:var(--pl-fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--secondary-text-color);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.chdr .cv{font-size:max(11px,1rem);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.crng{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.12);flex:none}.crng button{all:unset;cursor:pointer;position:relative;box-sizing:border-box;min-height:32px;min-width:44px;justify-content:center;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;font-size:var(--pl-fs-xs);letter-spacing:.04em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap;touch-action:manipulation;transition:background .2s,color .2s}.crng button::after{content:'';position:absolute;left:-2px;right:-2px;top:-6px;bottom:-6px}.crng button.on{color:var(--pl-cons);font-weight:500;background:color-mix(in srgb, var(--pl-cons) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-cons) 42%, transparent)}.cplot{position:relative;touch-action:pan-y;height:clamp(126px,7.875rem,244px);flex:0 0 auto;border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb, var(--pl-nav) 6%, transparent),color-mix(in srgb, var(--pl-nav) 1.2%, transparent));border:1px solid color-mix(in srgb, var(--pl-nav) 14%, transparent);overflow:hidden;min-width:0}.cplot svg{display:block;width:100%;height:100%}.cplot .gl{stroke:rgba(128,128,128,.14);stroke-width:1}.cplot .ax{fill:var(--secondary-text-color);font-size:var(--pl-fs-xs);font-family:var(--ha-font-family-body, ui-sans-serif, system-ui, sans-serif);font-variant-numeric:tabular-nums}.cplot .zero{stroke:rgba(128,128,128,.26);stroke-width:1;stroke-dasharray:4 4}.ctip{position:absolute;min-width:104px;padding:7px 10px;border-radius:10px;background:rgba(24,24,28,.92);border:1px solid rgba(255,255,255,.10);box-shadow:0 10px 24px rgba(0,0,0,.35);font-size:var(--pl-fs-xs);color:#f2f2f4;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;pointer-events:none;z-index:4}.ctip.on{opacity:1;transform:none}.ctip .tt{font-size:var(--pl-fs-xs);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:3px}.ctip .tr{display:flex;align-items:center;gap:5px;line-height:1.45;white-space:nowrap}.ctip .tr b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}.cempty{display:flex;align-items:center;justify-content:center;height:100%;font-size:var(--pl-fs-xs);letter-spacing:.06em;color:var(--secondary-text-color)}button{font-family:inherit}.seg button:focus-visible, .mp2 button:focus-visible, .crng button:focus-visible, .clist .crow:focus-visible, .del:focus-visible, .rstbtn:focus-visible, .impbtn:focus-visible, .cplot:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px}.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.seg{max-width:max-content}.sk{display:block;border-radius:8px;background:rgba(128,128,128,.16);position:relative;overflow:hidden}.sk::after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:plsh 1.4s infinite}:host([data-pl-theme="light"]) .sk::after{background:linear-gradient(90deg,transparent,rgba(0,0,0,.06),transparent)}@keyframes plsh{to{transform:translateX(100%)}}.ysk{padding:4px 2px 6px}.ysk .skrow{display:flex;justify-content:space-between;align-items:center;height:52px;gap:12px}.ysk .skrow .sk:first-child{width:42%;height:11px}.ysk .skrow .sk:last-child{width:28%;height:24px}.ysk .skcap{width:30%;height:11px;margin:8px 0 2px}.ysk .skbars{display:flex;align-items:flex-end;gap:6px;height:108px;margin-top:12px}.ysk .skbars .sk{flex:1;border-radius:4px 4px 0 0}.kld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:var(--pl-fs-xs);letter-spacing:.06em;color:var(--secondary-text-color);pointer-events:none}@media (prefers-reduced-motion:reduce){*, *::before, *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}.sk::after{animation:none!important;display:none}}@media (max-width:768px){:host(:not(.ring)){height:auto!important;min-height:0!important}:host(:not(.ring)) ha-card{height:auto!important;min-height:0!important}.cpanel{height:auto!important}.ptab, .ttab{min-height:0!important}.panels, .ptabwrap, .tcard, .yr{flex:0 0 auto!important}.pan.money{flex:0 0 auto!important}.clist{max-height:min(46vh,360px)}.ptab>.pan{padding-bottom:182px}:host([data-sec="details"]) .hdr .r, :host([data-sec="tech"]) .hdr .r{display:none}}.seg button.on{color:var(--pl-on-bright);font-weight:500;background:var(--pl-pv);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}.seg button.on:hover{color:var(--pl-on-bright)}#mp button.on[data-m="pv"]{color:var(--pl-on-bright);background:var(--pl-pv);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#mp button.on[data-m="load"]{color:var(--pl-on-bright);background:var(--pl-load);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#mp button.on[data-m="buy"]{color:var(--pl-on-bright);background:var(--pl-grid);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#mp button.on[data-m="sell"]{color:var(--pl-on-accent);background:var(--pl-ok);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#mp button.on i{background:var(--pl-on-accent)!important}#mp button.on[data-m="pv"] i, #mp button.on[data-m="load"] i, #mp button.on[data-m="buy"] i{background:var(--pl-on-bright)!important}#pseg button.on[data-p="nz"]{color:var(--pl-on-bright);background:var(--pl-grid);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#pseg button.on[data-p="ba"]{color:var(--pl-on-bright);background:var(--pl-batt);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#pseg button.on[data-p="pv"]{color:var(--pl-on-bright);background:var(--pl-pv);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#kseg button.on{color:var(--pl-on-accent);background:var(--pl-money);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#kseg button.on:hover{color:var(--pl-on-accent)}.crng button.on{color:var(--pl-on-accent);background:var(--pl-cons);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}.pan.ba .mp2 button.on{color:var(--pl-on-bright);background:var(--pl-batt);border-color:var(--pl-batt)}@media (prefers-contrast: more){:host{--pl-track:rgba(128,128,128,.55)}.pan, .ptabwrap, .yr, .cpanel, .tcard, .hero{border-width:1.5px}.seg, .mp2 button, .crng{border-width:1.5px}.mb i.p, .ylg b.swp{background:color-mix(in srgb,var(--pl-ym,var(--pl-bar)) 42%,transparent);box-shadow:inset 0 0 0 1.5px var(--pl-ym,var(--pl-bar))}}@media (prefers-reduced-transparency: reduce){.pan, .pan.ba, .pan.money, .pan.pv, .pan.nz, .ptabwrap, .ptabwrap.pv, .ptabwrap.nz, .ptabwrap.ba, .ptabwrap.all, .yr, .yr.pv, .yr.load, .yr.buy, .yr.sell, .cpanel, .tcard, .hero{background-image:none!important;background-color:var(--ha-card-background,var(--card-background-color,#fff))!important}.hero::before{display:none!important}.seg, .mp2 button, .crng, .clist .crow .cb, .klvbar{background-image:none!important}}@media (forced-colors: active){.rw #cv{display:none!important}.chartbox canvas, .cplot svg, .kchart canvas, .ybars, .ybrw, .ylg, .chov, .chtip, .ktip, .chmsg, .chint{display:none!important}.chartbox, .cplot, .kchart, .ybrw{position:static!important;box-sizing:border-box!important;height:124px!important;min-height:0!important;max-height:none!important;margin:0 0 6px!important;border:1px solid CanvasText!important;border-radius:8px;padding:6px!important;overflow:hidden!important;opacity:1!important}.cplot{height:118px!important}.ybrw{height:auto!important;border:0!important;padding:0!important}.ptab>.pan.all .chartbox, .ptab>.pan:not(.all) .chartbox{position:static!important;height:124px!important;opacity:1!important}.ptab>.pan{padding-bottom:0!important}.ptab, .ttab, .pan.ba .ctl{margin-top:0}.chartbox .sr, .cplot .sr, .kchart .sr, #ybtb{position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:auto!important;clip:auto!important;white-space:normal!important;border:0!important;max-height:110px;height:auto!important;display:block!important}.sr table{width:100%;border-collapse:collapse;font-size:var(--pl-fs-sm)}.sr caption{text-align:left;font-weight:600;padding-bottom:4px}.sr th, .sr td{border:1px solid CanvasText;padding:2px 5px;text-align:left}.seg button.on{background:Highlight!important;color:HighlightText!important;box-shadow:none!important}.seg button:focus-visible, .mp2 button:focus-visible, .crng button:focus-visible, .clist .crow:focus-visible, .cplot:focus-visible{outline:2px solid Highlight!important;outline-offset:2px}.yr{background:Canvas!important;color:CanvasText!important}}:host([data-pl-autoh]:not(.ring)){height:auto!important;min-height:0!important}:host([data-pl-autoh]:not(.ring)) ha-card{height:auto!important;min-height:0!important}:host([data-pl-autoh]) .cpanel{height:auto!important}:host([data-pl-autoh]) .ptab, :host([data-pl-autoh]) .ttab{min-height:0!important}:host([data-pl-autoh]) .panels, :host([data-pl-autoh]) .ptabwrap, :host([data-pl-autoh]) .tcard, :host([data-pl-autoh]) .yr{flex:0 0 auto!important}:host([data-pl-autoh]) .pan.money{flex:0 0 auto!important}:host([data-pl-autoh]) .clist{max-height:min(46vh,360px)}:host([data-pl-autoh]) .ptab>.pan{padding-bottom:10px!important}:host([data-pl-autoh]) .ptab>.pan .chartbox{position:relative!important;height:clamp(140px,8.75rem,272px)!important;margin-top:14px!important;opacity:1!important}:host([data-pl-autoh][data-sec="details"]) .hdr .r, :host([data-pl-autoh][data-sec="tech"]) .hdr .r{display:none}:host([data-pl-big]) .segwrap{overflow-x:visible;justify-content:center}:host([data-pl-big]) .seg{flex-wrap:wrap;justify-content:center;border-radius:22px;margin:0 auto;max-width:100%}:host([data-pl-big]) .seg button{flex:0 0 auto;padding:0 12px;min-height:44px}:host([data-pl-big]) .kst .krow{flex-wrap:wrap;gap:2px 12px}:host([data-pl-big]) .kst .v{margin-left:auto}:host([data-pl-big]) .khead{flex-wrap:wrap;gap:4px}:host([data-pl-big]) .ttl b, :host([data-pl-big]) .ttl span, :host([data-pl-big]) .sun span, :host([data-pl-big]) .klab{white-space:normal}:host([data-pl-big]) .sun{flex-wrap:wrap;row-gap:0}:host([data-pl-big]) .ttl{flex-wrap:wrap;row-gap:2px}:host([data-pl-big]) .chdr .cv{margin-left:auto}:host([data-pl-big]) .chdr .cl{flex:1 1 100%}:host([data-pl-big]) .kst .v{white-space:normal}:host([data-pl-big]) .clist .crow{flex-wrap:wrap;gap:2px 12px}:host([data-pl-big]) .ov{display:none!important}:host([data-pl-big]) .rw{aspect-ratio:auto!important;max-height:none!important;height:auto!important;margin:8px auto 10px!important;display:block!important}:host([data-pl-big]) .rw > *{display:none!important}:host([data-pl-big]) .rw > #ringsum{display:block!important;position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:4px 2px!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;font-size:var(--pl-fs-sm);line-height:1.55;color:var(--primary-text-color)}:host(:not(.ring)) ha-card{padding:0}:host(:not(.ring)) .cnt{box-sizing:border-box;padding:8px 14px 16px;border-radius:inherit;overflow:hidden}:host(:not(.ring)) .hdr{margin-bottom:2px}:host([data-sec="details"]) .hdr .r, :host([data-sec="tech"]) .hdr .r{display:none}:host(:not(.ring)) .ptabwrap, :host(:not(.ring)) .pan.money, :host(:not(.ring)) .yr, :host(:not(.ring)) .tcard, :host(:not(.ring)) .cpanel{background:transparent!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important;padding:0!important}:host(:not(.ring)) .cpanel>.kgt:first-child{margin-top:8px}:host(.ring) .hero .hdr{padding:0 2px}@media (prefers-reduced-transparency: reduce){:host(:not(.ring)) .cnt{background-image:none!important;background-color:var(--ha-card-background,var(--card-background-color,#fff))!important}}@media (forced-colors: active){:host(:not(.ring)) .cnt{background:Canvas!important;border:1px solid CanvasText!important}}.clist{scrollbar-color:var(--pl-scroll) transparent}.clist::-webkit-scrollbar{width:8px;height:8px}.clist::-webkit-scrollbar-track{background:transparent}.clist::-webkit-scrollbar-thumb{background:var(--pl-scroll);border-radius:999px;border:2px solid transparent;background-clip:padding-box}.clist::-webkit-scrollbar-thumb:hover{background:var(--pl-scroll-hover);background-clip:padding-box}@media (prefers-contrast: more){:host{--pl-scroll:rgba(255,255,255,.6);--pl-scroll-hover:#fff}:host([data-pl-theme="light"]){--pl-scroll:rgba(51,65,85,.65);--pl-scroll-hover:#1e293b}}@media (prefers-reduced-transparency: reduce){:host(:not(.ring)) .cnt, :host(.ring) .hero{background:var(--pl-card-bg-solid)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}@media (forced-colors: active){:host(:not(.ring)) .cnt, :host(.ring) .hero{background:Canvas!important;border:1px solid CanvasText!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}.clist{scrollbar-color:auto}}:host(:not(.ring)) .hdr, :host(.ring) .hero .hdr{padding:0 2px 6px!important;margin-bottom:6px!important;border-bottom:1px solid var(--pl-card-divider)}@media (prefers-contrast: more){:host{--pl-card-divider:color-mix(in srgb, var(--primary-text-color, #fff) 45%, transparent)}:host([data-pl-theme="light"]){--pl-card-divider:color-mix(in srgb, var(--primary-text-color, #334155) 50%, transparent)}}@media (forced-colors: active){:host(:not(.ring)) .hdr, :host(.ring) .hero .hdr{border-bottom:1px solid CanvasText!important}}@container card (max-width:460px){.pan.ba .ctl{gap:6px 8px}.pan.ba .mp2{gap:4px}.pan.ba .mp2 button{padding:0 6px}}@container card (max-width:400px){.ptabwrap .ptab>.pan{padding-left:0;padding-right:0}.pan.ba .ctl{gap:6px 6px}.pan.ba .mp2{gap:3px}.pan.ba .mp2 button{padding:0 4px;letter-spacing:0}}:host{--pl-seg-on-fg:var(--pl-nav-ink);--pl-seg-on-bg:color-mix(in srgb, var(--pl-nav) 16%, transparent);--pl-seg-on-border:color-mix(in srgb, var(--pl-nav) 50%, transparent)}:host([data-pl-theme="light"]){--pl-seg-on-fg:var(--pl-nav-ink);--pl-seg-on-bg:color-mix(in srgb, var(--pl-nav) 15%, transparent);--pl-seg-on-border:color-mix(in srgb, var(--pl-nav) 46%, transparent)}.seg button.on, #kseg button.on, #kseg button.on:hover{color:var(--pl-seg-on-fg);background:var(--pl-seg-on-bg);box-shadow:inset 0 0 0 1px var(--pl-seg-on-border)}.seg button.on:hover{color:var(--pl-seg-on-fg)}#mp button.on[data-m="pv"], #mp button.on[data-m="load"], #mp button.on[data-m="buy"], #mp button.on[data-m="sell"], #pseg button.on[data-p="nz"], #pseg button.on[data-p="ba"], #pseg button.on[data-p="pv"]{color:var(--pl-seg-on-fg);background:var(--pl-seg-on-bg);box-shadow:inset 0 0 0 1px var(--pl-seg-on-border)}.crng button.on{color:var(--pl-seg-on-fg);background:var(--pl-seg-on-bg);box-shadow:inset 0 0 0 1px var(--pl-seg-on-border)}.pan.ba .mp2 button.on{color:var(--pl-seg-on-fg);background:var(--pl-seg-on-bg);border-color:var(--pl-seg-on-border)}@media (prefers-contrast: more){:host{--pl-seg-on-bg:color-mix(in srgb, var(--pl-nav) 26%, transparent);--pl-seg-on-border:color-mix(in srgb, var(--pl-nav) 72%, transparent)}:host([data-pl-theme="light"]){--pl-seg-on-bg:color-mix(in srgb, var(--pl-nav) 22%, transparent);--pl-seg-on-border:color-mix(in srgb, var(--pl-nav) 66%, transparent)}}.kc.k5{display:flex;flex-direction:column;align-items:center;min-height:0}.kc.k5 .tl{letter-spacing:.08em;color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.kc.k5 .k5v{display:flex;align-items:baseline;justify-content:center;gap:7px;margin-top:2px;min-width:0;max-width:100%}.kc.k5 .kbv{margin:0;font-size:max(11px,1.25rem);font-weight:600;line-height:1.1;color:var(--primary-text-color);white-space:nowrap;flex:0 0 auto}.kc.k5 .kbs{margin:0;font-size:var(--pl-fs-xs);color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}:host(.ring) .cnt{overflow:visible;border-radius:var(--ha-card-border-radius,var(--lumina-card-radius,var(--ha-border-radius-lg,12px)))}:host([data-sec="cons"]) .cpanel{display:flex;flex-direction:column;gap:0;height:auto!important;min-height:0;min-width:0;flex:1 1 auto}:host([data-sec="cons"]) .clist{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;min-height:0;max-height:none!important;overflow:visible!important;padding:0;margin:6px 0 0;min-width:0}:host([data-sec="cons"]) .clist .crow{box-sizing:border-box;display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:6px 10px 6px 8px;margin:0;border-radius:15px;border:1px solid transparent;background:transparent;color:var(--primary-text-color);font:inherit;text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none;touch-action:manipulation;transition:background .18s ease,border-color .18s ease,box-shadow .2s ease,color .18s ease;flex:0 0 auto}:host([data-sec="cons"]) .clist .crow:hover{background:color-mix(in srgb, var(--pl-cons) 5%, transparent);border-color:color-mix(in srgb, var(--pl-cons) 12%, transparent)}:host([data-sec="cons"]) .clist .crow.sel{background:color-mix(in srgb, var(--pl-nav) 10%, transparent);border-color:color-mix(in srgb, var(--pl-nav) 42%, transparent);box-shadow:0 0 12px -5px color-mix(in srgb, var(--pl-nav) 60%, transparent),inset 0 0 12px -6px color-mix(in srgb, var(--pl-nav) 40%, transparent)}:host([data-sec="cons"]) .clist .crow.sel:hover{background:color-mix(in srgb, var(--pl-nav) 13%, transparent)}:host([data-sec="cons"]) .clist .crow:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px}:host([data-sec="cons"]) .clist .crow .cico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb, var(--pl-cons) 10%, transparent);color:var(--secondary-text-color);transition:background .18s ease,color .18s ease}:host([data-sec="cons"]) .clist .crow .cico svg{width:19px;height:19px;display:block}:host([data-sec="cons"]) .clist .crow.sel .cico{background:color-mix(in srgb, var(--pl-nav) 18%, transparent);color:var(--pl-nav);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-nav) 30%, transparent)}:host([data-sec="cons"]) .clist .crow .cmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}:host([data-sec="cons"]) .clist .crow .crow-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}:host([data-sec="cons"]) .clist .crow .l{flex:1 1 auto;min-width:0;font-size:var(--pl-fs-md);font-weight:500;letter-spacing:0;color:var(--primary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:host([data-sec="cons"]) .clist .crow.sel .l{font-weight:600}:host([data-sec="cons"]) .clist .crow .v{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:.28em;font-size:var(--pl-fs-md);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--primary-text-color);text-align:right}:host([data-sec="cons"]) .clist .crow .v small{margin:0;font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color)}:host([data-sec="cons"]) .clist .crow .cb{position:relative;left:auto;right:auto;bottom:auto;display:block;width:100%;height:4px;border-radius:999px;background:color-mix(in srgb, var(--secondary-text-color) 12%, transparent);overflow:hidden}:host([data-sec="cons"]) .clist .crow .cb b{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--secondary-text-color),color-mix(in srgb, var(--secondary-text-color) 40%, transparent));transition:width .35s ease}:host([data-sec="cons"]) .clist .crow.sel .cb b{background:linear-gradient(90deg,var(--pl-nav),color-mix(in srgb, var(--pl-nav) 45%, transparent))}@media (prefers-contrast: more){:host([data-sec="cons"]) .clist .crow.sel{background:color-mix(in srgb, var(--pl-nav) 16%, transparent);border-color:color-mix(in srgb, var(--pl-nav) 75%, transparent)}}:host([data-sec="cons"]) .cmore{margin:6px 10px 0;font-size:var(--pl-fs-xs);color:var(--secondary-text-color);letter-spacing:.01em}:host([data-sec="cons"]) .cmore[hidden]{display:none}:host([data-sec="cons"]) .cempty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:auto;min-height:150px;margin-top:8px;padding:18px 14px;border-radius:16px;border:1px dashed color-mix(in srgb, var(--pl-cons) 20%, transparent);background:color-mix(in srgb, var(--pl-cons) 3.5%, transparent);color:var(--secondary-text-color);font-size:var(--pl-fs-sm);text-align:center}:host([data-sec="cons"]) .cempty[hidden]{display:none}:host([data-sec="cons"]) .cempty .ceico{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb, var(--pl-cons) 10%, transparent);color:var(--secondary-text-color)}:host([data-sec="cons"]) .cempty .ceico svg{width:21px;height:21px;display:block}:host([data-sec="cons"]) .cchart{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid color-mix(in srgb, var(--pl-nav) 20%, transparent);background:none;position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}:host([data-sec="cons"]) .cchart .chdr{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-bottom:9px;min-width:0}:host([data-sec="cons"]) .cchart .cwho{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}:host([data-sec="cons"]) .cchart .chdr .cl{flex:none;min-width:0;max-width:100%;margin:0;font-size:var(--pl-fs-xs);letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:host([data-sec="cons"]) .cchart .chdr .cv{font-size:max(20px,1.375rem);font-weight:600;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--primary-text-color)}:host([data-sec="cons"]) .cchart .crng{flex:0 0 auto;align-self:flex-end}:host([data-sec="cons"]) .cplot{position:relative;flex:1 1 auto;height:clamp(132px,8.25rem,200px);min-height:132px;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb, var(--pl-nav) 7%, transparent),color-mix(in srgb, var(--pl-nav) 1.5%, transparent));border:1px solid color-mix(in srgb, var(--pl-nav) 18%, transparent);overflow:hidden;min-width:0}:host([data-pl-big][data-sec="cons"]) .clist .crow{flex-wrap:nowrap;gap:11px}:host([data-pl-big][data-sec="cons"]) .clist .crow .crow-top{flex-wrap:wrap;gap:2px 10px}:host([data-pl-big][data-sec="cons"]) .clist .crow .l{white-space:normal;overflow:visible;text-overflow:clip;flex:1 1 60%}@media (forced-colors: active){:host([data-sec="cons"]) .clist .crow{border:1px solid CanvasText}:host([data-sec="cons"]) .clist .crow.sel{border:2px solid Highlight}:host([data-sec="cons"]) .clist .crow .cico{background:Canvas;color:CanvasText;border:1px solid CanvasText}:host([data-sec="cons"]) .cplot{border:1px solid CanvasText}:host([data-sec="cons"]) .cempty{border:1px dashed CanvasText}}@media (prefers-reduced-transparency: reduce){:host([data-sec="cons"]) .cplot{background:transparent}}#pseg button.on[data-p="pv"], #mp button.on[data-m="pv"]{color:var(--pl-pv-ink);background:color-mix(in srgb, var(--pl-pv-viv) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-pv-viv) 50%, transparent)}#pseg button.on[data-p="nz"], #mp button.on[data-m="buy"]{color:var(--pl-grid-ink);background:color-mix(in srgb, var(--pl-grid) 15%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-grid) 46%, transparent)}#pseg button.on[data-p="ba"]{color:var(--pl-batt-ink);background:color-mix(in srgb, var(--pl-batt) 15%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-batt) 46%, transparent)}#mp button.on[data-m="load"]{color:var(--pl-load-ink);background:color-mix(in srgb, var(--pl-load) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-load) 46%, transparent)}#mp button.on[data-m="sell"]{color:var(--pl-ok-ink);background:color-mix(in srgb, var(--pl-ok) 15%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-ok) 46%, transparent)}#tseg button.on[data-t="cost"]{color:var(--pl-money-ink);background:color-mix(in srgb, var(--pl-money) 15%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-money) 46%, transparent)}@media (prefers-reduced-transparency: reduce){:host(.ring) .hero::before{display:none!important}}@media (forced-colors: active){:host(.ring) .hero::before{display:none!important}:host(.ring) .hero{box-shadow:none!important}}:host(:not(.ring)) .pan.money{display:flex;flex-direction:column}:host(:not(.ring)) .pan.money .ksegbot{margin:0;padding-top:18px;margin-top:auto}:host(:not(.ring)) .yr{display:flex;flex-direction:column}:host(:not(.ring)) .yr .ysegwrap{margin:0;padding-top:10px;margin-top:auto}@container card (max-width:330px){.pan.ba .ctl{gap:2px 10px;margin-top:0;padding-top:0}.pan.ba .ctl .cl{margin-bottom:0}}@media (min-width:769px){:host(:not(.ring):not([data-pl-autoh])) .yr .ybrw{flex:1 1 auto;min-height:70px}:host(:not(.ring):not([data-pl-autoh])) .yr .ybars{height:auto}:host(:not(.ring)) .ptabwrap{display:flex;flex-direction:column}:host(:not(.ring)) .ptab{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}:host(:not(.ring)) .ptab>.pan{min-height:0}}:host(.ring[data-pl-spiral="0"]) .hero::before{display:none!important}:host(.ring[data-pl-spiral="0"]) .hero{--ring-glow:transparent!important}.pl-seg{position:relative;isolation:isolate;touch-action:pan-y}.pl-seg button{z-index:1;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pl-seg button.on, .pl-seg.pl-dragging, .pl-seg.pl-dragging button{touch-action:none}.pl-thumb{position:absolute;left:0;top:0;z-index:0;pointer-events:none;box-sizing:border-box;border-radius:999px;color:var(--pl-nav-ink);background:color-mix(in srgb,currentColor 15%,transparent);box-shadow:inset 0 0 0 1px currentColor;opacity:0;will-change:transform,width,height;transition:color .14s ease,background .14s ease,box-shadow .14s ease,opacity .16s ease}.pl-thumb.pl-thumb-ready{opacity:1}:host .seg.pl-thumb-on button.on, :host .seg.pl-thumb-on button.on:hover, :host #mp.pl-thumb-on button.on[data-m], :host #pseg.pl-thumb-on button.on[data-p], :host #kseg.pl-thumb-on button.on, :host #kseg.pl-thumb-on button.on:hover, :host #tseg.pl-thumb-on button.on[data-t], :host .crng.pl-thumb-on button.on{background:transparent!important;box-shadow:none!important}.pl-dragging{user-select:none;-webkit-user-select:none}@media (prefers-contrast: more){.pl-thumb{background:color-mix(in srgb,currentColor 26%,transparent);box-shadow:inset 0 0 0 1.5px currentColor}}@media (prefers-reduced-transparency: reduce){.pl-thumb{background:color-mix(in srgb,currentColor 18%,var(--ha-card-background,var(--card-background-color,#fff)))}}@media (prefers-reduced-motion: reduce){.pl-thumb{transition:none!important}}@media (forced-colors: active){.pl-thumb{display:none!important}:host .seg.pl-thumb-on button.on, :host .seg.pl-thumb-on button.on:hover, :host #mp.pl-thumb-on button.on[data-m], :host #pseg.pl-thumb-on button.on[data-p], :host #kseg.pl-thumb-on button.on, :host #kseg.pl-thumb-on button.on:hover, :host #tseg.pl-thumb-on button.on[data-t], :host .crng.pl-thumb-on button.on{background:Highlight!important;color:HighlightText!important;box-shadow:none!important}}@keyframes plGLine{to{stroke-dashoffset:0}}@keyframes plGArea{from{opacity:0}to{opacity:1}}.cplot .pl-line-in{stroke-dasharray:1;stroke-dashoffset:1;animation:plGLine .72s cubic-bezier(.22,.8,.3,1) both}.cplot .pl-area-in{animation:plGArea .55s ease both}.cplot .pl-dot-in{animation:plGArea .3s ease .45s both}`;
+mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,transparent 100%)}.ptab>.pan.all .chartbox{position:absolute;left:0;right:0;bottom:0;height:clamp(136px,8.5rem,264px);margin:0;opacity:1;pointer-events:none;z-index:0}.ptab>.pan.all .ph, .ptab>.pan.all .allk{position:relative;z-index:1}.chartbox canvas{display:block;width:100%;height:100%}.ptabwrap .ptab>.pan{background:transparent;border-color:transparent;padding:10px 4px 0}.ptabwrap, .ptabwrap.pv, .ptabwrap.nz, .ptabwrap.ba, .ptabwrap.all, .yr, .yr.pv, .yr.load, .yr.buy, .yr.sell, .cpanel, .tcard, .pan.money{background-color:var(--ha-card-background,var(--card-background-color,#1c1c1c))}.pan.pv{background:linear-gradient(160deg,color-mix(in srgb, var(--pl-pv-viv) 14%, transparent),color-mix(in srgb, var(--pl-pv-viv) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:color-mix(in srgb, var(--pl-pv-viv) 26%, transparent)}.pan.nz{background:linear-gradient(160deg,color-mix(in srgb, var(--pl-grid) 14%, transparent),color-mix(in srgb, var(--pl-grid) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:color-mix(in srgb, var(--pl-grid) 26%, transparent)}.ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.pt{font-size:var(--pl-fs-sm);letter-spacing:.16em;color:var(--secondary-text-color)}.pn{font-size:max(11px,0.9375rem);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.pn small{font-size:.72em;font-weight:400;color:var(--secondary-text-color)}.big2{font-size:max(11px,2.375rem);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.big2 small{font-size:.44em;font-weight:400;color:var(--secondary-text-color)}.bar{margin-top:10px;height:8px;border-radius:4px;background:rgba(128,128,128,.22);overflow:hidden;position:relative}.bar b{position:absolute;top:0;bottom:0;width:2px;background:rgba(10,14,20,.55);display:none}.bar i{display:block;height:100%;border-radius:4px;transition:width .5s ease,background .5s ease}.bsub{margin-top:8px;font-size:max(11px,0.875rem);color:var(--secondary-text-color)}.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:4px;padding-top:6px;border-top:1px solid rgba(128,128,128,.2)}.cl{font-size:var(--pl-fs-sm);letter-spacing:.14em;color:var(--secondary-text-color);margin-bottom:4px}.mp2{display:flex;flex-wrap:wrap;gap:8px}.mp2 button{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 9px;border-radius:999px;font-size:var(--pl-fs-sm);letter-spacing:.01em;font-family:inherit;color:var(--secondary-text-color);background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.22);touch-action:manipulation;transition:background .2s,color .2s,border-color .2s}.mp2 button:hover{background:rgba(128,128,128,.18)}.pan.ba .mp2 button.on{color:var(--pl-batt);font-weight:500;background:color-mix(in srgb, var(--pl-batt) 18%, transparent);border-color:color-mix(in srgb, var(--pl-batt) 55%, transparent)}.bsub{min-height:2.7em}.kc{position:absolute;pointer-events:none;z-index:2;transition:opacity .38s ease}.kc .tl{min-height:0;white-space:normal;line-height:1.25}.kc .kbs{margin-top:3px}.side{position:absolute;top:50%;transform:translateY(-50%);width:78px;pointer-events:none;z-index:2}.side.lf{left:0;text-align:left}.side.rt{right:0;text-align:right}.side .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em;line-height:1.2;min-height:0;color:var(--secondary-text-color);white-space:nowrap}.side .kbv{margin-top:2px;font-size:max(11px,0.875rem);font-weight:600;line-height:1.1;white-space:nowrap}.side .kbv small{font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color);margin-left:.15em}.side .ksub{margin-top:2px;font-size:var(--pl-fs-xs);line-height:1.2;color:var(--primary-text-color);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.side .ksub small,.kc.kfd .ksub small{font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color);margin-left:.15em}.kc.kfd .ksub{margin-top:1px;font-size:var(--pl-fs-xs);line-height:1.2;color:var(--primary-text-color);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.side .tri{font-size:var(--pl-fs-xs);margin-left:2px;vertical-align:1px;line-height:1}.side .tri.up{color:var(--pl-ok)}.side .tri.down{color:var(--pl-bad)}.kc.kfd{opacity:0;transition:opacity .26s ease}.rw.nolive .kc.kfd{opacity:1;transition:opacity .35s ease .50s}.kc.kfd .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em;line-height:1.2;color:var(--secondary-text-color);white-space:nowrap}.kc.kfd .kbv{margin-top:2px;font-size:max(11px,0.875rem);font-weight:600;line-height:1.1;white-space:nowrap}.kc.kfd .kbv small{font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color);margin-left:.15em}.kc.kfd .tri{font-size:var(--pl-fs-xs);margin-left:2px;vertical-align:1px;line-height:1}.kc.kfd .tri.up{color:var(--pl-ok)}.kc.kfd .tri.down{color:var(--pl-bad)}.rw.nolive .kc.k5, .rw.nolive .kc.k3{opacity:0}.rw.nolive .kc.k5{transition:opacity .32s ease}.rw:not(.nolive) .kc.k5{transition:opacity .35s ease .30s}.rw.nolive .ov b{font-size:max(11px,0.8125rem)}.rw.nolive .ov small{font-size:var(--pl-fs-xs)}.segbot{margin:6px 0 0}.kc.k4, .kc.k3, .kc.k1, .kc.k2{display:none}.kc.k5{min-height:56px}.kc.k5 .tl{font-size:var(--pl-fs-xs);letter-spacing:.08em;line-height:1.2}.kc.k5 .kbv{margin-top:3px;font-size:max(11px,1.3125rem);line-height:1.1}.kc.k5 .kbs{margin-top:2px;font-size:var(--pl-fs-xs)}.arcs{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}.ag{transition:opacity .38s ease}.agt{fill:none;stroke:rgba(128,128,128,.24);stroke-width:5;stroke-linecap:round}.agf{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .9s ease,stroke .5s ease}.agw{fill:none;stroke-linecap:round;opacity:0;pointer-events:none;stroke-dasharray:100 100;stroke-dashoffset:100}.agwo{stroke:var(--pl-batt);stroke-width:5;}.agwi{stroke:#a8f7ec;stroke-width:5;}:host([data-pl-theme="light"]) .agwi{stroke:#5eead4}.agb{fill:var(--pl-pv-viv);opacity:0;pointer-events:none;transition:opacity .35s ease}.ag.chg .agb{opacity:1}@media (prefers-reduced-motion:reduce){.ag.chg .agw{animation:none}.ag.chg .agwi{opacity:.5}}.agl{font-size:var(--pl-fs-xs);letter-spacing:.14em;fill:var(--secondary-text-color,#8d97ab)}.agv{font-size:max(11px,0.9375rem);font-weight:600}.agtm{font-size:var(--pl-fs-xs);letter-spacing:.06em;font-weight:600;fill:var(--pl-batt)}@container card (max-width:520px){.rw{aspect-ratio:1/.92}.agl{font-size:var(--pl-fs-xs);letter-spacing:.06em}.agv{font-size:max(11px,0.7812rem)}.agtm{font-size:var(--pl-fs-xs);letter-spacing:.01em}.kc .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em}.kc .kbv{font-size:max(11px,1.1875rem)}.side .tl, .kc.kfd .tl{font-size:var(--pl-fs-xs)}}.cchart{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid color-mix(in srgb, var(--pl-cons) 18%, transparent);background:none;position:relative;display:flex;flex-direction:column;flex:0 0 auto;min-width:0}.chdr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:6px;min-width:0}.chdr .cl{font-size:var(--pl-fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--secondary-text-color);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.chdr .cv{font-size:max(11px,1rem);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.crng{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.12);flex:none}.crng button{all:unset;cursor:pointer;position:relative;box-sizing:border-box;min-height:32px;min-width:44px;justify-content:center;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;font-size:var(--pl-fs-xs);letter-spacing:.04em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap;touch-action:manipulation;transition:background .2s,color .2s}.crng button::after{content:'';position:absolute;left:-2px;right:-2px;top:-6px;bottom:-6px}.crng button.on{color:var(--pl-cons);font-weight:500;background:color-mix(in srgb, var(--pl-cons) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-cons) 42%, transparent)}.cplot{position:relative;touch-action:pan-y;height:clamp(126px,7.875rem,244px);flex:0 0 auto;border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb, var(--pl-nav) 6%, transparent),color-mix(in srgb, var(--pl-nav) 1.2%, transparent));border:1px solid color-mix(in srgb, var(--pl-nav) 14%, transparent);overflow:hidden;min-width:0}.cplot svg{display:block;width:100%;height:100%}.cplot .gl{stroke:rgba(128,128,128,.14);stroke-width:1}.cplot .ax{fill:var(--secondary-text-color);font-size:var(--pl-fs-xs);font-family:var(--ha-font-family-body, ui-sans-serif, system-ui, sans-serif);font-variant-numeric:tabular-nums}.cplot .zero{stroke:rgba(128,128,128,.26);stroke-width:1;stroke-dasharray:4 4}.ctip{position:absolute;min-width:104px;padding:7px 10px;border-radius:10px;background:rgba(24,24,28,.92);border:1px solid rgba(255,255,255,.10);box-shadow:0 10px 24px rgba(0,0,0,.35);font-size:var(--pl-fs-xs);color:#f2f2f4;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;pointer-events:none;z-index:4}.ctip.on{opacity:1;transform:none}.ctip .tt{font-size:var(--pl-fs-xs);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:3px}.ctip .tr{display:flex;align-items:center;gap:5px;line-height:1.45;white-space:nowrap}.ctip .tr b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}.cempty{display:flex;align-items:center;justify-content:center;height:100%;font-size:var(--pl-fs-xs);letter-spacing:.06em;color:var(--secondary-text-color)}button{font-family:inherit}.seg button:focus-visible, .mp2 button:focus-visible, .crng button:focus-visible, .clist .crow:focus-visible, .del:focus-visible, .rstbtn:focus-visible, .impbtn:focus-visible, .cplot:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px}.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.seg{max-width:max-content}.sk{display:block;border-radius:8px;background:rgba(128,128,128,.16);position:relative;overflow:hidden}.sk::after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:plsh 1.4s infinite}:host([data-pl-theme="light"]) .sk::after{background:linear-gradient(90deg,transparent,rgba(0,0,0,.06),transparent)}@keyframes plsh{to{transform:translateX(100%)}}.ysk{padding:4px 2px 6px}.ysk .skrow{display:flex;justify-content:space-between;align-items:center;height:52px;gap:12px}.ysk .skrow .sk:first-child{width:42%;height:11px}.ysk .skrow .sk:last-child{width:28%;height:24px}.ysk .skcap{width:30%;height:11px;margin:8px 0 2px}.ysk .skbars{display:flex;align-items:flex-end;gap:6px;height:108px;margin-top:12px}.ysk .skbars .sk{flex:1;border-radius:4px 4px 0 0}.kld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:var(--pl-fs-xs);letter-spacing:.06em;color:var(--secondary-text-color);pointer-events:none}@media (prefers-reduced-motion:reduce){*, *::before, *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}.sk::after{animation:none!important;display:none}}@media (max-width:768px){:host(:not(.ring)){height:auto!important;min-height:0!important}:host(:not(.ring)) ha-card{height:auto!important;min-height:0!important}.cpanel{height:auto!important}.ptab, .ttab{min-height:0!important}.panels, .ptabwrap, .tcard, .yr{flex:0 0 auto!important}.pan.money{flex:0 0 auto!important}.clist{max-height:min(46vh,360px)}.ptab>.pan{padding-bottom:182px}:host([data-sec="details"]) .hdr .r, :host([data-sec="tech"]) .hdr .r{display:none}}.seg button.on{color:var(--pl-on-bright);font-weight:500;background:var(--pl-pv);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}.seg button.on:hover{color:var(--pl-on-bright)}#mp button.on[data-m="pv"]{color:var(--pl-on-bright);background:var(--pl-pv);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#mp button.on[data-m="load"]{color:var(--pl-on-bright);background:var(--pl-load);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#mp button.on[data-m="buy"]{color:var(--pl-on-bright);background:var(--pl-grid);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#mp button.on[data-m="sell"]{color:var(--pl-on-accent);background:var(--pl-ok);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#mp button.on i{background:var(--pl-on-accent)!important}#mp button.on[data-m="pv"] i, #mp button.on[data-m="load"] i, #mp button.on[data-m="buy"] i{background:var(--pl-on-bright)!important}#pseg button.on[data-p="nz"]{color:var(--pl-on-bright);background:var(--pl-grid);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#pseg button.on[data-p="ba"]{color:var(--pl-on-bright);background:var(--pl-batt);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#pseg button.on[data-p="pv"]{color:var(--pl-on-bright);background:var(--pl-pv);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#kseg button.on{color:var(--pl-on-accent);background:var(--pl-money);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}#kseg button.on:hover{color:var(--pl-on-accent)}.crng button.on{color:var(--pl-on-accent);background:var(--pl-cons);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}.pan.ba .mp2 button.on{color:var(--pl-on-bright);background:var(--pl-batt);border-color:var(--pl-batt)}@media (prefers-contrast: more){:host{--pl-track:rgba(128,128,128,.55)}.pan, .ptabwrap, .yr, .cpanel, .tcard, .hero{border-width:1.5px}.seg, .mp2 button, .crng{border-width:1.5px}.mb i.p, .ylg b.swp{background:color-mix(in srgb,var(--pl-ym,var(--pl-bar)) 42%,transparent);box-shadow:inset 0 0 0 1.5px var(--pl-ym,var(--pl-bar))}}@media (prefers-reduced-transparency: reduce){.pan, .pan.ba, .pan.money, .pan.pv, .pan.nz, .ptabwrap, .ptabwrap.pv, .ptabwrap.nz, .ptabwrap.ba, .ptabwrap.all, .yr, .yr.pv, .yr.load, .yr.buy, .yr.sell, .cpanel, .tcard, .hero{background-image:none!important;background-color:var(--ha-card-background,var(--card-background-color,#fff))!important}.hero::before{display:none!important}.seg, .mp2 button, .crng, .clist .crow .cb, .klvbar{background-image:none!important}}@media (forced-colors: active){.rw #cv{display:none!important}.chartbox canvas, .cplot svg, .kchart canvas, .ybars, .ybrw, .ylg, .chov, .chtip, .ktip, .chmsg, .chint{display:none!important}.chartbox, .cplot, .kchart, .ybrw{position:static!important;box-sizing:border-box!important;height:124px!important;min-height:0!important;max-height:none!important;margin:0 0 6px!important;border:1px solid CanvasText!important;border-radius:8px;padding:6px!important;overflow:hidden!important;opacity:1!important}.cplot{height:118px!important}.ybrw{height:auto!important;border:0!important;padding:0!important}.ptab>.pan.all .chartbox, .ptab>.pan:not(.all) .chartbox{position:static!important;height:124px!important;opacity:1!important}.ptab>.pan{padding-bottom:0!important}.ptab, .ttab, .pan.ba .ctl{margin-top:0}.chartbox .sr, .cplot .sr, .kchart .sr, #ybtb{position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:auto!important;clip:auto!important;white-space:normal!important;border:0!important;max-height:110px;height:auto!important;display:block!important}.sr table{width:100%;border-collapse:collapse;font-size:var(--pl-fs-sm)}.sr caption{text-align:left;font-weight:600;padding-bottom:4px}.sr th, .sr td{border:1px solid CanvasText;padding:2px 5px;text-align:left}.seg button.on{background:Highlight!important;color:HighlightText!important;box-shadow:none!important}.seg button:focus-visible, .mp2 button:focus-visible, .crng button:focus-visible, .clist .crow:focus-visible, .cplot:focus-visible{outline:2px solid Highlight!important;outline-offset:2px}.yr{background:Canvas!important;color:CanvasText!important}}:host([data-pl-autoh]:not(.ring)){height:auto!important;min-height:0!important}:host([data-pl-autoh]:not(.ring)) ha-card{height:auto!important;min-height:0!important}:host([data-pl-autoh]) .cpanel{height:auto!important}:host([data-pl-autoh]) .ptab, :host([data-pl-autoh]) .ttab{min-height:0!important}:host([data-pl-autoh]) .panels, :host([data-pl-autoh]) .ptabwrap, :host([data-pl-autoh]) .tcard, :host([data-pl-autoh]) .yr{flex:0 0 auto!important}:host([data-pl-autoh]) .pan.money{flex:0 0 auto!important}:host([data-pl-autoh]) .clist{max-height:min(46vh,360px)}:host([data-pl-autoh]) .ptab>.pan{padding-bottom:10px!important}:host([data-pl-autoh]) .ptab>.pan .chartbox{position:relative!important;height:clamp(140px,8.75rem,272px)!important;margin-top:14px!important;opacity:1!important}:host([data-pl-autoh][data-sec="details"]) .hdr .r, :host([data-pl-autoh][data-sec="tech"]) .hdr .r{display:none}:host([data-pl-big]) .segwrap{overflow-x:visible;justify-content:center}:host([data-pl-big]) .seg{flex-wrap:wrap;justify-content:center;border-radius:22px;margin:0 auto;max-width:100%}:host([data-pl-big]) .seg button{flex:0 0 auto;padding:0 12px;min-height:44px}:host([data-pl-big]) .kst .krow{flex-wrap:wrap;gap:2px 12px}:host([data-pl-big]) .kst .v{margin-left:auto}:host([data-pl-big]) .khead{flex-wrap:wrap;gap:4px}:host([data-pl-big]) .ttl b, :host([data-pl-big]) .ttl span, :host([data-pl-big]) .sun span, :host([data-pl-big]) .klab{white-space:normal}:host([data-pl-big]) .sun{flex-wrap:wrap;row-gap:0}:host([data-pl-big]) .ttl{flex-wrap:wrap;row-gap:2px}:host([data-pl-big]) .chdr .cv{margin-left:auto}:host([data-pl-big]) .chdr .cl{flex:1 1 100%}:host([data-pl-big]) .kst .v{white-space:normal}:host([data-pl-big]) .clist .crow{flex-wrap:wrap;gap:2px 12px}:host([data-pl-big]) .ov{display:none!important}:host([data-pl-big]) .rw{aspect-ratio:auto!important;max-height:none!important;height:auto!important;margin:8px auto 10px!important;display:block!important}:host([data-pl-big]) .rw > *{display:none!important}:host([data-pl-big]) .rw > #ringsum{display:block!important;position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:4px 2px!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;font-size:var(--pl-fs-sm);line-height:1.55;color:var(--primary-text-color)}:host(:not(.ring)) ha-card{padding:0}:host(:not(.ring)) .cnt{box-sizing:border-box;padding:8px 14px 16px;border-radius:inherit;overflow:hidden}:host(:not(.ring)) .hdr{margin-bottom:2px}:host([data-sec="details"]) .hdr .r, :host([data-sec="tech"]) .hdr .r{display:none}:host(:not(.ring)) .ptabwrap, :host(:not(.ring)) .pan.money, :host(:not(.ring)) .yr, :host(:not(.ring)) .tcard, :host(:not(.ring)) .cpanel{background:transparent!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important;padding:0!important}:host(:not(.ring)) .cpanel>.kgt:first-child{margin-top:8px}:host(.ring) .hero .hdr{padding:0 2px}@media (prefers-reduced-transparency: reduce){:host(:not(.ring)) .cnt{background-image:none!important;background-color:var(--ha-card-background,var(--card-background-color,#fff))!important}}@media (forced-colors: active){:host(:not(.ring)) .cnt{background:Canvas!important;border:1px solid CanvasText!important}}.clist{scrollbar-color:var(--pl-scroll) transparent}.clist::-webkit-scrollbar{width:8px;height:8px}.clist::-webkit-scrollbar-track{background:transparent}.clist::-webkit-scrollbar-thumb{background:var(--pl-scroll);border-radius:999px;border:2px solid transparent;background-clip:padding-box}.clist::-webkit-scrollbar-thumb:hover{background:var(--pl-scroll-hover);background-clip:padding-box}@media (prefers-contrast: more){:host{--pl-scroll:rgba(255,255,255,.6);--pl-scroll-hover:#fff}:host([data-pl-theme="light"]){--pl-scroll:rgba(51,65,85,.65);--pl-scroll-hover:#1e293b}}@media (prefers-reduced-transparency: reduce){:host(:not(.ring)) .cnt, :host(.ring) .hero{background:var(--pl-card-bg-solid)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}@media (forced-colors: active){:host(:not(.ring)) .cnt, :host(.ring) .hero{background:Canvas!important;border:1px solid CanvasText!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}.clist{scrollbar-color:auto}}:host(:not(.ring)) .hdr, :host(.ring) .hero .hdr{padding:0 2px 6px!important;margin-bottom:6px!important;border-bottom:1px solid var(--pl-card-divider)}@media (prefers-contrast: more){:host{--pl-card-divider:color-mix(in srgb, var(--primary-text-color, #fff) 45%, transparent)}:host([data-pl-theme="light"]){--pl-card-divider:color-mix(in srgb, var(--primary-text-color, #334155) 50%, transparent)}}@media (forced-colors: active){:host(:not(.ring)) .hdr, :host(.ring) .hero .hdr{border-bottom:1px solid CanvasText!important}}@container card (max-width:460px){.pan.ba .ctl{gap:6px 8px}.pan.ba .mp2{gap:4px}.pan.ba .mp2 button{padding:0 6px}}@container card (max-width:400px){.ptabwrap .ptab>.pan{padding-left:0;padding-right:0}.pan.ba .ctl{gap:6px 6px}.pan.ba .mp2{gap:3px}.pan.ba .mp2 button{padding:0 4px;letter-spacing:0}}:host{--pl-seg-on-fg:var(--pl-nav-ink);--pl-seg-on-bg:color-mix(in srgb, var(--pl-nav) 16%, transparent);--pl-seg-on-border:color-mix(in srgb, var(--pl-nav) 50%, transparent)}:host([data-pl-theme="light"]){--pl-seg-on-fg:var(--pl-nav-ink);--pl-seg-on-bg:color-mix(in srgb, var(--pl-nav) 15%, transparent);--pl-seg-on-border:color-mix(in srgb, var(--pl-nav) 46%, transparent)}.seg button.on, #kseg button.on, #kseg button.on:hover{color:var(--pl-seg-on-fg);background:var(--pl-seg-on-bg);box-shadow:inset 0 0 0 1px var(--pl-seg-on-border)}.seg button.on:hover{color:var(--pl-seg-on-fg)}#mp button.on[data-m="pv"], #mp button.on[data-m="load"], #mp button.on[data-m="buy"], #mp button.on[data-m="sell"], #pseg button.on[data-p="nz"], #pseg button.on[data-p="ba"], #pseg button.on[data-p="pv"]{color:var(--pl-seg-on-fg);background:var(--pl-seg-on-bg);box-shadow:inset 0 0 0 1px var(--pl-seg-on-border)}.crng button.on{color:var(--pl-seg-on-fg);background:var(--pl-seg-on-bg);box-shadow:inset 0 0 0 1px var(--pl-seg-on-border)}.pan.ba .mp2 button.on{color:var(--pl-seg-on-fg);background:var(--pl-seg-on-bg);border-color:var(--pl-seg-on-border)}@media (prefers-contrast: more){:host{--pl-seg-on-bg:color-mix(in srgb, var(--pl-nav) 26%, transparent);--pl-seg-on-border:color-mix(in srgb, var(--pl-nav) 72%, transparent)}:host([data-pl-theme="light"]){--pl-seg-on-bg:color-mix(in srgb, var(--pl-nav) 22%, transparent);--pl-seg-on-border:color-mix(in srgb, var(--pl-nav) 66%, transparent)}}.kc.k5{display:flex;flex-direction:column;align-items:center;min-height:0}.kc.k5 .tl{letter-spacing:.08em;color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.kc.k5 .k5v{display:flex;align-items:baseline;justify-content:center;gap:7px;margin-top:2px;min-width:0;max-width:100%}.kc.k5 .kbv{margin:0;font-size:max(11px,1.25rem);font-weight:600;line-height:1.1;color:var(--primary-text-color);white-space:nowrap;flex:0 0 auto}.kc.k5 .kbs{margin:0;font-size:var(--pl-fs-xs);color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}:host(.ring) .cnt{overflow:visible;border-radius:var(--ha-card-border-radius,var(--lumina-card-radius,var(--ha-border-radius-lg,12px)))}:host([data-sec="cons"]) .cpanel{display:flex;flex-direction:column;gap:0;height:auto!important;min-height:0;min-width:0;flex:1 1 auto}:host([data-sec="cons"]) .clist{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;min-height:0;max-height:none!important;overflow:visible!important;padding:0;margin:6px 0 0;min-width:0}:host([data-sec="cons"]) .clist .crow{box-sizing:border-box;display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:6px 10px 6px 8px;margin:0;border-radius:15px;border:1px solid transparent;background:transparent;color:var(--primary-text-color);font:inherit;text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none;touch-action:manipulation;transition:background .18s ease,border-color .18s ease,box-shadow .2s ease,color .18s ease;flex:0 0 auto}:host([data-sec="cons"]) .clist .crow:hover{background:color-mix(in srgb, var(--pl-cons) 5%, transparent);border-color:color-mix(in srgb, var(--pl-cons) 12%, transparent)}:host([data-sec="cons"]) .clist .crow.sel{background:color-mix(in srgb, var(--pl-nav) 10%, transparent);border-color:color-mix(in srgb, var(--pl-nav) 42%, transparent);box-shadow:0 0 12px -5px color-mix(in srgb, var(--pl-nav) 60%, transparent),inset 0 0 12px -6px color-mix(in srgb, var(--pl-nav) 40%, transparent)}:host([data-sec="cons"]) .clist .crow.sel:hover{background:color-mix(in srgb, var(--pl-nav) 13%, transparent)}:host([data-sec="cons"]) .clist .crow:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px}:host([data-sec="cons"]) .clist .crow .cico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb, var(--pl-cons) 10%, transparent);color:var(--secondary-text-color);transition:background .18s ease,color .18s ease}:host([data-sec="cons"]) .clist .crow .cico svg{width:19px;height:19px;display:block}:host([data-sec="cons"]) .clist .crow.sel .cico{background:color-mix(in srgb, var(--pl-nav) 18%, transparent);color:var(--pl-nav);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-nav) 30%, transparent)}:host([data-sec="cons"]) .clist .crow .cmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}:host([data-sec="cons"]) .clist .crow .crow-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}:host([data-sec="cons"]) .clist .crow .l{flex:1 1 auto;min-width:0;font-size:var(--pl-fs-md);font-weight:500;letter-spacing:0;color:var(--primary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:host([data-sec="cons"]) .clist .crow.sel .l{font-weight:600}:host([data-sec="cons"]) .clist .crow .v{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:.28em;font-size:var(--pl-fs-md);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--primary-text-color);text-align:right}:host([data-sec="cons"]) .clist .crow .v small{margin:0;font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color)}:host([data-sec="cons"]) .clist .crow .cb{position:relative;left:auto;right:auto;bottom:auto;display:block;width:100%;height:4px;border-radius:999px;background:color-mix(in srgb, var(--secondary-text-color) 12%, transparent);overflow:hidden}:host([data-sec="cons"]) .clist .crow .cb b{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--secondary-text-color),color-mix(in srgb, var(--secondary-text-color) 40%, transparent));transition:width .35s ease}:host([data-sec="cons"]) .clist .crow.sel .cb b{background:linear-gradient(90deg,var(--pl-nav),color-mix(in srgb, var(--pl-nav) 45%, transparent))}@media (prefers-contrast: more){:host([data-sec="cons"]) .clist .crow.sel{background:color-mix(in srgb, var(--pl-nav) 16%, transparent);border-color:color-mix(in srgb, var(--pl-nav) 75%, transparent)}}:host([data-sec="cons"]) .cmore{margin:6px 10px 0;font-size:var(--pl-fs-xs);color:var(--secondary-text-color);letter-spacing:.01em}:host([data-sec="cons"]) .cmore[hidden]{display:none}:host([data-sec="cons"]) .cempty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:auto;min-height:150px;margin-top:8px;padding:18px 14px;border-radius:16px;border:1px dashed color-mix(in srgb, var(--pl-cons) 20%, transparent);background:color-mix(in srgb, var(--pl-cons) 3.5%, transparent);color:var(--secondary-text-color);font-size:var(--pl-fs-sm);text-align:center}:host([data-sec="cons"]) .cempty[hidden]{display:none}:host([data-sec="cons"]) .cempty .ceico{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb, var(--pl-cons) 10%, transparent);color:var(--secondary-text-color)}:host([data-sec="cons"]) .cempty .ceico svg{width:21px;height:21px;display:block}:host([data-sec="cons"]) .cchart{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid color-mix(in srgb, var(--pl-nav) 20%, transparent);background:none;position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}:host([data-sec="cons"]) .cchart .chdr{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-bottom:9px;min-width:0}:host([data-sec="cons"]) .cchart .cwho{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}:host([data-sec="cons"]) .cchart .chdr .cl{flex:none;min-width:0;max-width:100%;margin:0;font-size:var(--pl-fs-xs);letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:host([data-sec="cons"]) .cchart .chdr .cv{font-size:max(20px,1.375rem);font-weight:600;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--primary-text-color)}:host([data-sec="cons"]) .cchart .crng{flex:0 0 auto;align-self:flex-end}:host([data-sec="cons"]) .cplot{position:relative;flex:1 1 auto;height:clamp(132px,8.25rem,200px);min-height:132px;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb, var(--pl-nav) 7%, transparent),color-mix(in srgb, var(--pl-nav) 1.5%, transparent));border:1px solid color-mix(in srgb, var(--pl-nav) 18%, transparent);overflow:hidden;min-width:0}:host([data-pl-big][data-sec="cons"]) .clist .crow{flex-wrap:nowrap;gap:11px}:host([data-pl-big][data-sec="cons"]) .clist .crow .crow-top{flex-wrap:wrap;gap:2px 10px}:host([data-pl-big][data-sec="cons"]) .clist .crow .l{white-space:normal;overflow:visible;text-overflow:clip;flex:1 1 60%}@media (forced-colors: active){:host([data-sec="cons"]) .clist .crow{border:1px solid CanvasText}:host([data-sec="cons"]) .clist .crow.sel{border:2px solid Highlight}:host([data-sec="cons"]) .clist .crow .cico{background:Canvas;color:CanvasText;border:1px solid CanvasText}:host([data-sec="cons"]) .cplot{border:1px solid CanvasText}:host([data-sec="cons"]) .cempty{border:1px dashed CanvasText}}@media (prefers-reduced-transparency: reduce){:host([data-sec="cons"]) .cplot{background:transparent}}#pseg button.on[data-p="pv"], #mp button.on[data-m="pv"]{color:var(--pl-pv-ink);background:color-mix(in srgb, var(--pl-pv-viv) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-pv-viv) 50%, transparent)}#pseg button.on[data-p="nz"], #mp button.on[data-m="buy"]{color:var(--pl-grid-ink);background:color-mix(in srgb, var(--pl-grid) 15%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-grid) 46%, transparent)}#pseg button.on[data-p="ba"]{color:var(--pl-batt-ink);background:color-mix(in srgb, var(--pl-batt) 15%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-batt) 46%, transparent)}#mp button.on[data-m="load"]{color:var(--pl-load-ink);background:color-mix(in srgb, var(--pl-load) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-load) 46%, transparent)}#mp button.on[data-m="sell"]{color:var(--pl-ok-ink);background:color-mix(in srgb, var(--pl-ok) 15%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-ok) 46%, transparent)}#tseg button.on[data-t="cost"]{color:var(--pl-money-ink);background:color-mix(in srgb, var(--pl-money) 15%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-money) 46%, transparent)}@media (prefers-reduced-transparency: reduce){:host(.ring) .hero::before{display:none!important}}@media (forced-colors: active){:host(.ring) .hero::before{display:none!important}:host(.ring) .hero{box-shadow:none!important}}:host(:not(.ring)) .pan.money{display:flex;flex-direction:column}:host(:not(.ring)) .pan.money .ksegbot{margin:0;padding-top:18px;margin-top:auto}:host(:not(.ring)) .yr{display:flex;flex-direction:column}:host(:not(.ring)) .yr .ysegwrap{margin:0;padding-top:10px;margin-top:auto}@container card (max-width:330px){.pan.ba .ctl{gap:2px 10px;margin-top:0;padding-top:0}.pan.ba .ctl .cl{margin-bottom:0}}@media (min-width:769px){:host(:not(.ring):not([data-pl-autoh])) .yr .ybrw{flex:1 1 auto;min-height:70px}:host(:not(.ring):not([data-pl-autoh])) .yr .ybars{height:auto}:host(:not(.ring)) .ptabwrap{display:flex;flex-direction:column}:host(:not(.ring)) .ptab{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}:host(:not(.ring)) .ptab>.pan{min-height:0}}:host(.ring[data-pl-spiral="0"]) .hero::before{display:none!important}:host(.ring[data-pl-spiral="0"]) .hero{--ring-glow:transparent!important}.pl-seg{position:relative;isolation:isolate;touch-action:pan-y}.pl-seg button{z-index:1;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pl-seg button.on, .pl-seg.pl-dragging, .pl-seg.pl-dragging button{touch-action:none}.pl-thumb{position:absolute;left:0;top:0;z-index:0;pointer-events:none;box-sizing:border-box;border-radius:999px;color:var(--pl-nav-ink);background:color-mix(in srgb,currentColor 15%,transparent);box-shadow:inset 0 0 0 1px currentColor;opacity:0;will-change:transform,width,height;transition:color .14s ease,background .14s ease,box-shadow .14s ease,opacity .16s ease}.pl-thumb.pl-thumb-ready{opacity:1}:host .seg.pl-thumb-on button.on, :host .seg.pl-thumb-on button.on:hover, :host #mp.pl-thumb-on button.on[data-m], :host #pseg.pl-thumb-on button.on[data-p], :host #kseg.pl-thumb-on button.on, :host #kseg.pl-thumb-on button.on:hover, :host #tseg.pl-thumb-on button.on[data-t], :host .crng.pl-thumb-on button.on{background:transparent!important;box-shadow:none!important}.pl-dragging{user-select:none;-webkit-user-select:none}@media (prefers-contrast: more){.pl-thumb{background:color-mix(in srgb,currentColor 26%,transparent);box-shadow:inset 0 0 0 1.5px currentColor}}@media (prefers-reduced-transparency: reduce){.pl-thumb{background:color-mix(in srgb,currentColor 18%,var(--ha-card-background,var(--card-background-color,#fff)))}}@media (prefers-reduced-motion: reduce){.pl-thumb{transition:none!important}}@media (forced-colors: active){.pl-thumb{display:none!important}:host .seg.pl-thumb-on button.on, :host .seg.pl-thumb-on button.on:hover, :host #mp.pl-thumb-on button.on[data-m], :host #pseg.pl-thumb-on button.on[data-p], :host #kseg.pl-thumb-on button.on, :host #kseg.pl-thumb-on button.on:hover, :host #tseg.pl-thumb-on button.on[data-t], :host .crng.pl-thumb-on button.on{background:Highlight!important;color:HighlightText!important;box-shadow:none!important}}
+/* Keep energy and its monetary value on the same baseline. The label may
+   wrap but neither value breaks between its number and unit. */
+.kst:has(> .money-pair){min-height:44px}
+.krow.money-pair{display:flex;align-items:baseline;gap:8px;min-width:0}
+.krow.money-pair .l{flex:1 1 0;min-width:0;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
+.krow.money-pair .kue{flex:0 0 auto;min-width:20%;margin:0;text-align:left;white-space:nowrap;font-size:var(--pl-fs-sm)}
+.krow.money-pair .kue:empty{display:none}
+.krow.money-pair .v{flex:0 0 auto;text-align:right;white-space:nowrap;min-width:0}
+@container card (max-width:320px){
+ .krow.money-pair:has(.kue:not(:empty)){display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px 8px;align-items:baseline}
+ .krow.money-pair:has(.kue:not(:empty)) .l{grid-column:1/-1;grid-row:1}
+ .krow.money-pair:has(.kue:not(:empty)) .kue{grid-column:1;grid-row:2;min-width:0}
+ .krow.money-pair:has(.kue:not(:empty)) .v{grid-column:2;grid-row:2}
+}
+
+/* A compact, integrated history section in each of the four Details tabs. */
+.detail-history{position:relative;box-sizing:border-box;min-width:0;margin:12px 0 12px;padding:9px 9px 5px;border:1px solid color-mix(in srgb,var(--secondary-text-color) 25%,transparent);border-radius:12px;background:transparent;box-shadow:none}
+.detail-chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 1px 3px}
+.detail-chart-label{font-size:var(--pl-fs-xs);letter-spacing:.04em;color:var(--secondary-text-color);font-weight:500}
+.detail-chart-period{font-size:var(--pl-fs-xs);letter-spacing:.01em;color:var(--secondary-text-color);white-space:nowrap}
+
+
+
+
+
+
+
+@media (forced-colors:none){
+ .ptabwrap .ptab>.pan{padding-bottom:0!important}
+ .ptabwrap .ptab>.pan .detail-history .chartbox,:host([data-pl-autoh]) .ptabwrap .ptab>.pan .detail-history .chartbox{position:relative!important;left:auto;right:auto;bottom:auto;height:clamp(146px,43cqw,208px)!important;width:100%;margin:0!important;padding:0!important;opacity:1!important;z-index:auto;mask-image:none;-webkit-mask-image:none;overflow:visible}
+ .ptabwrap .ptab>.pan .detail-history .chtip{background:var(--pl-card-bg-solid);color:var(--primary-text-color);border:1px solid var(--pl-card-divider);box-shadow:0 5px 16px rgba(0,0,0,.2);border-radius:8px;max-width:calc(100% - 8px);min-width:100px;box-sizing:border-box}
+ .detail-history .chtip .ctt{color:var(--secondary-text-color)}
+ .detail-history .chtip .tr span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .detail-history .chartbox canvas:focus-visible{outline-offset:1px;border-radius:6px}
+ .ptabwrap .ptab>.pan .detail-values>.allk:first-child{margin-top:0}
+ .ptabwrap .ptab>.pan.all .allk .kst{min-height:44px}
+ .ptabwrap .ptab>.pan:not(.all) .allk .kst{min-height:34px}
+ .ptabwrap .ptab>.pan:not(.all) .allk+.allk{margin-top:8px;padding-top:7px}
+}
+@container card (max-width:320px){
+ .detail-history{margin-top:9px;padding:8px 6px 4px}
+
+ .detail-chart-period{font-size:11px}
+}
+
+.detail-values{min-width:0}
+@media (forced-colors:none){
+ @container card (min-width:321px) and (max-width:619px){
+  .ptabwrap .ptab>.pan:not(.ba) .detail-history .chartbox,:host([data-pl-autoh]) .ptabwrap .ptab>.pan:not(.ba) .detail-history .chartbox{height:clamp(170px,52cqw,208px)!important}
+ }
+ @container card (min-width:620px){
+  .ptabwrap .ptab>.pan{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-content:start;align-items:start;gap:8px 18px}
+  .ptabwrap .ptab>.pan .ph,.ptabwrap .ptab>.pan .pvtop{grid-column:1/-1}
+  .ptabwrap .ptab>.pan .detail-history{grid-column:1;margin:4px 0 0;padding:10px 10px 6px}
+  .ptabwrap .ptab>.pan .detail-values{grid-column:2;padding:4px 0 0}
+  .ptabwrap .ptab>.pan .detail-history .chartbox,:host([data-pl-autoh]) .ptabwrap .ptab>.pan .detail-history .chartbox{height:clamp(190px,33cqw,270px)!important}
+ }
+}
+
+@media (forced-colors:none){
+ .ptabwrap .ptab>.pan .ph{min-block-size:max(20px,1.3rem);block-size:max(20px,1.3rem);align-items:center;flex-wrap:nowrap;gap:7px;min-width:0}
+ .ptabwrap .ptab>.pan .ph .pt,.ptabwrap .ptab>.pan .ph .pn{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ .ptabwrap .ptab>.pan .ph .pn{text-align:right}
+ .ptabwrap .ptab>.pan .pvtop{min-block-size:max(39px,2.45rem);block-size:max(39px,2.45rem);align-items:baseline;margin-top:4px;min-width:0}
+ .ptabwrap .ptab>.pan .pvtop .big2{white-space:nowrap}
+ .ptabwrap .ptab>.pan .pvtop .bsub{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ @container card (min-width:321px) and (max-width:619px){
+  .ptabwrap .ptab>.pan .detail-history .chartbox,:host([data-pl-autoh]) .ptabwrap .ptab>.pan .detail-history .chartbox,.ptabwrap .ptab>.pan:not(.ba) .detail-history .chartbox,:host([data-pl-autoh]) .ptabwrap .ptab>.pan:not(.ba) .detail-history .chartbox{height:clamp(155px,48cqw,195px)!important}
+ }
+}
+
+/* Each battery setting is one mutually-exclusive segmented control. */
+.pan.ba .ctl.battery-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:10px 12px;margin:9px 0 0;padding:9px 0 0;border-top:1px solid var(--pl-card-divider);align-items:start}
+.pan.ba .ctl.battery-modes[hidden],.pan.ba .battery-modes .cg[hidden]{display:none!important}
+.pan.ba .battery-modes .cg{min-width:0}
+.pan.ba .battery-modes .cl{margin:0 0 6px;font-size:var(--pl-fs-xs);letter-spacing:.07em;color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pan.ba .battery-modes .mp2{display:flex;flex-wrap:nowrap;box-sizing:border-box;gap:2px;min-width:0;width:100%;padding:2px;border-radius:10px;border:1px solid var(--pl-card-divider);background:color-mix(in srgb,var(--secondary-text-color) 7%,transparent)}
+.pan.ba .battery-modes .mp2 button{flex:1 1 auto;min-width:0;min-height:40px;padding:0 4px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--secondary-text-color);font-size:max(11px,.75rem);letter-spacing:0;white-space:nowrap;line-height:1.15;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.pan.ba .battery-modes .mp2 button:hover:not(.on){color:var(--primary-text-color);background:color-mix(in srgb,var(--secondary-text-color) 9%,transparent)}
+.pan.ba .battery-modes .mp2 button.on{background:color-mix(in srgb,var(--pl-batt) 16%,var(--pl-card-bg-solid));color:var(--pl-batt);font-weight:600;border-color:color-mix(in srgb,var(--pl-batt) 42%,transparent)}
+.pan.ba .battery-modes .mp2 button:focus-visible{outline-offset:0}
+.pan.ba .battery-modes .mp2 button[disabled]{opacity:.5;cursor:default}
+.pan.ba .battery-modes .mp2[aria-busy="true"]{opacity:.75}
+.pan.ba .battery-modes .mode-empty{display:flex;align-items:center;min-height:40px;padding:0 8px;color:var(--secondary-text-color);font-size:var(--pl-fs-xs)}
+@media(prefers-reduced-motion:reduce){.pan.ba .battery-modes .mp2 button{transition:none}}
+@media(forced-colors:active){.pan.ba .battery-modes .mp2 button.on{background:Highlight;color:HighlightText;border-color:Highlight}}
+
+/* Avoid vertical movement on Money period changes and asynchronous history.
+   Keep the same two-line comparison slot in all five periods. */
+@media(forced-colors:none){
+ .pan.money .kstats>.kst{display:grid;grid-template-rows:max(30px,1.88rem) max(30px,1.88rem);gap:0;min-height:0}
+ .pan.money .kstats>.kst .krow{min-height:0;height:100%;line-height:1.18;align-items:baseline}
+ .pan.money .kstats>.kst .krow .l{line-height:1.2;overflow-wrap:anywhere}
+ .pan.money .kstats>.kst .money-pair .kue:empty{display:block;visibility:hidden}
+ .pan.money .kstats>.kst .cmp{box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;gap:0 8px;height:100%;min-height:0;margin:0;padding:1px 0 0;line-height:1.25}
+ .pan.money .kstats>.kst .cmp>div{min-width:0;overflow:visible;white-space:normal;line-height:1.25}
+ .pan.money .kstats>.kst .cmp b,.pan.money .kstats>.kst .cmp small{vertical-align:baseline;line-height:inherit}
+ .pan.money .kstats>.kst .cmp .lb{display:inline;vertical-align:baseline;line-height:inherit;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+ .pan.money .khead{box-sizing:border-box;block-size:max(30px,1.9rem);min-block-size:max(30px,1.9rem);margin-bottom:8px;align-items:flex-start}
+ .pan.money .khead .klab{white-space:normal;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+ .pan.money .khead .kleg{flex:none}
+ @container card (max-width:320px){
+  .pan.money .kstats>.kst{grid-template-rows:max(43px,2.7rem) max(34px,2.15rem)}
+  .pan.money .kstats>.kst .krow.money-pair{display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:auto auto;gap:2px 8px;align-items:baseline}
+  .pan.money .kstats>.kst .krow.money-pair .l{grid-column:1/-1;grid-row:1}
+  .pan.money .kstats>.kst .krow.money-pair .kue{grid-column:1;grid-row:2;min-width:0}
+  .pan.money .kstats>.kst .krow.money-pair .v{grid-column:2;grid-row:2}
+  .pan.money .khead{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:2fr 1fr;block-size:max(48px,3rem);min-block-size:max(48px,3rem);gap:0}
+  .pan.money .khead .kleg{justify-self:end}
+ }
+}
+
+.pan.ba .battery-modes .mode-seg{border-radius:999px;position:relative;isolation:isolate;touch-action:pan-y;container:mode-pill / inline-size}
+.pan.ba .battery-modes .mode-seg button{--mode-color:var(--pl-batt);border-radius:999px;touch-action:pan-y;position:relative;z-index:1;font-size:var(--pl-fs-sm);padding:0 3px}
+@container card (max-width:520px){.pan.ba .battery-modes .mode-seg button{font-size:var(--pl-fs-xs)}}
+@container mode-pill (max-width:145px){.pan.ba .battery-modes .mode-seg button{font-size:max(11px,.75rem);padding:0 2px}}
+.pan.ba .battery-modes #bkp button[data-v="off"]{--mode-color:var(--secondary-text-color)}
+.pan.ba .battery-modes .mode-seg button.on{color:var(--mode-color);font-weight:600;background:color-mix(in srgb,var(--mode-color) 16%,var(--pl-card-bg-solid));border-color:color-mix(in srgb,var(--mode-color) 42%,transparent);touch-action:none}
+.pan.ba .battery-modes .mode-seg:has(>.pl-thumb-ready) button.on{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.pan.ba .battery-modes .mode-seg.pl-dragging,.pan.ba .battery-modes .mode-seg.pl-dragging button{touch-action:none}
+.pan.ba .battery-modes .mode-seg .pl-thumb{border-radius:999px;background:color-mix(in srgb,currentColor 16%,var(--pl-card-bg-solid));box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 55%,transparent)}
+.pan.ba .battery-modes .mode-seg[aria-busy="true"]{opacity:1}
+.pan.ba .battery-modes .mode-seg[aria-busy="true"] button.on{touch-action:pan-y}
+.pan.ba .battery-modes .mode-seg button.mode-pending{color:var(--mode-color);border-color:color-mix(in srgb,var(--mode-color) 58%,transparent);animation:pl-mode-pulse 1.15s ease-in-out infinite}
+@keyframes pl-mode-pulse{0%,100%{background:color-mix(in srgb,var(--mode-color) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mode-color) 15%,transparent)}50%{background:color-mix(in srgb,var(--mode-color) 25%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mode-color) 65%,transparent)}}
+.pan.ba .battery-modes .mode-seg button.mode-failed{border-color:var(--pl-bad);transition:border-color .2s ease}
+@media(prefers-reduced-motion:reduce){.pan.ba .battery-modes .mode-seg button.mode-pending{animation:none;background:color-mix(in srgb,var(--mode-color) 12%,transparent)}}
+@media(forced-colors:active){.pan.ba .battery-modes .mode-seg button.on,.pan.ba .battery-modes .mode-seg:has(>.pl-thumb-ready) button.on{background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}.pan.ba .battery-modes .mode-seg button.mode-pending{border-color:Highlight}}
+
+/* Reserve year comparison row, legend and year selector slots even when a
+   metric has no comparable data. Missing measurements stay absent (not zero). */
+:host([data-sec="year"]) .hdr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:8px}
+:host([data-sec="year"]) .hdr .r{min-width:0;justify-content:flex-end;align-items:flex-start}
+:host([data-sec="year"]) .ylab{display:block;min-width:0;text-align:right;line-height:1.25;min-block-size:2.5em;overflow-wrap:anywhere}:host([data-sec="year"]) .ylab .y-note{display:block;font-size:.85em;font-weight:500;line-height:1.15}
+:host([data-sec="year"]) .ygrp .kst .cmp{min-block-size:calc(var(--pl-fs-xs)*1.5);line-height:1.5;margin:1px 0 0}
+:host([data-sec="year"]) .ygrp .ycap{line-height:1.25;min-block-size:1.25em}
+:host([data-sec="year"]) .yr .ylg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(1.4em,auto);gap:5px 8px;line-height:1.4;min-height:calc(2.8em + 5px)}
+:host([data-sec="year"]) .yr .ylg .yunit{grid-column:1/-1;margin:0;text-align:right}
+:host([data-sec="year"]) .yr .ylg>span{min-width:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+:host([data-sec="year"]) .yr .ysegwrap{min-height:44px}
+:host([data-sec="year"]) .yr #cyp:not(:has(button)):not(:has(.sk)){visibility:hidden}
+:host([data-sec="year"]) .ygrp .year-placeholder .sk{display:inline-block;vertical-align:middle;border-radius:4px;width:62px;height:12px}
+:host([data-sec="year"]) .ygrp .year-placeholder .v .sk{height:20px}
+@container card (min-width:470px){:host([data-sec="year"]) .yr .ylg{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;min-height:1.4em}:host([data-sec="year"]) .yr .ylg .yunit{grid-column:auto}}
+@container card (max-width:235px){:host([data-sec="year"]) .ygrp .kst .cmp{min-block-size:calc(var(--pl-fs-xs)*3)}}
+`;
 const plSegReduce = () => { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } };
 const plAttachSegs = (root, host) => {
  const list = [];
  const attach = seg => {
   if (seg._plSegCtl) { list.push(seg._plSegCtl); return seg._plSegCtl; }
   const ctl = {}; seg._plSegCtl = ctl; list.push(ctl);
+  const modeSeg=seg.classList.contains('mode-seg');
   seg.classList.add('pl-seg');
   let thumb = null, cur = null, tgt = null, raf = 0, lastT = 0, ready = false, activeIdx = -1, drag = null, suppressClick = false, supT = 0;
   let vel = { x: 0, y: 0, w: 0, h: 0 };
@@ -203,6 +356,7 @@ const plAttachSegs = (root, host) => {
   const refreshColor = b => {
    ensureThumb(); if (!thumb) return;
    const act = b || activeBtn(); if (!act) return;
+   if(modeSeg){const col=getComputedStyle(act).getPropertyValue('--mode-color').trim();if(col)thumb.style.color=col;return;}
    const had = act.classList.contains('on');
    if (!had) act.classList.add('on');
    const col = readColor(act);
@@ -252,7 +406,7 @@ const plAttachSegs = (root, host) => {
    if (ev.pointerType === 'mouse' || ev.isPrimary === false) return;
    if (drag) return;
    const btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
-   if (!btn || btn.parentElement !== seg || !btn.classList.contains('on')) return;
+   if (!btn || btn.parentElement !== seg || !btn.classList.contains('on') || btn.disabled || (modeSeg&&seg.getAttribute('aria-busy')==='true')) return;
    const btns = getBtns(); const idx = btns.indexOf(btn); if (idx < 0) return;
    drag = { pointerId: ev.pointerId, x0: ev.clientX, y0: ev.clientY, btn: btn, startIdx: idx, idx: idx, btns: btns, active: false };
   };
@@ -308,6 +462,7 @@ const plAttachSegs = (root, host) => {
    if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
   };
   const onKey = ev => {
+   if(modeSeg)return;
    const k = ev.key;
    if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'ArrowUp' && k !== 'ArrowDown' && k !== 'Home' && k !== 'End') return;
    const btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
@@ -383,16 +538,16 @@ const plAttachSegs = (root, host) => {
   if (host) { try { hmo = new MutationObserver(() => { refreshColor(); }); hmo.observe(host, { attributes: true, attributeFilter: ['data-pl-theme'] }); } catch (e) {} }
   return ctl;
  };
- root.querySelectorAll('.seg, .crng').forEach(el => { try { attach(el); } catch (e) {} });
+ root.querySelectorAll('.seg, .crng, .mode-seg').forEach(el => { try { attach(el); } catch (e) {} });
  return { list: list, refresh: () => { list.forEach(c => { try { c.refresh(); } catch (e) {} }); }, destroy: () => { list.forEach(c => { try { c.destroy(); } catch (e) {} }); } };
 };
 class PowerLoopCard extends HTMLElement {
 setConfig(c) {
+this._modeCancelAll();
 c = c || {};
 LANG = resolveLang(c, this._h);
 this.__lang = LANG;
-if (c.section) this._sec = c.section;
-if (!this._sec) this._sec = 'ring';
+this._sec = c.section || this._defaultSection || this._sec || 'ring';
 this._tSeq = (this._tSeq || 0) + 1; this._ySeq = (this._ySeq || 0) + 1; this._yearBusy = false; this._Y = null; this._d = null; this._dmd = null; this._dmm = null; this._tP = null; this._tT = 0; this._tK = ''; this._dk = null; this._tDk = null; this._ch = {}; this._sg_alg = this._sg_bkp = null; clearTimeout(this._tTimer); clearTimeout(this._yt); this._tTimer = 0;
 this._c = c; this._mode = 'live'; this._ym = 'pv'; this._built = false; this._badBuilt = false; this._pmax = 0; this._mp = 0; this._yerr = false; this._yl = 0; this._ids = null; this._sg = null; this._tr = { from: [0, 0, 0], t0: null };
 const sec = this._sec;
@@ -688,14 +843,14 @@ static getConfigElement() { return document.createElement('powerloop-extra-card-
 getConfigElement() { return document.createElement('powerloop-extra-card-editor'); }
 getCardSize() { const s = this._sec || 'ring'; return s === 'details' ? 12 : 10; }
 connectedCallback() { this._reducedSetup(); this._initThemeWatch(); this._autoTheme(true); this._obsAria(); this._fitMobile(); if (this._invalid) return; if ((this._sec || 'ring') === 'ring') this._start(); if (this._built) { installTr(this); this._obsAria(); this._reObserve(); this._plSegAttach(); } this._watchSeen(); }
-disconnectedCallback() { try { if (this._yTipDoc) { document.removeEventListener('pointerdown', this._yTipDoc, true); this._yTipDoc = null; } } catch (e) {} try { if (this._plSegs && this._plSegs.destroy) { this._plSegs.destroy(); this._plSegs = null; } } catch (e) {} this._run = false; cancelAnimationFrame(this._raf); clearTimeout(this._yt); clearTimeout(this._tTimer); this._tTimer = 0; if (this._vo) { try { this._vo.disconnect(); } catch (e) {} this._vo = null; } if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); if (this._cro) this._cro.disconnect(); if (this._kro) this._kro.disconnect(); if (this._pro) this._pro.disconnect(); try { if (this._ariaObs) { this._ariaObs.disconnect(); this._ariaObs = null; } } catch (e) {} try { if (this._thMo) { this._thMo.disconnect(); this._thMo = null; } this._thW = false; if (this._thMq && this._thMc) { if (this._thMq.removeEventListener) this._thMq.removeEventListener('change', this._thMc); else if (this._thMq.removeListener) this._thMq.removeListener(this._thMc); } if (this._vc) document.removeEventListener('visibilitychange', this._vc); } catch (e) {} try { this._fitRestore(); } catch (e) {} this._tSeq = (this._tSeq || 0) + 1; this._tP = null; this._ySeq = (this._ySeq || 0) + 1; this._yearBusy = false;
+disconnectedCallback() { this._modeCancelAll(); this._consCancelReveal(); try { if (this._yTipDoc) { document.removeEventListener('pointerdown', this._yTipDoc, true); this._yTipDoc = null; } } catch (e) {} try { if (this._plSegs && this._plSegs.destroy) { this._plSegs.destroy(); this._plSegs = null; } } catch (e) {} this._run = false; cancelAnimationFrame(this._raf); clearTimeout(this._yt); clearTimeout(this._tTimer); this._tTimer = 0; if (this._vo) { try { this._vo.disconnect(); } catch (e) {} this._vo = null; } if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); if (this._cro) this._cro.disconnect(); if (this._kro) this._kro.disconnect(); if (this._pro) this._pro.disconnect(); try { if (this._ariaObs) { this._ariaObs.disconnect(); this._ariaObs = null; } } catch (e) {} try { if (this._thMo) { this._thMo.disconnect(); this._thMo = null; } this._thW = false; if (this._thMq && this._thMc) { if (this._thMq.removeEventListener) this._thMq.removeEventListener('change', this._thMc); else if (this._thMq.removeListener) this._thMq.removeListener(this._thMc); } if (this._vc) document.removeEventListener('visibilitychange', this._vc); } catch (e) {} try { this._fitRestore(); } catch (e) {} this._tSeq = (this._tSeq || 0) + 1; this._tP = null; this._ySeq = (this._ySeq || 0) + 1; this._yearBusy = false;
 if (this.__tr) { try { this.__tr.disconnect(); } catch (_) {} this.__tr = null; }
 [[this._rmq,this._rmc],[this._fitMq,this._fitFn]].forEach(([mq,fn])=>{if(!mq||!fn)return;try{if(mq.removeEventListener)mq.removeEventListener('change',fn);else if(mq.removeListener)mq.removeListener(fn);}catch(_){}});
 this._rmq=this._rmc=this._fitMq=this._fitFn=this._vc=null; if(this._kAnimRaf) cancelAnimationFrame(this._kAnimRaf); this._kAnimRaf=0;
 Object.values(this._areaA||{}).forEach(a=>{if(a&&a.raf)cancelAnimationFrame(a.raf);}); this._areaA={}; }
 _autoMini() {
 if (this._autoTried || !this._h || !this._c) return;
-if (this._c._auto !== true) return;
+if (this._c._auto !== true || !['ring','details','money'].includes(this._sec)) return;
 const keys = ['pv', 'pv_strings', 'load', 'grid', 'grid_import', 'grid_export', 'battery', 'battery_in', 'battery_out', 'soc', 'year', 'price', 'feed_in_price', 'devices', 'day', 'month'];
 for (let i = 0; i < keys.length; i++) if (this._c[keys[i]] !== undefined) return;
 this._autoTried = true;
@@ -869,19 +1024,24 @@ const RING = '<div class="hero">' + HDR + '<div class="rw" id="rw"><canvas id="c
 const DET = '<div class="ptabwrap pv" id="ptw"><div class="segwrap psegwrap"><div class="seg" id="pseg"><button data-p="all" class="on">Alle</button><button data-p="pv">Photovoltaik</button><button data-p="nz">Netz</button><button data-p="ba">Batterie</button></div></div>' +
 '<div class="ptab">' +
 '<div class="pan all act" data-p="all">' +
-'<div class="ph"><div class="pt">ALLE WERTE</div><div class="pn" id="allSt"></div></div>' +
+'<div class="ph"><div class="pt">HAUSVERBRAUCH</div><div class="pn" id="allSt"></div></div>' +
+'<div class="pvtop"><div class="big2" id="a7"></div><div class="bsub"></div></div>' +
+'<section class="detail-history"><div class="detail-chart-head"><span class="detail-chart-label">' + (resolveLang(c,this._h)==='en'?'24 h history':'24 h Verlauf') + '</span><span class="detail-chart-period">' + (resolveLang(c,this._h)==='en'?'Hourly average':'Stundenmittel') + '</span></div>' +
+'<div class="chartbox"><canvas id="h24" tabindex="0" role="img"></canvas><div class="sr"></div></div></section>' +
+'<div class="detail-values">' +
 '<div class="allk">' +
 '<div class="kst"><div class="krow"><span class="l"><i class="cat pv"></i>PHOTOVOLTAIK</span><span class="v" id="a1"></span></div><div class="cmpx" id="a1s"></div></div>' +
 '<div class="kst"><div class="krow"><span class="l"><i class="cat nz"></i>NETZ</span><span class="v" id="a3"></span></div><div class="cmpx" id="a3s"></div></div>' +
 '<div class="kst"><div class="krow"><span class="l"><i class="cat ba"></i><span id="a5l">BATTERIE</span></span><span class="v" id="a5"></span></div><div class="cmpx" id="a5s"></div></div>' +
-'<div class="kdiv"></div>' +
-'<div class="kst"><div class="krow"><span class="l">HAUSVERBRAUCH</span><span class="v" id="a7"></span></div></div>' +
 '</div>' +
-'<div class="chartbox"><canvas id="h24" tabindex="0" role="img"></canvas><div class="sr"></div></div>' +
+'</div>' +
 '</div>' +
 '<div class="pan pv" data-p="pv">' +
 '<div class="ph"><div class="pt">PHOTOVOLTAIK</div><div class="pn" id="pvSt"></div></div>' +
 '<div class="pvtop"><div class="big2" id="pvBig"></div><div class="bsub" id="pvSub"></div></div>' +
+'<section class="detail-history"><div class="detail-chart-head"><span class="detail-chart-label">' + (resolveLang(c,this._h)==='en'?'24 h history':'24 h Verlauf') + '</span><span class="detail-chart-period">' + (resolveLang(c,this._h)==='en'?'Hourly average':'Stundenmittel') + '</span></div>' +
+'<div class="chartbox"><canvas id="h24s" tabindex="0" role="img"></canvas><div class="sr"></div></div></section>' +
+'<div class="detail-values">' +
 '<div class="allk"><div class="kgt">ERTRAG</div>' +
 '<div class="kst"><div class="krow"><span class="l">ERTRAG HEUTE</span><span class="v" id="pvD"></span></div></div>' +
 '</div>' +
@@ -890,22 +1050,26 @@ const DET = '<div class="ptabwrap pv" id="ptw"><div class="segwrap psegwrap"><di
 '<div class="kst" id="psw2"><div class="krow"><span class="l"><i class="cat s2"></i><span id="ps2l">STRING 2</span></span><span class="v" id="ps2"></span></div></div>' +
 '<div class="kst" id="psw3"><div class="krow"><span class="l"><i class="cat s3"></i><span id="ps3l">STRING 3</span></span><span class="v" id="ps3"></span></div></div>' +
 '</div>' +
-'<div class="chartbox pvc"><canvas id="h24s" tabindex="0" role="img"></canvas><div class="sr"></div></div>' +
+'</div>' +
 '</div>' +
 '<div class="pan nz" data-p="nz">' +
 '<div class="ph"><div class="pt">NETZ</div><div class="pn" id="nzSt"></div></div>' +
 '<div class="pvtop"><div class="big2" id="nzBig"></div><div class="bsub" id="nzSub"></div></div>' +
+'<section class="detail-history"><div class="detail-chart-head"><span class="detail-chart-label">' + (resolveLang(c,this._h)==='en'?'24 h history':'24 h Verlauf') + '</span><span class="detail-chart-period">' + (resolveLang(c,this._h)==='en'?'Hourly average':'Stundenmittel') + '</span></div>' +
+'<div class="chartbox"><canvas id="h24n" tabindex="0" role="img"></canvas><div class="sr"></div></div></section>' +
+'<div class="detail-values">' +
 '<div class="allk"><div class="kgt">HEUTE</div>' +
-'<div class="kst"><div class="krow"><span class="l"><i class="cat nzi"></i>BEZUG</span><span class="v" id="nzD"></span></div></div>' +
-'<div class="kst"><div class="krow"><span class="l"><i class="cat nze"></i>EINSPEISUNG</span><span class="v" id="nzF"></span></div></div>' +
-'<div class="kst"><div class="krow"><span class="l">KOSTEN</span><span class="v" id="nzC"></span></div></div>' +
-'<div class="kst"><div class="krow"><span class="l">ERL\u00d6S</span><span class="v" id="nzE"></span></div></div>' +
+'<div class="kst"><div class="krow money-pair"><span class="l"><i class="cat nzi"></i>BEZUG</span><span class="kue" id="nzD"></span><span class="v" id="nzC"></span></div></div>' +
+'<div class="kst"><div class="krow money-pair"><span class="l"><i class="cat nze"></i>EINSPEISUNG</span><span class="kue" id="nzF"></span><span class="v" id="nzE"></span></div></div>' +
 '</div>' +
-'<div class="chartbox"><canvas id="h24n" tabindex="0" role="img"></canvas><div class="sr"></div></div>' +
+'</div>' +
 '</div>' +
 '<div class="pan ba" data-p="ba">' +
 '<div class="ph"><div class="pt">BATTERIE</div><div class="pn" id="bst"></div></div>' +
 '<div class="pvtop"><div class="big2" id="bsoc2"></div><div class="bsub" id="bcapv"></div></div>' +
+'<section class="detail-history"><div class="detail-chart-head"><span class="detail-chart-label">' + (resolveLang(c,this._h)==='en'?'24 h history':'24 h Verlauf') + '</span><span class="detail-chart-period">' + (resolveLang(c,this._h)==='en'?'Hourly average':'Stundenmittel') + '</span></div>' +
+'<div class="chartbox"><canvas id="h24b" tabindex="0" role="img"></canvas><div class="sr"></div></div></section>' +
+'<div class="detail-values">' +
 '<div class="allk"><div class="kgt">HEUTE</div>' +
 '<div class="kst"><div class="krow"><span class="l">GELADEN</span><span class="v" id="bchg"></span></div></div>' +
 '<div class="kst"><div class="krow"><span class="l">ENTLADEN</span><span class="v" id="bdis"></span></div></div>' +
@@ -914,11 +1078,11 @@ const DET = '<div class="ptabwrap pv" id="ptw"><div class="segwrap psegwrap"><di
 '<div class="kst"><div class="krow"><span class="l">GESPEICHERT</span><span class="v" id="bstored"></span></div></div>' +
 '<div class="kst"><div class="krow"><span class="l">LEISTUNG</span><span class="v" id="bpow"></span></div></div>' +
 '</div>' +
-'<div class="ctl">' +
-'<div class="cg"><div class="cl">LADEMODUS</div><div class="mp2" id="alg"></div></div>' +
-'<div class="cg"><div class="cl">BACKUP-MODUS</div><div class="mp2" id="bkp"></div></div>' +
+'<div class="ctl battery-modes">' +
+'<div class="cg" id="algGroup"><div class="cl" id="algLabel">LADEMODUS</div><div class="mp2 mode-seg" id="alg" role="radiogroup" aria-labelledby="algLabel"></div><div class="sr" id="algStatus" role="status" aria-live="polite"></div></div>' +
+'<div class="cg" id="bkpGroup"><div class="cl" id="bkpLabel">BACKUP-MODUS</div><div class="mp2 mode-seg" id="bkp" role="radiogroup" aria-labelledby="bkpLabel"></div><div class="sr" id="bkpStatus" role="status" aria-live="polite"></div></div>' +
 '</div>' +
-'<div class="chartbox"><canvas id="h24b" tabindex="0" role="img"></canvas><div class="sr"></div></div>' +
+'</div>' +
 '</div>' +
 '</div></div>';
 const TEC = '<div class="tcard"><div class="segwrap tsegwrap"><div class="seg" id="tseg">' +
@@ -958,8 +1122,8 @@ const TEC = '<div class="tcard"><div class="segwrap tsegwrap"><div class="seg" i
 '<div class="kst"><div class="krow"><span class="l">EINSPEISESATZ</span><span class="v" id="tbFv"></span></div></div>' +
 '<div class="kdiv"></div>' +
 '<div class="kgt">ERTR\u00c4GE UND PROGNOSE</div>' +
-'<div class="kst"><div class="krow"><span class="l">STROMKOSTEN GESPART</span><span class="v" id="tkSaved"></span></div><div class="kue" id="tkSavedU"></div></div>' +
-'<div class="kst"><div class="krow"><span class="l">EINSPEISEVERG\u00dcTUNG</span><span class="v" id="tkFeed"></span></div><div class="kue" id="tkFeedU"></div></div>' +
+'<div class="kst"><div class="krow money-pair"><span class="l">STROMKOSTEN GESPART</span><span class="kue" id="tkSavedU"></span><span class="v" id="tkSaved"></span></div></div>' +
+'<div class="kst"><div class="krow money-pair"><span class="l">EINSPEISEVERG\u00dcTUNG</span><span class="kue" id="tkFeedU"></span><span class="v" id="tkFeed"></span></div></div>' +
 '<div class="kst"><div class="krow"><span class="l">ERTRAG PRO JAHR</span><span class="v" id="tkRate"></span></div></div>' +
 '<div class="kst"><div class="krow"><span class="l">RESTBETRAG</span><span class="v" id="tkRest"></span></div></div>' +
 '<div class="kst"><div class="krow"><span class="l">AMORTISATION</span><span class="v" id="tkAmort"></span></div></div>' +
@@ -969,11 +1133,11 @@ const MON = '<div class="panels">' +
 '<div class="pan money">' +
 '<div class="kstats">' +
 '<div class="kgt">EINSPARUNG UND EINSPEISUNG</div>' +
-'<div class="kst"><div class="krow"><span class="l">STROMKOSTEN GESPART</span><span class="v" id="kSav"></span></div><div class="kue" id="kSavU"></div><div class="cmp" id="cSav"></div></div>' +
-'<div class="kst"><div class="krow"><span class="l">EINSPEISEVERG\u00dcTUNG</span><span class="v" id="kFee"></span></div><div class="kue" id="kFeeU"></div><div class="cmp" id="cFee"></div></div>' +
+'<div class="kst"><div class="krow money-pair"><span class="l">STROMKOSTEN GESPART</span><span class="kue" id="kSavU"></span><span class="v" id="kSav"></span></div><div class="cmp" id="cSav"></div></div>' +
+'<div class="kst"><div class="krow money-pair"><span class="l">EINSPEISEVERG\u00dcTUNG</span><span class="kue" id="kFeeU"></span><span class="v" id="kFee"></span></div><div class="cmp" id="cFee"></div></div>' +
 '<div class="kdiv"></div>' +
 '<div class="kgt">KOSTEN</div>' +
-'<div class="kst"><div class="krow"><span class="l">NETZKOSTEN</span><span class="v" id="kCst"></span></div><div class="kue" id="kCstU"></div><div class="cmp" id="cCst"></div></div>' +
+'<div class="kst"><div class="krow money-pair"><span class="l">NETZKOSTEN</span><span class="kue" id="kCstU"></span><span class="v" id="kCst"></span></div><div class="cmp" id="cCst"></div></div>' +
 '</div>' +
 '<div class="kwrap"><div class="khead"><span class="klab" id="kcalb"></span><span class="kleg"><i class="up"></i>Überschuss<i class="dn"></i>Defizit</span></div><div class="kchart"><canvas id="kcv" tabindex="0" role="img"></canvas><div class="kld" id="kld">Lädt …</div><div class="ktip" id="kctip" role="status" aria-live="polite"></div><div class="klv" id="klv"></div><div class="sr" id="kctb"></div></div></div>' +
 '<div class="segwrap ksegbot"><div class="seg" id="kseg">' +
@@ -1003,15 +1167,18 @@ if (this._km === 'year' && !this._Y && !this._yg) { this._yg = 1; this._year(); 
 this._ui();
 }));
 R.querySelectorAll('#pseg button').forEach(b => b.addEventListener('click', () => {
-if (this._ptab === b.dataset.p) return;
-this._ptab = b.dataset.p;
+const nextTab = b.dataset.p;
+if ((this._ptab || 'all') === nextTab) return;
+const previousChart = ({all:'h24',pv:'h24s',nz:'h24n',ba:'h24b'})[this._ptab || 'all'];
+if (previousChart) { this._areaFinish(previousChart); this._areaHide(previousChart); }
+this._ptab = nextTab;
 R.querySelectorAll('#pseg button').forEach(x => { const on = x === b; if (x.classList.contains('on') !== on) x.classList.toggle('on', on); });
 R.querySelectorAll('.ptab>.pan').forEach(p => { const on = p.dataset.p === this._ptab; if (p.classList.contains('act') !== on) p.classList.toggle('act', on); });
 const ptwEl = R.getElementById('ptw'); if (ptwEl) { const cl = 'ptabwrap ' + this._ptab; if (ptwEl.className !== cl) ptwEl.className = cl; }
 if (this.dataset && this.dataset.tint !== this._ptab) this.dataset.tint = this._ptab;
 this._ui();
-const chId = this._ptab === 'all' ? 'h24' : this._ptab === 'pv' ? 'h24s' : this._ptab === 'nz' ? 'h24n' : this._ptab === 'ba' ? 'h24b' : null;
-if (chId) requestAnimationFrame(() => this._areaAnimate(chId));
+const chart = ({all:['h24','_drawChart'],pv:['h24s','_drawStrings'],nz:['h24n','_drawGrid'],ba:['h24b','_drawBatt']})[this._ptab];
+if (chart) { this[chart[1]](); this._areaAnimate(chart[0]); }
 }));
 R.querySelectorAll('#tseg button').forEach(b => b.addEventListener('click', () => {
 R.querySelectorAll('#tseg button').forEach(x => x.classList.toggle('on', x === b));
@@ -1120,7 +1287,7 @@ const mergeOv = (ov, auto) => {
  if (invalidateSplit) ['pvDirect', 'gridDirect', 'pvCharge', 'gridCharge'].forEach(k => delete out[k]);
  return out;
 };
-const d = mergeOv(Object.assign({ batt_charge: c.battery_charge }, c.day), this._dmd), m = mergeOv(c.month, this._dmm);
+const d = mergeOv(Object.assign({ batt_charge: c.battery_charge, batt_discharge: c.battery_discharge }, c.day), this._dmd), m = mergeOv(c.month, this._dmm);
 const missingLive = [];
 const need = (e, label) => { if (e == null || e === '') return 0; const w = power(e); if (w === null) { missingLive.push(label); return 0; } return w; };
 const stringIds = (c.pv_strings || []).map(x => typeof x === 'string' ? x : x && x.entity).filter(Boolean);
@@ -1165,12 +1332,12 @@ const batteryKnown = batteryConfigured && !missingLive.some(k => k.startsWith('b
 const gridConfigured = configured(c.grid) || configured(c.grid_import) || configured(c.grid_export);
 const gridKnown = (gridConfigured && !missingLive.some(k => k.startsWith('grid'))) || (!gridConfigured && measuredLoad !== null && pvKnown && (!batteryConfigured || batteryKnown));
 const loadKnown = measuredLoad !== null || (missingLive.length === 0 && (pvKnown || gridKnown));
-const available = { live: missingLive.length === 0 && loadKnown, day: periodHasData(d, Object.assign({ batt_charge: c.battery_charge }, c.day)), month: periodHasData(m, c.month), year: !!Yv && !!Yv.__hasCurrent, gesamt: !!Yv && (Yv.__hasTotal === true) };
+const available = { live: missingLive.length === 0 && loadKnown, day: periodHasData(d, Object.assign({ batt_charge: c.battery_charge, batt_discharge: c.battery_discharge }, c.day)), month: periodHasData(m, c.month), year: !!Yv && !!Yv.__hasCurrent, gesamt: !!Yv && (Yv.__hasTotal === true) };
 const periodLoad = { day: Number.isFinite(d.load) ? Math.max(0, d.load) : sum(day), month: Number.isFinite(m.load) ? Math.max(0, m.load) : sum(month), year: Yv && Yv.__hasCurrent ? Math.max(0, yLoad) : sum(year) };
 const ycfg = c.year || {};
 const yearMeter = (k) => ({pv:!!(Array.isArray(ycfg.pv)?ycfg.pv.filter(Boolean).length:ycfg.pv),grid:!!ycfg.buy,feed:!!ycfg.sell,batt_charge:!!ycfg.charge,batt_discharge:!!ycfg.discharge}[k]);
 const periodKnown = (o, ov, k) => Number.isFinite(o[k]) && (ovNum(ov && ov[k]) !== null || yearMeter(k));
-const dayOv = Object.assign({batt_charge:c.battery_charge},c.day);
+const dayOv = Object.assign({batt_charge:c.battery_charge,batt_discharge:c.battery_discharge},c.day);
 const known = (o,ov) => {
  const grd=periodKnown(o,ov,'grid'),fee=periodKnown(o,ov,'feed'),pv=periodKnown(o,ov,'pv');
  const battNeeded=batteryConfigured||ycfg.charge||ycfg.discharge||configured(ov&&ov.batt_charge)||configured(ov&&ov.batt_discharge);
@@ -1198,7 +1365,7 @@ const svMon = svMonE * pr, svYear = svYearE * pr;
 const svTot = svTotE * pr;
 const feNow = Math.max(0, E) / 1000 * fv, feDay = Fd * fv, feMon = mF * fv, feYear = ySell * fv, feTot = feTotE * fv;
 this._d = { pv, L, Lc, B, E, C, D, live, day, month, year, Ld, Dd, Bd, Fd, price: pr, fv: fv, hasPrice: pr0 !== null, hasFeed: fv0 !== null, available, moneyKnown, periodLoad, missingLive, pvKnown, batteryKnown, gridKnown, loadKnown, periodKnown: {day:d,month:m}, socAvailable: raw(c.soc) !== null, aut: n(c.autarky), self: n(c.self_consumption), mL, mG, mF, mPv, mChg, mDis, yPv, yBuy, ySell, yChg, yLoad, yDis, soc: n(c.soc), pvDay: n(d.pv),
-bChg: ovNum(c.battery_charge) ?? dChg, bDis: ovNum(c.battery_discharge) ?? dDis, bbs: n(c.backup_soc), bsf: n(c.safety_soc),
+bChg: dChg, bDis: dDis, bbs: n(c.backup_soc), bsf: n(c.safety_soc),
 svTot: svTot, svNow: svNow, svDay: svDay, svMon: svMon, svYear: svYear,
 feTot: feTot, feNow: feNow, feDay: feDay, feMon: feMon, feYear: feYear,
 svNowW: svNowW, svDayE: svDayE, svMonE: svMonE, svYearE: svYearE, svTotE: svTotE, feTotE: feTotE, buyTotE: buyTotE,
@@ -1269,7 +1436,7 @@ set('lv3', this._enMode(bDisE, mode));
 }
 dim('li3', this._bShow);
 }
-set('allSt', 'JETZT');
+set('allSt', 'LIVE');
 set('a1', d.pvKnown ? this._pw(Math.max(0, d.pv)) : '\u2013'); set('a1s', d.pvKnown ? (d.pv > 20 ? 'Erzeugt' : 'Ruht') : '');
 const nIn = Math.max(0, d.B), nOut = Math.max(0, d.E);
 set('a3', d.gridKnown ? this._pw(nIn > 20 ? nIn : (nOut > 20 ? nOut : 0)) : '\u2013');
@@ -1337,11 +1504,9 @@ set('fdw', (showEn && d.hasFeed) ? fmtSub(fdE) : '');
 const fde = R.getElementById('fdv'); if (fde) fde.style.color = sdFee > 0.004 ? 'var(--pl-ok)' : '';
 if (this._nlz !== (live ? 'l' : 'n')) { this._nlz = live ? 'l' : 'n'; }
 } catch (e) { }
-const maxP = this._mp || 1000;
 const pvP = Math.max(0, d.pv), nzI = Math.max(0, d.B), nzE = Math.max(0, d.E), nzV = Math.max(nzI, nzE);
 set('pvBig', d.pvKnown ? this._pw(pvP) : '\u2013'); set('pvSt', d.pvKnown ? (pvP >= 20 ? 'Erzeugt' : 'Ruht') : '');
-const pvCap = d.pvCap || 0;
-set('pvSub', pvCap > 0 ? 'von ' + f(pvCap / 1000, 1) + ' kWp' : '');
+set('pvSub', '');
 set('pvD', d.moneyKnown.day.pv ? this._en(d.pvDay) : '\u2013');
 const strs = c.pv_strings || [];
 for (let i = 0; i < 3; i++) {
@@ -1352,7 +1517,7 @@ set('ps' + (i + 1) + 'l', escapeHTML(String((strs[i] && strs[i].name) || ('Strin
 set('ps' + (i + 1), Number.isFinite(d.str[i]) ? this._pw(Math.max(0,d.str[i])) : '\u2013');
 }
 const nzDir = nzI > 20 ? 'Bezug' : (nzE > 20 ? 'Einspeisung' : 'Ausgeglichen');
-set('nzBig', d.gridKnown ? this._pw(nzV) : '\u2013'); set('nzSt', d.gridKnown ? nzDir : ''); set('nzSub', 'von ' + f(maxP / 1000, 1) + ' kW');
+set('nzBig', d.gridKnown ? this._pw(nzV) : '\u2013'); set('nzSt', d.gridKnown ? nzDir : ''); set('nzSub', '');
 set('nzD', d.moneyKnown.day.grd ? this._en(d.Bd, 1) : '\u2013');
 set('nzF', d.moneyKnown.day.fee ? this._en(d.Fd, 1) : '\u2013');
 set('nzC', d.moneyKnown.day.grd && d.hasPrice ? f(d.Bd * d.price, 2) + '<small>\u20ac</small>' : '\u2013');
@@ -1362,10 +1527,10 @@ set('bst', escapeHTML((d.bStat || '\u2013').replace(/(\d)\.(\d)/g, '$1,$2')));
 set('bsoc2', d.socAvailable ? f(bsoc, 0) + '<small>%</small>' : '\u2013');
 const capWh = d.bCap > 0 ? d.bCap : (+c.battery_capacity || 0) * 1000, capK = capWh / 1000;
 const etaC = d.socAvailable && d.batteryKnown ? this._etaClock(this._battEta(bsoc, d.C > 40 ? d.C : (d.D > 40 ? -d.D : 0))) : null;
-set('bcapv', etaC ? 'bis ' + etaC : (capWh > 0 ? 'von ' + f(capK, 1) + ' kWh' : ''));
+set('bcapv', etaC ? 'bis ' + etaC : '');
 set('bstored', capWh > 0 && d.socAvailable ? f(capK * bsoc / 100, 1) + '<small>kWh</small>' : '\u2013');
 set('bpow', d.batteryKnown ? this._pw(d.C > 40 ? d.C : (d.D > 40 ? d.D : 0)) : '\u2013');
-set('bchg', d.moneyKnown.day.charge ? this._en(d.bChg) : '\u2013'); set('bdis', d.moneyKnown.day.discharge || finiteNumber(this._h.states[c.battery_discharge]?.state)!==null ? this._en(d.bDis) : '\u2013');
+set('bchg', d.moneyKnown.day.charge ? this._en(d.bChg) : '\u2013'); set('bdis', d.moneyKnown.day.discharge ? this._en(d.bDis) : '\u2013');
 const dah = this._ptab || 'all';
 const dh = R.getElementById('dhdr');
 if (dh) {
@@ -1396,14 +1561,15 @@ if (/^(€|eur)\/mwh$/.test(u)) return p / 1000;
 if (/^(€|eur)\/wh$/.test(u)) return p * 1000;
 return null;
 }
-_moneyAmount(ref, live) {
+_moneyScale(ref, live) {
 const st = typeof ref === 'string' && this._h && this._h.states && this._h.states[ref];
-const v = finiteNumber(st ? st.state : ref);
-if (v === null) return null;
 const u = String(st && st.attributes && st.attributes.unit_of_measurement || '').toLowerCase().replace(/\s/g,'');
-if (!u || (live ? /^(€|eur)\/h$/ : /^(€|eur)$/).test(u)) return v;
-if ((live ? /^(ct|cent|¢)\/h$/ : /^(ct|cent|¢)$/).test(u)) return v/100;
+if (!u || (live ? /^(€|eur)\/h$/ : /^(€|eur)$/).test(u)) return 1;
+if ((live ? /^(ct|cent|¢)\/h$/ : /^(ct|cent|¢)$/).test(u)) return 0.01;
 return null;
+}
+_moneyAmount(ref, live) {
+const st=typeof ref==='string'&&this._h?.states?.[ref];const v=finiteNumber(st?st.state:ref),scale=this._moneyScale(ref,live);return v===null||scale===null?null:v*scale;
 }
 _uiMoney(R, set, f, d) {
 const eur = (v, u) => f(v, 2) + '<small>' + u + '</small>';
@@ -1560,17 +1726,19 @@ const now = new Date(), key = km + '|' + now.toISOString().slice(0, 13) + '|' + 
 if (this._cmpK === key || this._cmpP) return;
 const svE = km === 'live' ? c.cost_saved_now : km === 'day' ? c.cost_saved_day : km === 'month' ? c.cost_saved_month : km === 'year' ? c.cost_saved_year : c.cost_saved_total;
 const feE = km === 'live' ? c.feed_in_now : km === 'day' ? c.feed_in_day : km === 'month' ? c.feed_in_month : km === 'year' ? c.feed_in_year : c.feed_in_total;
-const grE = km === 'live' ? c.grid_import : km === 'day' ? (c.day && c.day.grid) : km === 'month' ? (c.month && c.month.grid) : (c.year && c.year.buy);
-if (!svE || !feE) return;
+const grE = km === 'live' ? (c.grid||c.grid_import) : km === 'day' ? (c.day && c.day.grid) : km === 'month' ? (c.month && c.month.grid) : (c.year && c.year.buy);
+const grIds=recordedRefs(grE),svIds=recordedRefs(svE),feIds=recordedRefs(feE);
+if (!svIds||!feIds) return;
 this._cmpK = key; this._cmpP = true;
 const price = (this._d && this._d.price) || 0;
 const back = (k, n) => { const x = new Date(now); if (k === 'day') { x.setDate(x.getDate() - (n || 1)); return x; } const d=x.getDate(); x.setDate(1); if (k === 'month') x.setMonth(x.getMonth() - (n || 1)); else x.setFullYear(x.getFullYear() - (n || 1)); x.setDate(Math.min(d, new Date(x.getFullYear(), x.getMonth()+1, 0).getDate())); return x; };
 const pTs = (km === 'live' || km === 'day') ? back('day') : km === 'month' ? back('month') : back('year');
 const yTs = km === 'year' ? back('year', 2) : back('year');
-const ids = [svE, feE]; if (grE) ids.push(grE);
+const ids=[...new Set([...svIds,...feIds,...(km==='year'?[]:grIds||[])])];
 try {
 const rs = await this._valsAt(ids, [pTs, yTs]), P = rs[0] || { v: {} }, Q = rs[1] || { v: {} };
 const val = (o, id) => (o && o.v && o.v[id] !== undefined ? o.v[id] : null);
+const currency=(o,id)=>{const v=val(o,id),scale=this._moneyScale(id,km==='live');return v===null||scale===null?null:v*scale;};
 const pack = (s, f, g) => ({ sav: s, fee: f, grd: g, bal: (s !== null && f !== null && g !== null) ? s + f - g : null });
 let gp = null, gy = null;
 if (km === 'year') {
@@ -1584,7 +1752,7 @@ const unit = ((h.states[grE] || {}).attributes || {}).unit_of_measurement;
 return km === 'live' ? Math.max(0, this._uW(g, unit)) / 1000 * price : g * this._escale(grE) * price; };
 gp = gv(P); gy = gv(Q);
 }
-this._cmpC = { km: km, prev: pack(val(P, svE), val(P, feE), gp), y1: pack(val(Q, svE), val(Q, feE), gy) };
+this._cmpC = { km: km, prev: pack(currency(P, svE), currency(P, feE), gp), y1: pack(currency(Q, svE), currency(Q, feE), gy) };
 this._ui();
 } catch (e) { this._cmpK = null; }
 this._cmpP = false;
@@ -1652,35 +1820,37 @@ if (this._kcQ === key) return;
 this._kcQ = key;
 const svE = c.cost_saved_day, feE = c.feed_in_day;
 const grE = km === 'month' ? (c.month && c.month.grid) : (km === 'year' || km === 'gesamt') ? (c.year && c.year.buy) : (c.day && c.day.grid);
-if ((!svE || !feE || !grE) && this._d && this._d.hasPrice && this._d.hasFeed) { await this._kcEnergy(km,key); return; }
-if (!svE || !feE || !grE || !this._d || !this._d.hasPrice) {
+const svIds=recordedRefs(svE),feIds=recordedRefs(feE),grIds=recordedRefs(grE),valid=svIds?.length===1&&feIds?.length===1&&grIds&&this._moneyScale(svE,false)!==null&&this._moneyScale(feE,false)!==null;
+if (!valid && this._d && this._d.hasPrice && this._d.hasFeed) { await this._kcEnergy(km,key); return; }
+if (!valid || !this._d || !this._d.hasPrice) {
 this._kcQ = null; this._kcK = null; this._kcD = { km, v: [], lb: [], sav: [], fee: [], grd: [] }; this._kAnimReq = false; this._kdraw(); this._cmpRender(); return;
 }
-const price = (this._d && this._d.price) || parseFloat((h.states[c.price] || {}).state) || 0;
+const price = this._d.price;
 const now = new Date();
 let per = 'hour', from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 if (km === 'live') from = new Date(+now - 24 * 36e5);
 else if (km === 'month') { per = 'day'; from = new Date(now.getFullYear(), now.getMonth(), 1); }
 else if (km === 'year') { per = 'month'; from = new Date(now.getFullYear(), 0, 1); }
-else if (km === 'gesamt') { per = 'month'; from = new Date((c.year && c.year.start_year) || 2023, 0, 1); }
+else if (km === 'gesamt') { per = 'month'; from = new Date(statisticStartYear(c.year,now),0,1); }
 if (this._kcKm !== km) { this._kcKm = km; this._kcD = null; this._kdraw(); }
 try {
-const r = await h.callWS({ type: 'recorder/statistics_during_period', start_time: from.toISOString(), end_time: now.toISOString(), statistic_ids: [svE, feE, grE], period: per, types: ['change'] });
-if (![svE, feE, grE].every(id => (r[id] || []).some(x => x.change != null && Number.isFinite(Number(x.change))))) {
+const ids=[...new Set([svE,feE,...grIds])];
+const r = await h.callWS({ type: 'recorder/statistics_during_period', start_time: from.toISOString(), end_time: now.toISOString(), statistic_ids: ids, period: per, types: ['change'] });
+if (!ids.every(id => (r[id] || []).some(x => x.change != null && Number.isFinite(Number(x.change))))) {
 if (this._d && this._d.hasPrice && this._d.hasFeed && this._km === km && this._kcQ === key) { await this._kcEnergy(km,key); return; }
 if (this._km === km && this._kcQ === key) { this._kcD = {km, v: [], lb: [], sav: [], fee: [], grd: []}; this._kAnimReq = false; this._kdraw(); this._cmpRender(); } if (this._kcQ === key) this._kcQ = null; return;
 }
 const exact = new Map(), rows = new Map();
-for (const id of [svE, feE, grE]) for (const x of (r[id] || [])) {
+for (const id of ids) for (const x of (r[id] || [])) {
 const t=+new Date(x.start);
 if (!Number.isFinite(t) || x.change == null || !Number.isFinite(Number(x.change))) continue;
 const o=exact.get(t)||new Map();
-o.set(id,(o.get(id)||0)+Number(x.change)*(id===grE?this._escale(id):1)); exact.set(t,o);
+o.set(id,(o.get(id)||0)+Number(x.change)); exact.set(t,o);
 }
 for (const [t,o] of [...exact].sort((a,b)=>a[0]-b[0])) {
-if (![svE,feE,grE].every(id=>o.has(id))) continue;
+if (!ids.every(id=>o.has(id))) continue;
 const k=km==='gesamt'?new Date(t).getFullYear():t, sum=rows.get(k)||{sav:0,fee:0,grd:0};
-sum.sav+=o.get(svE);sum.fee+=o.get(feE);sum.grd+=o.get(grE)*price; rows.set(k,sum);
+sum.sav+=o.get(svE)*this._moneyScale(svE,false);sum.fee+=o.get(feE)*this._moneyScale(feE,false);sum.grd+=grIds.reduce((total,id)=>total+o.get(id)*this._escale(id),0)*price; rows.set(k,sum);
 }
 const v=[],lb=[],yv={sav:[],fee:[],grd:[]};
 for (const [t,o] of rows) {
@@ -1713,7 +1883,7 @@ const ids = [...new Set([...pvIds,y.buy,y.sell,y.charge,y.discharge].filter(Bool
 const now = new Date();
 const from = km === 'day' ? new Date(now.getFullYear(),now.getMonth(),now.getDate()) :
 km === 'month' ? new Date(now.getFullYear(),now.getMonth(),1) :
-km === 'year' ? new Date(now.getFullYear(),0,1) : new Date(Number(y.start_year)||2023,0,1);
+km === 'year' ? new Date(now.getFullYear(),0,1) : new Date(statisticStartYear(y,now),0,1);
 const per = km === 'day' ? 'hour' : km === 'month' ? 'day' : 'month';
 try {
 const r = await h.callWS({type:'recorder/statistics_during_period', start_time:from.toISOString(),end_time:now.toISOString(),statistic_ids:ids,period:per,types:['change']});
@@ -1944,7 +2114,8 @@ if (!el._clickBound) {
   const row = e.target && e.target.closest ? e.target.closest('.crow[data-entity]') : null; if (!row) return;
   e.stopPropagation();
   const dev = row.dataset.entity; if (!dev) return;
-  if (this._selCons !== dev) { this._consHide(); this._cdata = null; this._selCons = dev; this._consAnim = true; }
+  if (this._selCons !== dev) { this._consHide(); this._cdata = null; this._selCons = dev; }
+  this._consRequestReveal();
   el.querySelectorAll('.crow').forEach(r => { const on = r.dataset.entity === dev; r.classList.toggle('sel', on); r.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   this._consLoad(dev, false);
   this._consDraw();
@@ -1955,10 +2126,11 @@ if (cc && !cc._bound) {
  cc._bound = 1;
  cc.addEventListener('click', e => {
   const b = e.target && e.target.closest ? e.target.closest('button[data-r]') : null; if (!b) return;
-  this._consAnim = true;
-  this._crange = b.dataset.r; this._cdata = null; this._consHide(); this._consDraw();
+  if ((this._crange || '24h') !== b.dataset.r) { this._crange = b.dataset.r; this._cdata = null; }
+  this._consHide(); this._consRequestReveal();
   cc.querySelectorAll('button[data-r]').forEach(x => x.classList.toggle('on', x === b));
-  if (this._selCons) this._consLoad(this._selCons, true);
+  if (this._selCons) this._consLoad(this._selCons, false);
+  this._consDraw();
  });
 }
 const ccp = R.getElementById('ccp');
@@ -1972,18 +2144,19 @@ if (ccp && !ccp._bound) {
  ccp.addEventListener('blur', () => this._consHide());
 }
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-const devices = Array.isArray(c.devices) ? c.devices : [];
+const devices = Array.isArray(c.devices) ? c.devices.map(x=>typeof x==='string'?{entity:x}:x) : [];
+const seenDevices=new Set();
 const readings = devices.map(d => {
  const st = d && d.entity ? h.states[d.entity] : null;
  const v = st ? this._uW(st.state, st.attributes && st.attributes.unit_of_measurement) : NaN;
- return { n: (d && (d.name || (st && st.attributes && st.attributes.friendly_name) || d.entity)) || '', v: v, u: 'W', entity: d && d.entity };
-}).filter(x => x.entity);
+ return { n: (d && (d.name || (st && st.attributes && st.attributes.friendly_name) || d.entity)) || '', v: v, u: 'W', entity: d && d.entity, icon: typeof d?.icon==='string'&&/^[a-z0-9_-]+:[a-z0-9_-]+$/i.test(d.icon)?d.icon:'' };
+}).filter(x=>x.entity&&!seenDevices.has(x.entity)&&seenDevices.add(x.entity));
 const all = readings.filter(x => Number.isFinite(x.v) && x.v > 0.5).sort((a, b) => b.v - a.v);
 const top = all.slice(0, 5);
-const sig = JSON.stringify(top.map(x => [x.entity, x.n]));
+const sig = JSON.stringify(top.map(x => [x.entity, x.n, x.icon]));
 if (el._csig !== sig) {
  el._csig = sig; el._ord = '';
- el.innerHTML = top.map(x => '<button type="button" class="crow" data-entity="' + esc(x.entity) + '"><span class="cico">' + CICO_SVG + '</span><span class="cmain"><span class="crow-top"><span class="l">' + esc(x.n) + '</span><span class="v"><span class="vv"></span><small>' + esc(x.u) + '</small></span></span><span class="cb"><b></b></span></span></button>').join('');
+ el.innerHTML = top.map(x => '<button type="button" class="crow" data-entity="' + esc(x.entity) + '"><span class="cico">' + (x.icon?'<ha-icon icon="'+esc(x.icon)+'" aria-hidden="true" style="--mdc-icon-size:19px"></ha-icon>':CICO_SVG) + '</span><span class="cmain"><span class="crow-top"><span class="l">' + esc(x.n) + '</span><span class="v"><span class="vv"></span><small>' + esc(x.u) + '</small></span></span><span class="cb"><b></b></span></span></button>').join('');
 }
 const nodes = {};
 el.querySelectorAll('.crow').forEach(r => { if (r.dataset.entity) nodes[r.dataset.entity] = r; });
@@ -1993,7 +2166,7 @@ if (!top.length) {
  if (more) { more.hidden = true; more.textContent = ''; }
  if (emp) { emp.hidden = false; const et = R.getElementById('cEt'); if (et) et.textContent = readings.length ? (readings.some(x => Number.isFinite(x.v)) ? T('Momentan keine Verbraucher aktiv') : T('Keine Daten verfügbar')) : T('Keine Ger\u00e4te konfiguriert'); }
  if (hd) hd.innerHTML = readings.length && !readings.some(x => Number.isFinite(x.v)) ? '–' : '0<small>W</small>';
- this._selCons = null; this._cdata = null; this._consDraw(); return;
+ this._selCons = null; this._cdata = null; this._consCancelReveal(); this._consDraw(); return;
 }
 if (cc && cc.style.display === 'none') cc.style.display = '';
 if (emp) emp.hidden = true;
@@ -2020,7 +2193,7 @@ if (more) {
  else { more.hidden = true; more.textContent = ''; }
 }
 if (this._sec === 'cons') {
- if (!this._selCons || !top.some(x => x.entity === this._selCons)) { this._consHide(); this._cdata = null; this._consAnim = true; this._selCons = top[0].entity; }
+ if (!this._selCons || !top.some(x => x.entity === this._selCons)) { this._consHide(); this._cdata = null; this._selCons = top[0].entity; this._consRequestReveal(); }
  el.querySelectorAll('.crow').forEach(r => { const on = r.dataset.entity === this._selCons; r.classList.toggle('sel', on); r.setAttribute('aria-pressed', on ? 'true' : 'false'); });
  if (this._selCons) this._consLoad(this._selCons, false);
  this._consDraw();
@@ -2050,16 +2223,15 @@ if (this._sec === 'cons') {
     const _n = id => { const st = this._h && this._h.states[id]; const v = st ? this._uW(st.state, st.attributes && st.attributes.unit_of_measurement) : NaN; return Number.isFinite(v) ? v : null; };
     const live = _n(dev);
     if (live !== null) { if (!pts.length || pts[pts.length - 1][1] !== live) pts.push([Date.now(), live]); else pts.push([Date.now(), pts[pts.length - 1][1]]); }
-    const nowP = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
-    let cAnim = false;
-    if (pts.length > 1) {
-      const akey = dev + '|' + (this._crange || '24h') + '|' + pts.length + '|' + pts[pts.length - 1][0];
-      if (this._consAnim) { this._consAnim = false; this._consAnimKey = akey; this._consAnimUntil = nowP + 800; cAnim = true; }
-      else if (this._consAnimUntil && nowP < this._consAnimUntil && this._consAnimKey === akey) cAnim = true;
-    }
     const rect = plot.getBoundingClientRect();
     const W = Math.round(rect.width), H = Math.round(rect.height);
     if (W < 60 || H < 40) return;
+    // Start only once the selected history has arrived and the plot is measurable.
+    // Live updates and resize redraws use the same timeline; they never restart it.
+    if (this._consRevealPending && this._cdata) {
+      this._consRevealPending = false;
+      if (pts.length > 1 && !this._rm) this._consStartReveal();
+    }
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     const baseFs = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, fsp = Math.max(12, Math.round(baseFs * 0.8));
     const L = Math.max(54, Math.round(fsp * 4.2)), Rr = 10, Tp = Math.max(18, Math.round(fsp * 1.3)), B = Math.max(24, Math.round(fsp * 1.8)), w = W - L - Rr, h = H - Tp - B;
@@ -2090,10 +2262,17 @@ if (this._sec === 'cons') {
     let defs = '<linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + ccol + '" stop-opacity=".16"/><stop offset="1" stop-color="' + ccol + '" stop-opacity=".02"/></linearGradient>';
     let paths = '';
     if (pts.length > 1) {
-      paths += '<path class="' + (cAnim ? 'pl-area-in' : '') + '" d="' + d + ' L' + X(pts[pts.length - 1][0]).toFixed(1) + ' ' + y0.toFixed(1) + ' L' + X(pts[0][0]).toFixed(1) + ' ' + y0.toFixed(1) + ' Z" fill="url(#' + gid + ')" stroke="none"/>';
-      paths += '<path class="' + (cAnim ? 'pl-line-in' : '') + '" pathLength="1" d="' + d + '" fill="none" stroke="' + ccol + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+      paths += '<path d="' + d + ' L' + X(pts[pts.length - 1][0]).toFixed(1) + ' ' + y0.toFixed(1) + ' L' + X(pts[0][0]).toFixed(1) + ' ' + y0.toFixed(1) + ' Z" fill="url(#' + gid + ')" stroke="none"/>';
+      paths += '<path d="' + d + '" fill="none" stroke="' + ccol + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
       const p = pts[pts.length - 1];
-      paths += '<circle class="' + (cAnim ? 'pl-dot-in' : '') + '" cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="3.2" fill="' + ccol + '" stroke="var(--ha-card-background,#fff)" stroke-width="2"/>';
+      paths += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="3.2" fill="' + ccol + '" stroke="var(--ha-card-background,#fff)" stroke-width="2"/>';
+      // Reveal line, area and endpoint together along the time axis, rather than
+      // racing along the (possibly very jagged) path length. Leave axes static.
+      if (this._consReveal) {
+        const x = Math.max(0, X(pts[0][0]) - 5), width = Math.min(W, L + w + 5) - x;
+        defs += '<clipPath id="cc-reveal" clipPathUnits="userSpaceOnUse"><rect data-cons-reveal="' + width + '" x="' + x + '" y="0" height="' + H + '" width="' + (width * this._consRevealProgress(this._consReveal)).toFixed(2) + '"/></clipPath>';
+        paths = '<g clip-path="url(#cc-reveal)">' + paths + '</g>';
+      }
     } else {
       g += '<text class="cempty" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">' + T(this._cdata ? 'Keine Daten verfügbar' : 'Daten werden geladen \u2026') + '</text>';
     }
@@ -2132,6 +2311,34 @@ if (this._sec === 'cons') {
     this._cP = { box: plot, svg, pts, t0, t1, X, Y, W, H, L, w, Tp, h, mx, unit };
     if (this._lp) this._consHover({ clientX: this._lp.x, clientY: this._lp.y }); else this._consHide();
     if (valEl) valEl.textContent = last === null ? '\u2013' : fmtV(last);
+  }
+  _consRequestReveal() {
+    this._consCancelReveal();
+    this._consRevealPending = true;
+  }
+  _consCancelReveal() {
+    const a = this._consReveal;
+    if (a && a.raf) cancelAnimationFrame(a.raf);
+    this._consReveal = null;
+    this._consRevealPending = false;
+    const rect = this.shadowRoot && this.shadowRoot.querySelector('[data-cons-reveal]');
+    if (rect) rect.setAttribute('width', rect.getAttribute('data-cons-reveal'));
+  }
+  _consRevealProgress(a) {
+    const t = this._rm ? 1 : Math.max(0, Math.min(1, (performance.now() - a.start) / 560));
+    return t * t * (3 - 2 * t);
+  }
+  _consStartReveal() {
+    const a = this._consReveal = { start: performance.now(), raf: 0 };
+    const tick = () => {
+      if (this._consReveal !== a) return;
+      const progress = this._consRevealProgress(a);
+      const rect = this.shadowRoot && this.shadowRoot.querySelector('[data-cons-reveal]');
+      if (rect) rect.setAttribute('width', (Number(rect.getAttribute('data-cons-reveal')) * progress).toFixed(2));
+      if (progress < 1) a.raf = requestAnimationFrame(tick);
+      else this._consReveal = null;
+    };
+    a.raf = requestAnimationFrame(tick);
   }
   _consShow(best, px) {
     const P = this._cP; if (!P) return;
@@ -2206,7 +2413,7 @@ if (this._sec === 'cons') {
     const key = dev + '|' + (this._crange || '24h');
     const pending = this._consPending || (this._consPending = {});
     const now = Date.now();
-    if (!force && cache[key] && now - cache[key].t < 300000) { this._cdata = cache[key].d; this._consDraw(); return; }
+    if (!force && cache[key] && now - cache[key].t < 300000) { this._cdata = cache[key].d; return; }
     if (!force && pending[key]) return;
     const token = {}; pending[key] = token;
     const days = this._crange === '7d' ? 7 : 1;
@@ -2310,18 +2517,71 @@ txt('ttBuild', ss(c.pms_build_entity));
 txt('ttPcs', ss(c.pcs_version_entity));
 txt('ttBms', ss(c.bms_version_entity));
 }
+_modeCancelAll(){
+ const all=this._modePending||(this._modePending={});
+ for(const [id,p] of Object.entries(all)){if(p.timer)clearTimeout(p.timer);delete all[id];}
+ const R=this.shadowRoot;if(R)R.querySelectorAll('.mode-seg').forEach(box=>{box.removeAttribute('aria-busy');box.querySelectorAll('.mode-pending,.mode-failed').forEach(b=>b.classList.remove('mode-pending','mode-failed'));});
+}
+_modeClear(boxId,p,message='',failed=false){
+ const all=this._modePending;if(!all||all[boxId]!==p)return;
+ if(p.timer)clearTimeout(p.timer);delete all[boxId];
+ const R=this.shadowRoot,box=R&&R.getElementById(boxId),status=R&&R.getElementById(boxId+'Status');
+ if(box){box.removeAttribute('aria-busy');const btn=[...box.querySelectorAll('button')].find(x=>x.dataset.v===p.target);if(btn){btn.classList.remove('mode-pending');if(failed){btn.classList.add('mode-failed');setTimeout(()=>btn.classList.remove('mode-failed'),800);}}}
+ if(status)status.textContent=message;
+}
 _pills(boxId, entId, opts, cur, labels) {
-const R = this.shadowRoot, box = R.getElementById(boxId); if (!box || !entId) return;
-const key = '_sg_' + boxId, sig = (opts || []).join(',') + '|' + cur;
-if (this[key] === sig) return;
-this[key] = sig;
-box.innerHTML = (opts || []).map(o => '<button data-v="' + escapeHTML(o) + '"' + (o === cur ? ' class="on"' : '') + '>' + escapeHTML(labels[o] || o) + '</button>').join('');
-box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-const onB = box.querySelector('button.on');
-if (boxId === 'bkp' && onB && onB !== b && !confirm('Backup-Modus auf „' + (labels[b.dataset.v] || b.dataset.v) + '“ stellen?')) return;
-box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-this._h.callService('select', 'select_option', { entity_id: entId, option: b.dataset.v });
-}));
+const R=this.shadowRoot,box=R&&R.getElementById(boxId);if(!box)return;
+const group=R.getElementById(boxId+'Group'),status=R.getElementById(boxId+'Status'),wrap=group?.parentElement;
+if(group)group.hidden=!entId;
+if(wrap)wrap.hidden=[...wrap.querySelectorAll('.cg')].every(g=>g.hidden);
+const key='_sg_'+boxId,options=[...new Set((Array.isArray(opts)?opts:[]).filter(o=>typeof o==='string'&&o))];
+const lang=resolveLang(this._c,this._h),notReady=!options.includes(cur),unavailable=lang==='en'?'Not available':'Nicht verfügbar',pendingLabel=lang==='en'?'Waiting for confirmation':'Warte auf Bestätigung',failedLabel=lang==='en'?'Mode was not confirmed.':'Modus wurde nicht bestätigt.';
+const all=this._modePending||(this._modePending={});
+let pending=all[boxId];
+if(pending){
+ if(pending.entityId!==entId||!options.includes(pending.target)&&options.length){this._modeClear(boxId,pending,'');pending=null;}
+ else if(cur===pending.target){this._modeClear(boxId,pending,lang==='en'?'Mode confirmed':'Modus bestätigt');pending=null;}
+ else if(!notReady&&cur!==pending.from){this._modeClear(boxId,pending,failedLabel,true);pending=null;}
+}
+const sig=JSON.stringify([entId||'',options,cur||'',lang]);
+const showPending=()=>{
+ const p=all[boxId];
+ if(p){box.setAttribute('aria-busy','true');if(status)status.textContent=pendingLabel;
+  box.querySelectorAll('button').forEach(b=>{const on=b.dataset.v===p.target;b.classList.toggle('mode-pending',on);if(on)b.classList.remove('mode-failed');});
+ }else{box.removeAttribute('aria-busy');box.querySelectorAll('.mode-pending').forEach(b=>b.classList.remove('mode-pending'));}
+};
+if(this[key]===sig){showPending();return;}this[key]=sig;
+const previousFocus=R.activeElement?.parentElement===box?R.activeElement.dataset?.v:null;
+if(!entId){box.replaceChildren();return;}
+if(!options.length||notReady){box.innerHTML='<span class="mode-empty">'+escapeHTML(unavailable)+'</span>';showPending();return;}
+box.innerHTML=options.map(o=>'<button type="button" role="radio" aria-checked="'+(o===cur)+'" data-v="'+escapeHTML(o)+'" tabindex="'+(o===cur?0:-1)+'"'+(o===cur?' class="on"':'')+'>'+escapeHTML(labels[o]||o)+'</button>').join('');
+const buttons=[...box.querySelectorAll('button')];
+showPending();
+if(previousFocus){const focused=buttons.find(b=>b.dataset.v===previousFocus);if(focused)try{focused.focus({preventScroll:true});}catch(e){}}
+const select=async b=>{
+ if(b.disabled||all[boxId]||b.getAttribute('aria-checked')==='true')return;
+ const actual=this._h?.states?.[entId]?.state;
+ if(!options.includes(actual)||actual===b.dataset.v)return;
+ if(boxId==='bkp'&&!confirm(lang==='en'?'Change backup mode to "'+(labels[b.dataset.v]||b.dataset.v)+'"?':'Backup-Modus auf „'+(labels[b.dataset.v]||b.dataset.v)+'“ stellen?'))return;
+ const p={entityId:entId,from:actual,target:b.dataset.v,timer:0};
+ all[boxId]=p;
+ p.timer=setTimeout(()=>this._modeClear(boxId,p,failedLabel,true),12000);
+ showPending();
+ // In particular, a successful service response does NOT confirm the state.
+ // Only the next HA state snapshot with the selected option can move .on.
+ try{await Promise.resolve(this._h.callService('select','select_option',{entity_id:entId,option:p.target}));}
+ catch(e){this._modeClear(boxId,p,lang==='en'?'Could not change mode.':'Modus konnte nicht geändert werden.',true);}
+};
+buttons.forEach((b,i)=>{
+ b.addEventListener('click',()=>select(b));
+ b.addEventListener('keydown',e=>{
+  // Arrows move focus, Enter/Space intentionally send the command.
+  const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(k))return;
+  e.preventDefault();e.stopPropagation();
+  const ix=k==='Home'?0:k==='End'?buttons.length-1:(i+(['ArrowRight','ArrowDown'].includes(k)?1:-1)+buttons.length)%buttons.length;
+  buttons.forEach((x,j)=>x.tabIndex=j===ix?0:-1);buttons[ix].focus();
+ });
+});
 }
 _escale(id) {
 const st = this._h && this._h.states && this._h.states[id];
@@ -2432,7 +2692,7 @@ const ids = [...new Set([...yPv, y.buy, y.sell, y.charge, y.discharge].filter(va
 if (!ids.length) return;
 try {
 const now = new Date(), Y0 = now.getFullYear(), cm = now.getMonth(), start = Number(y.start_year);
-const startYear = Number.isInteger(start) && start >= 2000 && start <= Y0 ? start : Y0 - 3;
+const startYear = statisticStartYear(y,now);
 const s = new Date(quick ? Y0 : startYear, 0, 1);
 const time = x => x == null || x === '' ? NaN : (typeof x === 'number' || /^\d+$/.test(x) ? Number(x) : Date.parse(x));
 const dkey = this._dayKey(now);
@@ -2541,7 +2801,7 @@ setTimeout(() => { if (!this._invalid) { this._read(); this._ui(); if ((this._se
 const yrs0 = [...new Set(MET.flatMap(m => Object.keys(out[m.k].yr).filter(z => out[m.k].yr[z].seen.some(Boolean)).map(Number)))].filter(z => z < Y).sort((a,b) => a-b);
 if (this._cy === undefined || yrs0.indexOf(this._cy) < 0) this._cy = yrs0.indexOf(Y - 1) >= 0 ? Y - 1 : (yrs0.length ? yrs0[yrs0.length - 1] : Y - 1);
 this._yui();
-} catch (e) { if (seq !== this._ySeq || this._c !== c) return; this._yl = 0; if (!this._Y) { const R = this.shadowRoot, ysE = R && R.getElementById('ys'), ybE = R && R.getElementById('yb'); if (ysE) ysE.innerHTML = '<div class="st" style="grid-column:1/-1"><div class="l">JAHRESVERGLEICH</div><div class="v" style="font-size:14px;font-weight:500;color:var(--secondary-text-color)">' + T('Daten konnten nicht geladen werden') + '</div></div>'; if (ybE) { ybE.removeAttribute('aria-busy'); ybE.innerHTML = ''; } const ylE = R && R.getElementById('yl'); if (ylE) ylE.textContent = T('Daten konnten nicht geladen werden'); const yaxE = R && R.getElementById('yax'); if (yaxE) yaxE.innerHTML = ''; const cypE = R && R.getElementById('cyp'); if (cypE) cypE.innerHTML = ''; } }
+} catch (e) { if (seq !== this._ySeq || this._c !== c) return; this._yl = 0; if (!this._Y) { const R = this.shadowRoot, ysE = R && R.getElementById('ys'), ybE = R && R.getElementById('yb'); if (ysE) ysE.innerHTML = this._yearPlaceholder(false); if (ybE) { ybE.removeAttribute('aria-busy'); ybE.innerHTML = ''; } const ylE = R && R.getElementById('yl'); if (ylE) ylE.textContent = T('Daten konnten nicht geladen werden'); const yaxE = R && R.getElementById('yax'); if (yaxE) yaxE.innerHTML = ''; const cypE = R && R.getElementById('cyp'); if (cypE) cypE.innerHTML = ''; } }
 this._yq = !!quick;
 this._yg = 0;
 }
@@ -2579,7 +2839,7 @@ _yui() {
  const yrEl = R.querySelector('.yr'); if (yrEl) { const cl = 'yr ' + k; if (yrEl.className !== cl) yrEl.className = cl; }
  if (this.dataset && this.dataset.tint !== k) this.dataset.tint = k;
  const ylEl = R.getElementById('yl');
- if (ylEl) { const ylTx = !prevHas ? T('noch keine Daten') : CY + ' ' + T('gegen') + ' ' + Y + (Z.first > 0 ? ' (' + T('Daten') + ' ' + CY + ' ' + T('Daten erst ab Monat') + ' ' + (Z.first + 1) + ')' : ''); if (ylEl.textContent !== ylTx) ylEl.textContent = ylTx; }
+ if (ylEl) { const ylTx=!prevHas?T('noch keine Daten'):CY+' '+T('gegen')+' '+Y;const note=prevHas&&Z.first>0?(LANG==='en'?'from month ':'ab Monat ')+(Z.first+1):'';setH(ylEl,escapeHTML(ylTx)+(note?'<small class="y-note">'+escapeHTML(note)+'</small>':'')); }
  const dl = q.ytdL > 0 ? (Q0.closed / q.ytdL - 1) * 100 : 0;
  const kw = v => Math.abs(v) >= 1000 ? f(v / 1000, 1) + '<small>MWh</small>' : f(v, 0) + '<small>kWh</small>';
  const dz = q.tot1 > 0 ? (q.exp / q.tot1 - 1) * 100 : 0;
@@ -2644,15 +2904,20 @@ _yui() {
  setH(R.getElementById('ylg'), '<span><b class="swp"></b>' + CY + ' \u00b7 ' + (prevHas ? f(tPrev, 0) + ' kWh' : '–') + '</span><span><b style="background:' + m.c + '"></b>' + Y + ' \u00b7 ' + (curHas ? f(tCur, 0) + ' kWh' : '–') + '</span><span class="yunit">' + T('Skala') + ' 0\u2013' + f(mx, 0) + ' kWh</span>');
  setH(R.getElementById('ybtb'), '<table><caption>' + T(m.n) + ', ' + T('Monatswerte in kWh') + '</caption><thead><tr><th>' + T('Monat') + '</th><th>' + CY + '</th><th>' + Y + '</th></tr></thead><tbody>' + trs + '</tbody></table>');
 }
+_yearPlaceholder(loading) {
+ const y=new Date().getFullYear(),cap=(title)=>'<div class="ycap">'+title+'</div>',v=loading?'<span class="sk" aria-hidden="true"></span>':'–';
+ const row=(label,compare)=>'<div class="kst year-placeholder"><div class="krow"><span class="l">'+label+'</span><span class="v">'+v+'</span></div>'+(compare?'<div class="cmp" aria-hidden="true"></div>':'')+'</div>';
+ return cap(y+' · laufend')+row(LANG==='en'?'THROUGH YESTERDAY':'BIS GESTERN',true)+row(T('ERWARTET'),true)+'<div class="ydiv"></div>'+cap((y-1)+' · vorjahr')+row(T('GLEICHER ZEITRAUM'),false)+row(T('GESAMTJAHR'),false);
+}
 _ySkeleton() {
  const R = this.shadowRoot; if (!R) return;
  const ysE = R.getElementById('ys');
- if (ysE) ysE.innerHTML = '<div class="ysk" aria-hidden="true"><div class="sk skcap"></div><div class="skrow"><span class="sk"></span><span class="sk"></span></div><div class="skrow"><span class="sk"></span><span class="sk"></span></div><div class="sk skcap"></div><div class="skrow"><span class="sk"></span><span class="sk"></span></div><div class="skrow"><span class="sk"></span><span class="sk"></span></div></div>';
+ if (ysE) ysE.innerHTML = this._yearPlaceholder(true);
  const ybE = R.getElementById('yb');
  if (ybE) { ybE.setAttribute('aria-busy', 'true'); ybE.innerHTML = '<div class="ysk" style="width:100%;padding:0" aria-hidden="true"><div class="skbars">' + Array.from({ length: 12 }, (_, i) => '<span class="sk" style="height:' + (18 + ((i * 37) % 58)) + '%"></span>').join('') + '</div></div>'; }
  const ylg = R.getElementById('ylg'); if (ylg) ylg.innerHTML = '';
  const yaxE = R.getElementById('yax'); if (yaxE) yaxE.innerHTML = '<span class="sk"></span><span class="sk"></span><span class="sk"></span>';
- const cyp = R.getElementById('cyp'); if (cyp) cyp.innerHTML = '<span class="sk" style="width:58px;height:36px;border-radius:999px;display:inline-block" aria-hidden="true"></span>';
+ const cyp = R.getElementById('cyp'); if (cyp) cyp.innerHTML = '<span class="sk" style="width:58px;height:34px;border-radius:999px;display:inline-block" aria-hidden="true"></span>';
  const yl = R.getElementById('yl'); if (yl) yl.textContent = T('Daten werden geladen \u2026');
 }
 _col(f, w) {
@@ -2995,37 +3260,37 @@ return (this._hc[id] || []).filter(p => p && typeof p.mean === 'number' && Numbe
 .map(p => [+new Date(p.start), p.mean]).filter(p => p[0] >= t0 && p[0] <= now).sort((a,b) => a[0]-b[0]);
 }
 
+_areaFinish(cvId) {
+ const A=this._areaA, run=A && A[cvId];
+ if (!run) return;
+ if (run.raf) cancelAnimationFrame(run.raf);
+ A[cvId]=null;
+ if (run.finish) run.finish();
+}
 _areaAnimate(cvId) {
- const R = this.shadowRoot; if (!R) return;
- const cv = R.getElementById(cvId); if (!cv) return;
- const box = cv.parentElement; if (!box) return;
- const S = box._plScene; if (!S) return;
- const A = this._areaA || (this._areaA = {});
- if (A[cvId] && A[cvId].raf) { try { cancelAnimationFrame(A[cvId].raf); } catch (e) {} }
- A[cvId] = null;
- const ctx = cv.getContext('2d');
- const draw = p => {
-  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
-  ctx.clearRect(0, 0, S.W, S.H);
-  ctx.drawImage(S.base, 0, 0, S.W, S.H);
-  const wp = S.w * p;
-  if (wp > 0.5) {
-   ctx.save(); ctx.beginPath(); ctx.rect(S.L, 0, wp, S.H); ctx.clip();
-   ctx.drawImage(S.data, 0, 0, S.W, S.H);
-   ctx.restore();
-  }
+ const R=this.shadowRoot,cv=R&&R.getElementById(cvId),box=cv&&cv.parentElement,S=box&&box._plScene;
+ if(!S)return;
+ this._areaFinish(cvId);
+ const A=this._areaA||(this._areaA={}),ctx=cv.getContext('2d');
+ const draw=p=>{
+  ctx.setTransform(S.dpr,0,0,S.dpr,0,0);
+  ctx.clearRect(0,0,S.W,S.H);ctx.drawImage(S.base,0,0,S.W,S.H);
+  if(p>=1){ctx.drawImage(S.data,0,0,S.W,S.H);return;}
+  const wp=S.w*p;
+  if(wp>.5){ctx.save();ctx.globalAlpha=Math.min(1,.25+p*1.55);ctx.beginPath();ctx.rect(Math.max(0,S.L-5),0,wp+5,S.H);ctx.clip();ctx.drawImage(S.data,0,0,S.W,S.H);ctx.restore();}
  };
- if (plSegReduce() || document.hidden) { draw(1); return; }
- const dur = 1200, t0 = performance.now();
- const ease = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
- const step = ts => {
-  const p = Math.min(1, Math.max(0, (ts - t0) / dur));
-  draw(ease(p));
-  if (p < 1) A[cvId] = { raf: requestAnimationFrame(step) };
-  else { A[cvId] = null; draw(1); }
+ if(plSegReduce()||document.hidden){draw(1);return;}
+ const dur=480,t0=performance.now();
+ const run={raf:0,finish:()=>draw(1)};
+ const step=ts=>{
+  if(A[cvId]!==run||!this.isConnected||box._plScene!==S)return;
+  const p=Math.min(1,Math.max(0,(ts-t0)/dur));
+  const eased=1-Math.pow(1-p,3);
+  draw(eased);
+  if(p<1)run.raf=requestAnimationFrame(step);
+  else {A[cvId]=null;draw(1);}
  };
- draw(0);
- A[cvId] = { raf: requestAnimationFrame(step) };
+ draw(0);A[cvId]=run;run.raf=requestAnimationFrame(step);
 }
 _area(cvId, data, title, names) {
  const R = this.shadowRoot, cv = R && R.getElementById(cvId); if (!cv) return;
@@ -3063,71 +3328,81 @@ _area(cvId, data, title, names) {
  const divc = (cs.getPropertyValue('--divider-color') || '').trim() || 'rgba(128,128,128,.28)';
  const loc = this._loc();
  const baseFs = parseFloat(getComputedStyle(document.documentElement).fontSize) || parseFloat(cs.fontSize) || 16;
- const fsp = Math.max(12, Math.round(baseFs * 0.8));
- const Rr = 8, L = Math.max(54, Math.round(fsp * 4.2)), Tp = Math.max(16, Math.round(fsp * 1.3)), B = Math.max(24, Math.round(fsp * 1.8));
- const w = W - L - Rr, h = H - Tp - B;
- const X = t => L + (t - tMin) / (tMax - tMin) * w;
- const Y = v => Tp + (mx - v) / (mx - mn) * h;
+ const fsp = Math.max(11, Math.round(baseFs * .74));
  const fmt = v => Math.abs(v) >= 1000 ? this._f(v / 1000, 1) + ' kW' : this._f(v, 0) + ' W';
  ctx.font = fsp + 'px ' + (cs.fontFamily || 'ui-sans-serif,system-ui,sans-serif');
- ctx.lineJoin = 'round'; ctx.lineCap = 'round';
- const yls = [{ v: mx, main: 1 }, { v: 0, dash: 1 }]; if (mn < -1) yls.push({ v: mn, main: 1 });
- let lastLy = -1e9;
- yls.forEach(q => {
-  const y = Y(q.v);
-  const ly = Math.max(Tp + fsp / 2, Math.min(H - B - fsp / 2, y));
-  if (Math.abs(ly - lastLy) < fsp + 2) return;
-  lastLy = ly;
-  ctx.strokeStyle = q.dash ? 'rgba(128,128,128,.55)' : divc;
-  ctx.lineWidth = 1; ctx.setLineDash(q.dash ? [4, 4] : []);
-  ctx.beginPath(); ctx.moveTo(L, Math.round(y) + .5); ctx.lineTo(W - Rr, Math.round(y) + .5); ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = secTxt; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-  ctx.fillText(fmt(q.v), L - 7, ly);
+ // Round the grid, not the measurements. Plot actual hourly values within a
+ // little breathing room, and use only gentle horizontal guides.
+ const span = Math.max(1,mx-mn);
+ const rawStep=span/3.4, pow=Math.pow(10,Math.floor(Math.log10(rawStep)));
+ const nice = [1,2,2.5,5,10].reduce((best,x)=>Math.abs(x*pow-rawStep)<Math.abs(best*pow-rawStep)?x:best,1)*pow;
+ const step=Math.max(1,nice);
+ if (mx > 0) mx += span*.045; if (mn < 0) mn -= span*.045;
+ const yls=[];
+ for(let v=Math.ceil(mn/step)*step;v<=mx+step*1e-8;v+=step)yls.push(Math.abs(v)<step*1e-8?0:v);
+ if (!yls.includes(0)) yls.push(0);
+ yls.sort((a,b)=>b-a);
+ const labelWidth = Math.max(...yls.map(v=>ctx.measureText(fmt(v)).width),24);
+ const Rr=6, L=Math.min(Math.round(W*.3),Math.ceil(labelWidth)+10), Tp=Math.max(10,Math.round(fsp*.85)), B=Math.max(23,Math.round(fsp*1.65));
+ const w=Math.max(1,W-L-Rr),h=Math.max(1,H-Tp-B);
+ const X=t=>L+(t-tMin)/(tMax-tMin)*w;
+ const Y=v=>Tp+(mx-v)/(mx-mn)*h;
+ ctx.lineJoin='round';ctx.lineCap='round';
+ let lastLy=-1e9;
+ yls.forEach(v=>{
+  const y=Y(v),ly=Math.max(Tp+fsp/2,Math.min(H-B-fsp/2,y));
+  if(Math.abs(ly-lastLy)<fsp+3)return;lastLy=ly;
+  ctx.save();ctx.globalAlpha=v===0?.85:.45;ctx.strokeStyle=divc;ctx.lineWidth=1;
+  ctx.setLineDash(v===0&&mn<0?[3,4]:[]);
+  ctx.beginPath();ctx.moveTo(L,Math.round(y)+.5);ctx.lineTo(W-Rr,Math.round(y)+.5);ctx.stroke();ctx.restore();
+  ctx.fillStyle=secTxt;ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(fmt(v), L-7,ly);
  });
- ctx.fillStyle = secTxt; ctx.textBaseline = 'top';
- const ticks = [];
- const stepT = 6 * 36e5;
- const td0 = new Date(tMin); td0.setMinutes(0, 0, 0); td0.setHours(Math.ceil((td0.getHours() - 0.001) / 6) * 6);
- let tt = td0.getTime();
- if (tt < tMin) tt += stepT;
- for (; tt < tMax - 25 * 6e4; tt += stepT) ticks.push([tt, ('0' + new Date(tt).getHours()).slice(-2) + ':00']);
- const nowLb = T('Jetzt'); ticks.push([tMax, nowLb]);
- let lastTx = -1e9;
- ticks.forEach(q => {
-  let x = X(q[0]), al = 'center';
-  if (q[1] === nowLb) { al = 'right'; x = W - Rr; }
-  else if (x < L + fsp) { al = 'left'; x = L; }
-  if (x < lastTx + (al === 'right' ? fsp * 3 : fsp * 2.5)) return;
-  if (al === 'center' && x > W - Rr - fsp * 2.8) return;
-  ctx.textAlign = al; ctx.fillText(q[1], x, H - B + 4);
-  lastTx = al === 'right' ? x : x + (al === 'left' ? fsp * 2 : fsp * 1.2);
+ ctx.fillStyle=secTxt;ctx.textBaseline='top';
+ // Consistent actual clock times, with enough room reserved for "Now".
+ const stepT=(w<210?12:6)*36e5,ticks=[];
+ const td0=new Date(tMin);td0.setMinutes(0,0,0);td0.setHours(Math.ceil(td0.getHours()/(w<210?12:6))*(w<210?12:6));
+ let tt=td0.getTime();if(tt<tMin)tt+=stepT;
+ for(;tt<tMax-25*6e4;tt+=stepT)ticks.push([tt,new Date(tt).toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'})]);
+ const nowLb=T('Jetzt', resolveLang(this._c,this._h)),nowWidth=ctx.measureText(nowLb).width;
+ let rightEdge=L-8;
+ ticks.forEach(q=>{
+  let x=X(q[0]),tw=ctx.measureText(q[1]).width,left=Math.max(L,x-tw/2);
+  if(left<rightEdge+6||left+tw>W-Rr-nowWidth-9)return;
+  ctx.textAlign='left';ctx.fillText(q[1],left,H-B+6);rightEdge=left+tw;
  });
+ ctx.textAlign='right';ctx.fillText(nowLb,W-Rr,H-B+6);
  ctx = dataCtx;
  data.forEach((s, si) => {
   const segments = [];
   for (const p of s.pts) { let last=segments[segments.length-1]; if (!last || p[0]-last[last.length-1][0] > 90 * 6e4) { last=[]; segments.push(last); } last.push(p); }
   const col = s.col.join(','), di = si % 3;
   segments.forEach(pts => {
-  const trace = () => {
-   ctx.beginPath();
-   pts.forEach((p, k) => {
-    const x = X(p[0]), y = Y(p[1]);
-    if (!k) ctx.moveTo(x, y);
-    else { const x1 = X(pts[k - 1][0]), y1 = Y(pts[k - 1][1]); ctx.quadraticCurveTo(x1, y1, (x1 + x) / 2, (y1 + y) / 2); }
-   });
-   const lp = pts[pts.length - 1]; ctx.lineTo(X(lp[0]), Y(lp[1]));
+  const xy=pts.map(p=>[X(p[0]),Y(p[1])]);
+  const slopes=xy.slice(1).map((p,i)=>(p[1]-xy[i][1])/Math.max(.001,p[0]-xy[i][0]));
+  const tangents=xy.map((p,i)=>i===0?(slopes[0]||0):i===xy.length-1?(slopes[i-1]||0):slopes[i-1]*slopes[i]>0?2*slopes[i-1]*slopes[i]/(slopes[i-1]+slopes[i]):0);
+  // Monotone cubic segments pass through actual samples and cannot overshoot.
+  // We intentionally keep hour-sized gaps rather than drawing fabricated data.
+  const trace=()=>{
+   ctx.beginPath();ctx.moveTo(xy[0][0],xy[0][1]);
+   for(let i=1;i<xy.length;i++){
+    const [x0,y0]=xy[i-1],[x1,y1]=xy[i],dx=(x1-x0)/3,lo=Math.min(y0,y1),hi=Math.max(y0,y1);
+    const bound=v=>Math.max(lo,Math.min(hi,v));
+    ctx.bezierCurveTo(x0+dx,bound(y0+tangents[i-1]*dx),x1-dx,bound(y1-tangents[i]*dx),x1,y1);
+   }
   };
-  trace();
-  const gr = ctx.createLinearGradient(0, Tp, 0, Tp + h);
-  gr.addColorStop(0, 'rgba(' + col + ',' + (di === 0 ? '.18' : '.09') + ')');
-  gr.addColorStop(.7, 'rgba(' + col + ',.04)');
-  gr.addColorStop(1, 'rgba(' + col + ',0)');
-  ctx.lineTo(X(pts[pts.length - 1][0]), Y(0)); ctx.lineTo(X(pts[0][0]), Y(0)); ctx.closePath();
-  ctx.fillStyle = gr; ctx.fill();
-  trace();
-  ctx.strokeStyle = 'rgba(' + col + ',.95)'; ctx.lineWidth = 2;
-  ctx.stroke();
+  if(pts.length>1){
+   trace();
+   const gr=ctx.createLinearGradient(0,Tp,0,Tp+h);
+   const zero=Math.max(0,Math.min(1,(Y(0)-Tp)/h));
+   const alpha=data.length===1?.18:(di===0?.10:.045);
+   if(zero>0)gr.addColorStop(0,'rgba('+col+','+alpha+')');
+   gr.addColorStop(zero,'rgba('+col+',.012)');
+   if(zero<1)gr.addColorStop(1,'rgba('+col+','+alpha+')');
+   ctx.lineTo(xy[xy.length-1][0],Y(0));ctx.lineTo(xy[0][0],Y(0));ctx.closePath();
+   ctx.fillStyle=gr;ctx.fill();
+   trace();
+   ctx.strokeStyle='rgba('+col+',.96)';ctx.lineWidth=1.9;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();
+  }
   const lp = pts[pts.length - 1];
   if (di === 0) { ctx.fillStyle = 'rgb(' + col + ')'; ctx.fillRect(X(lp[0]) - 2.8, Y(lp[1]) - 2.8, 5.6, 5.6); }
   else if (di === 1) { ctx.beginPath(); ctx.arc(X(lp[0]), Y(lp[1]), 2.8, 0, 6.2832); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); }
@@ -3196,6 +3471,7 @@ _areaSample(P, t) {
  return out;
 }
 _areaShow(cvId, t) {
+ this._areaFinish(cvId);
  const P = this._areaP && this._areaP[cvId]; if (!P) return;
  this._areaT = this._areaT || {}; this._areaT[cvId] = t;
  const px = P.X(t), rows = this._areaSample(P, t);
@@ -3252,7 +3528,7 @@ _areaKey(cvId, e) {
 _drawStrings() {
 const c = this._c; if (!c) return;
 const tk = this._tk || {}; const cols = [tk.s1 || [255, 183, 77], tk.s2 || [255, 167, 38], tk.s3 || [239, 108, 0]];
-const strs = c.pv_strings || []; if (!strs.length) { this._area('h24s', [{ col: (this._tk && this._tk.pvLine) || [255, 167, 38], pts: this._pvPts() }], 'Photovoltaik', ['Photovoltaik']); return; } this._area('h24s', strs.map((s, k) => ({ col: cols[k % 3], pts: this._ser(typeof s === 'string' ? s : s && s.entity) })), 'PV-Strings', strs.map((s, k) => (typeof s === 'string' ? ('String ' + (k + 1)) : (s.name || ('String ' + (k + 1))))));
+const strs = c.pv_strings || []; if (!strs.length) { this._area('h24s', [{ col: (this._tk && this._tk.pvLine) || [255, 167, 38], pts: this._pvPts() }], 'Photovoltaik', ['Photovoltaik']); return; } this._area('h24s', strs.map((s, k) => ({ col: cols[k % 3], pts: this._ser(typeof s === 'string' ? s : s && s.entity) })), 'PV-Strings', strs.map((s, k) => (typeof s === 'string' ? ('String ' + (k + 1)) : ((s && s.name) || ('String ' + (k + 1))))));
 }
 _drawGrid() {
  const c = this._c; if (!c) return;
@@ -3341,7 +3617,7 @@ this._mf = false; this._fl = null; clearTimeout(this._mt);
    Visual editor
    ------------------------------------------------------------------ */
 const clone = o => JSON.parse(JSON.stringify(o || {}));
-const isEmpty = v => v === '' || v === undefined || v === null || (typeof v === 'number' && isNaN(v));
+const isEmpty = v => (Array.isArray(v)&&v.length===0) || v === '' || v === undefined || v === null || (typeof v === 'number' && isNaN(v));
 const esc = escapeHTML;
 
 const ENT = { entity: {} };
@@ -3382,7 +3658,7 @@ const ALL_GROUPS = [
         { value: 'en', label: 'English' }
       ] } } },
       { k: 'show_periods', label: 'Zeitraum-Schalter anzeigen', sel: { boolean: {} } },
-      { k: 'show_energy_values', label: 'Energiewerte unter Euro-Beträgen anzeigen', sel: { boolean: {} } },
+      { k: 'show_energy_values', label: 'Energiewerte neben Euro-Beträgen anzeigen', sel: { boolean: {} } },
       { k: 'bg_spiral', label: 'Farbspirale im Hintergrund', sel: { boolean: {} } }
     ]
   },
@@ -3402,49 +3678,66 @@ const ALL_GROUPS = [
   },
   {
     id: 'price', title: 'Preise', fields: [
-      { k: 'price', label: 'Strompreis', sel: ENT },
-      { k: 'feed_in_price', label: 'Einspeisevergütung', sel: ENT }
+      { k: 'price', label: 'Strompreis (€/kWh)', sel: ENT, mixed: '€/kWh' },
+      { k: 'feed_in_price', label: 'Einspeisevergütung (€/kWh)', sel: ENT, mixed: '€/kWh' }
     ]
   },
   {
     id: 'day', title: 'Tageswerte (kWh) (optional)', obj: 'day', fields: [
-      { k: 'pv', label: 'PV-Erzeugung heute', sel: ENT_SENSOR },
-      { k: 'load', label: 'Verbrauch heute', sel: ENT_SENSOR },
-      { k: 'grid', label: 'Netzbezug heute', sel: ENT_SENSOR },
-      { k: 'feed', label: 'Einspeisung heute', sel: ENT_SENSOR },
-      { k: 'batt_discharge', label: 'Batterie-Entladung heute', sel: ENT_SENSOR }
+      { k: 'pv', label: 'PV-Erzeugung heute', sel: ENT_SENSOR, mixed: 'kWh', multi: true },
+      { k: 'load', label: 'Verbrauch heute', sel: ENT_SENSOR, mixed: 'kWh', multi: true },
+      { k: 'grid', label: 'Netzbezug heute', sel: ENT_SENSOR, mixed: 'kWh', multi: true },
+      { k: 'feed', label: 'Einspeisung heute', sel: ENT_SENSOR, mixed: 'kWh', multi: true },
+      { k: 'batt_charge', label: 'Batterie-Ladung heute', sel: ENT_SENSOR, mixed: 'kWh', multi: true },
+      { k: 'batt_discharge', label: 'Batterie-Entladung heute', sel: ENT_SENSOR, mixed: 'kWh', multi: true }
     ]
   },
   {
     id: 'month', title: 'Monatswerte (kWh) (optional)', obj: 'month', fields: [
-      { k: 'pv', label: 'PV-Erzeugung Monat', sel: ENT_SENSOR },
-      { k: 'load', label: 'Verbrauch Monat', sel: ENT_SENSOR },
-      { k: 'grid', label: 'Netzbezug Monat', sel: ENT_SENSOR },
-      { k: 'feed', label: 'Einspeisung Monat', sel: ENT_SENSOR },
-      { k: 'batt_charge', label: 'Batterie-Ladung Monat', sel: ENT_SENSOR },
-      { k: 'batt_discharge', label: 'Batterie-Entladung Monat', sel: ENT_SENSOR }
+      { k: 'pv', label: 'PV-Erzeugung Monat', sel: ENT_SENSOR, mixed: 'kWh', multi: true },
+      { k: 'load', label: 'Verbrauch Monat', sel: ENT_SENSOR, mixed: 'kWh', multi: true },
+      { k: 'grid', label: 'Netzbezug Monat', sel: ENT_SENSOR, mixed: 'kWh', multi: true },
+      { k: 'feed', label: 'Einspeisung Monat', sel: ENT_SENSOR, mixed: 'kWh', multi: true },
+      { k: 'batt_charge', label: 'Batterie-Ladung Monat', sel: ENT_SENSOR, mixed: 'kWh', multi: true },
+      { k: 'batt_discharge', label: 'Batterie-Entladung Monat', sel: ENT_SENSOR, mixed: 'kWh', multi: true }
     ]
   },
   {
     id: 'battery', title: 'Batterie & Modi (optional)', fields: [
       { k: 'battery_capacity', label: 'Batteriekapazität', sel: { number: { min: 0, max: 200, step: 0.1, mode: 'box', unit_of_measurement: 'kWh' } } },
       { k: 'battery_status', label: 'Batterie-Status', sel: ENT },
-      { k: 'charge_mode', label: 'Lademodus', sel: ENT },
-      { k: 'backup_mode', label: 'Backup-Modus', sel: ENT },
+      { k: 'charge_mode', label: 'Lademodus', sel: {entity:{domain:['select']}} },
+      { k: 'backup_mode', label: 'Backup-Modus', sel: {entity:{domain:['select']}} },
+      { k: 'battery_charge', label: 'Batterieladung heute (alternativer Zähler)', sel: ENT_SENSOR, mixed: 'kWh', multi: true },
+      { k: 'battery_discharge', label: 'Batterieentladung heute (alternativer Zähler)', sel: ENT_SENSOR, mixed: 'kWh', multi: true },
+      { k: 'backup_soc', label: 'Backup-Ladegrenze (%)', sel: ENT_SENSOR },
+      { k: 'safety_soc', label: 'Sicherheits-Ladegrenze (%)', sel: ENT_SENSOR },
       { k: 'winter_mode', label: 'Wintermodus', sel: ENT },
-      { k: 'winter_reserve', label: 'Winter-Reserve (0–1)', sel: { number: { min: 0, max: 1, step: 0.05, mode: 'box' } } }
+      { k: 'winter_reserve', label: 'Winter-Reserve (0–1; 0,2 = 20 %)', sel: { number: { min: 0, max: 1, step: 0.05, mode: 'box' } } }
     ]
   },
   {
     id: 'year', title: 'Jahresvergleich (Statistiken)', obj: 'year', fields: [
-      { k: 'pv', label: 'PV-Erzeugung – mehrere Statistik-IDs', list: true, addLabel: 'Statistik-ID', sel: ENT_SENSOR },
-      { k: 'buy', label: 'Netzbezug', sel: ENT_SENSOR },
-      { k: 'sell', label: 'Einspeisung', sel: ENT_SENSOR },
-      { k: 'charge', label: 'Batterieladung (kWh-Zähler)', sel: ENT_SENSOR },
-      { k: 'discharge', label: 'Batterieentladung (kWh-Zähler)', sel: ENT_SENSOR },
-      { k: 'start_year', label: 'Startjahr', sel: { number: { min: 2000, max: 2100, step: 1, mode: 'box' } } }
+      { k: 'pv', label: 'PV-Erzeugung – mehrere Statistik-IDs', list: true, addLabel: 'Statistik-ID', sel: {statistic:{}} },
+      { k: 'buy', label: 'Netzbezug', sel: {statistic:{}} },
+      { k: 'sell', label: 'Einspeisung', sel: {statistic:{}} },
+      { k: 'charge', label: 'Batterieladung (kWh-Zähler)', sel: {statistic:{}} },
+      { k: 'discharge', label: 'Batterieentladung (kWh-Zähler)', sel: {statistic:{}} },
+      { k: 'start_year', label: 'Startjahr (leer = vor 3 Jahren)', sel: { number: { min: 2000, max: new Date().getFullYear(), step: 1, mode: 'box' } } }
     ]
   },
+  { id: 'amounts', title: 'Eigene Kosten- und Vergütungssensoren', fields: [
+      { k: 'cost_saved_now', label: 'Ersparnis · Live', sel: ENT, mixed: '€/h' },
+      { k: 'feed_in_now', label: 'Vergütung · Live', sel: ENT, mixed: '€/h' },
+      { k: 'cost_saved_day', label: 'Ersparnis · Heute', sel: ENT, mixed: '€' },
+      { k: 'feed_in_day', label: 'Vergütung · Heute', sel: ENT, mixed: '€' },
+      { k: 'cost_saved_month', label: 'Ersparnis · Monat', sel: ENT, mixed: '€' },
+      { k: 'feed_in_month', label: 'Vergütung · Monat', sel: ENT, mixed: '€' },
+      { k: 'cost_saved_year', label: 'Ersparnis · Jahr', sel: ENT, mixed: '€' },
+      { k: 'feed_in_year', label: 'Vergütung · Jahr', sel: ENT, mixed: '€' },
+      { k: 'cost_saved_total', label: 'Ersparnis · Gesamt', sel: ENT, mixed: '€' },
+      { k: 'feed_in_total', label: 'Vergütung · Gesamt', sel: ENT, mixed: '€' },
+    ] },
   {
     id: 'scale', title: 'Referenzwerte für Skalen (optional)', fields: [
       { k: 'ref_day', label: 'Referenz Tag (kWh)', sel: { number: { min: 0, max: 1000, step: 1, mode: 'box' } } },
@@ -3454,17 +3747,17 @@ const ALL_GROUPS = [
   },
   {
     id: 'tech', title: 'Anlage (Kartentyp „Anlage“)', fields: [
-      { k: 'commissioned', label: 'Inbetriebnahme (JJJJ-MM-TT)', sel: { text: {} } },
+      { k: 'commissioned', label: 'Inbetriebnahme (JJJJ-MM-TT)', sel: { date: {} } },
       { k: 'cost', label: 'Anlagenkosten', sel: { number: { min: 0, max: 1000000, step: 100, mode: 'box', unit_of_measurement: '€' } } },
-      { k: 'pv_capacity_entity', label: 'PV-Leistung (kWp)', sel: ENT },
-      { k: 'battery_capacity_entity', label: 'Batteriekapazität (kWh)', sel: ENT },
-      { k: 'inverter_power_entity', label: 'Wechselrichter-Leistung', sel: ENT },
+      { k: 'pv_capacity_entity', label: 'Installierte PV-Leistung (W)', sel: ENT, mixed: 'W' },
+      { k: 'battery_capacity_entity', label: 'Batteriekapazität (Wh)', sel: ENT, mixed: 'Wh' },
+      { k: 'inverter_power_entity', label: 'Wechselrichter-Leistung (kW)', sel: ENT, mixed: 'kW' },
       { k: 'strings', label: 'Anzahl Strings', sel: { number: { min: 0, max: 32, step: 1, mode: 'box' } } },
-      { k: 'pv_total_entities', label: 'PV-Gesamterzeugung – Summe mehrerer Sensoren', list: true, addLabel: 'Sensor', sel: ENT_SENSOR },
+      { k: 'pv_total_entities', label: 'PV-Gesamterzeugung – Summe mehrerer Sensoren', list: true, addLabel: 'Sensor', sel: ENT_SENSOR, numericItems: true },
       { k: 'inverter_model_entity', label: 'Wechselrichter-Modell', sel: ENT },
       { k: 'inverter_serial_entity', label: 'Wechselrichter-Seriennr.', sel: ENT },
       { k: 'battery_type_entity', label: 'Batterietyp', sel: ENT },
-      { k: 'feed_limit_entity', label: 'Einspeisebegrenzung (%)', sel: ENT },
+      { k: 'feed_limit_entity', label: 'Einspeisebegrenzung (%)', sel: ENT, mixed: '%' },
       { k: 'pms_version_entity', label: 'PMS-Version', sel: ENT },
       { k: 'pms_build_entity', label: 'PMS-Build', sel: ENT },
       { k: 'pcs_version_entity', label: 'PCS-Version', sel: ENT },
@@ -3533,7 +3826,7 @@ const SECTION_FIELDS = {
     general: ['title', 'subtitle', 'locale', 'language', 'show_periods', 'show_energy_values', 'bg_spiral'],
     live: ['pv', 'load', 'grid_import', 'grid_export', 'grid', 'battery', 'battery_in', 'battery_out', 'soc', 'sun', 'max_power'],
     price: ['price', 'feed_in_price'],
-    day: ['pv', 'load', 'grid', 'feed', 'batt_discharge'],
+    day: ['pv', 'load', 'grid', 'feed', 'batt_charge', 'batt_discharge'],
     month: ['pv', 'load', 'grid', 'feed', 'batt_charge', 'batt_discharge'],
     battery: ['battery_capacity', 'winter_mode', 'winter_reserve'],
     year: ['pv', 'buy', 'sell', 'charge', 'discharge'],
@@ -3545,9 +3838,9 @@ const SECTION_FIELDS = {
     general: ['title', 'subtitle', 'locale', 'language'],
     live: ['pv', 'load', 'grid_import', 'grid_export', 'grid', 'battery', 'battery_in', 'battery_out', 'soc'],
     price: ['price', 'feed_in_price'],
-    day: ['pv', 'load', 'grid', 'feed', 'batt_discharge'],
-    battery: ['battery_capacity', 'battery_status', 'charge_mode', 'backup_mode'],
-    tech: { keys: ['pv_capacity_entity', 'battery_capacity_entity'], title: 'Anlagen-Kennzahlen' },
+    day: ['pv', 'grid', 'feed', 'batt_charge', 'batt_discharge'],
+    battery: ['battery_capacity', 'battery_status', 'charge_mode', 'backup_mode', 'battery_charge', 'battery_discharge', 'winter_mode', 'winter_reserve'],
+    tech: { keys: ['battery_capacity_entity'], title: 'Anlagen-Kennzahlen' },
     year: ['pv', 'buy', 'sell', 'charge', 'discharge'],
     strings: ['*']
   },
@@ -3558,7 +3851,8 @@ const SECTION_FIELDS = {
     strings: ['*'],
     day: ['*'],
     month: ['*'],
-    year: ['pv', 'buy', 'sell', 'charge', 'discharge', 'start_year']
+    year: ['pv', 'buy', 'sell', 'charge', 'discharge', 'start_year'],
+    amounts: ['*'], battery: ['battery_charge','battery_discharge']
   },
   year: {
     general: ['title', 'subtitle', 'locale', 'language'],
@@ -3567,7 +3861,7 @@ const SECTION_FIELDS = {
   tech: {
     general: ['title', 'subtitle', 'locale', 'language', 'show_energy_values'],
     price: ['price', 'feed_in_price'],
-    tech: ['*']
+    tech: ['*'], year: ['*'], amounts: ['cost_saved_total', 'feed_in_total']
   },
   cons: {
     general: ['title', 'subtitle', 'locale', 'language'],
@@ -3620,207 +3914,121 @@ function statusItems(c, section) {
 }
 
 
-const EDITOR_CSS = `:host{display:block;--pl-fs-xs:max(12px,.78rem);--pl-fs-sm:max(12.5px,.82rem);--ed-bad:var(--error-color, #b91c1c);--ed-ok:var(--success-color, #15803d);--ed-warn:var(--warning-color, #92400e);--ed-focus:var(--accent-color, var(--primary-color, #1d4ed8));--ed-accent:var(--accent-color, var(--primary-color, #c2410c));--ed-on-accent:var(--primary-background-color, #fff)}
-@media (prefers-color-scheme:dark){:host{--ed-bad:var(--error-color, #f87171);--ed-ok:var(--success-color, #66bb6a);--ed-warn:var(--warning-color, #fbbf24);--ed-focus:var(--accent-color, var(--primary-color, #93c5fd));--ed-accent:var(--accent-color, var(--primary-color, #ffa726));--ed-on-accent:var(--primary-background-color, #14151a)}}
-.del:focus-visible,.add:focus-visible,.rstbtn:focus-visible,.impbtn:focus-visible,.grp>summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ed-focus);outline-offset:2px}
-.wrap{display:flex;flex-direction:column;gap:2px}
-.hint{font-size:var(--pl-fs-sm,13px);line-height:1.5;color:var(--secondary-text-color);padding:2px 2px 8px}
-.grp{border:1px solid var(--divider-color);border-radius:12px;margin:6px 0;padding:2px 10px 10px}
-.grp>summary{cursor:pointer;font-size:max(11px,0.7812rem);font-weight:600;padding:9px 2px;list-style:none;display:flex;align-items:center;gap:6px}
-.grp>summary::-webkit-details-marker{display:none}
-.ghint{font-size:var(--pl-fs-xs,12.5px);line-height:1.45;color:var(--secondary-text-color);padding:0 2px 6px}
-.grp>summary::before{content:'▸';color:var(--secondary-text-color);font-size:max(11px,0.6875rem);display:inline-block;width:10px;transition:transform .15s}
-.grp[open]>summary::before{transform:rotate(90deg)}
-.row{display:flex;gap:4px;align-items:flex-start;border:1px solid var(--divider-color);border-radius:10px;padding:2px 4px;margin:6px 0}
-.row ha-form{flex:1;min-width:0}
-.del{all:unset;cursor:pointer;flex:0 0 auto;box-sizing:border-box;width:44px;height:44px;line-height:44px;text-align:center;border-radius:50%;color:var(--secondary-text-color);margin-top:0;font-size:max(11px,0.9375rem)}
-.del:hover{background:rgba(185,28,28,.10);color:var(--ed-bad)}
-.add{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;font-size:var(--pl-fs-sm,13px);color:var(--ed-accent);padding:0 4px;font-weight:600}
-.empty{font-size:var(--pl-fs-sm,13px);color:var(--secondary-text-color);padding:4px 2px}
-.imp{display:flex;flex-direction:column;gap:6px;padding:2px 2px 10px;border-bottom:1px solid var(--divider-color);margin-bottom:8px;text-align:center}
-.improw{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
-.rstbtn{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;font-size:var(--pl-fs-sm,13px);font-weight:600;color:var(--ed-bad);background:rgba(185,28,28,.08);border:1px solid currentColor;transition:background .18s}
-.rstbtn:hover{background:rgba(185,28,28,.18)}
-.impbtn{all:unset;cursor:pointer;align-self:center;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:0 15px;border-radius:999px;font-size:var(--pl-fs-sm,13px);font-weight:600;color:var(--ed-on-accent);background:var(--ed-accent);border:1px solid transparent;transition:filter .18s;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-.impbtn:hover{filter:brightness(1.09)}
-.impbtn[disabled]{opacity:.5;cursor:default}
-.impbtn ha-icon{--mdc-icon-size:16px}
-.st{display:flex;flex-wrap:wrap;gap:4px;padding:0 2px 10px;justify-content:center}
-.chip{font-size:var(--pl-fs-xs,12.5px);line-height:1.3;padding:3px 8px;border-radius:999px;border:1px solid var(--divider-color);color:var(--secondary-text-color);white-space:nowrap}
-.chip.ok{color:var(--ed-ok);border-color:currentColor;background:rgba(21,128,61,.08)}
-.chip.miss{color:var(--ed-bad);border-color:currentColor;background:rgba(185,28,28,.08)}
-.chip i{font-style:normal;opacity:.75}
-.impmsg{font-size:var(--pl-fs-xs,12.5px);line-height:1.45;color:var(--secondary-text-color);min-height:0}
-.impmsg.ok{color:var(--ed-ok)}
-.implist{margin-top:6px;display:flex;flex-direction:column;gap:2px;color:var(--secondary-text-color);text-align:left}
-.implist>div{display:flex;gap:8px;align-items:baseline;font-size:var(--pl-fs-xs,12.5px)}
-.implist span{flex:0 0 40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.implist code{flex:1;min-width:0;font-size:var(--pl-fs-xs,12.5px);font-family:var(--code-font-family,monospace);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
-.impnote{margin-top:6px;font-size:var(--pl-fs-xs,12.5px);line-height:1.45;color:var(--ed-warn)}
-`;
+const EDITOR_META = {
+ details: ['Details','Details','Zeigt Leistung, Verlauf und Batterie. Beginne mit den Leistungssensoren und ergänze bei Bedarf weitere Werte.','Shows power, history and battery. Start with power sensors, then add additional readings as needed.'],
+ money: ['Kostenbilanz','Cost balance','Verbinde Strompreise und Energiezähler. Eigene Euro-Sensoren können die berechneten Beträge ersetzen.','Connect electricity rates and energy meters. Custom currency sensors can override calculated amounts.'],
+ year: ['Jahresvergleich','Year comparison','Wähle langfristige Energiezähler in kWh. Die Karte vergleicht die verfügbaren Zeiträume.','Choose long-term energy meters in kWh. The card compares available periods.'],
+ tech: ['Anlage','Plant','Hinterlege Daten der Anlage, Jahreserträge und optional Kosten, Vergütung sowie Gerätedaten.','Enter plant specifications, generation and optionally costs, revenue and device information.'],
+ cons: ['Verbraucher','Consumers','Füge Leistungssensoren hinzu, um Verbrauch und Verlauf einzelner Geräte anzuzeigen.','Add power sensors to show consumption and history of individual devices.'],
+ ring: ['Übersicht','Overview','Wähle die Leistungssensoren für deine Anlage.','Select the power sensors for your system.']
+};
+const EDITOR_PANELS = {
+ live:['mdi:flash-outline','Messwerte','Power readings','PV-Gesamtsensor oder PV-Strings wählen. Hausverbrauch oder Netz kann bei vollständigen übrigen Messwerten berechnet werden. Vorzeichen-Sensoren haben Vorrang vor den getrennten Sensoren.','Choose total PV or PV strings. Household load or grid power can be calculated from the other complete readings. Signed sensors take precedence over separate sensors.'],
+ strings:['mdi:solar-power','PV-Strings','PV strings','Optional. Die Summe der String-Leistungen kann den PV-Gesamtsensor ersetzen.','Optional. The sum of string power can replace the total PV sensor.'],
+ price:['mdi:currency-eur','Tarife','Rates','Je Tarif entweder eine Entität oder einen festen €/kWh-Wert eingeben.','For each rate, choose an entity or enter a fixed €/kWh amount.'],
+ year:['mdi:chart-line','Langzeitstatistik','Long-term statistics','Längere Energie-Statistiken (kWh), keine momentane Leistung. PV-Zähler werden summiert. Externe IDs ohne Entität müssen kWh liefern.','Long-term energy statistics (kWh), not instant power. PV meters are summed. External IDs without an entity must report kWh.'],
+ day:['mdi:calendar-today','Tageszähler','Daily meters','Optional: eigene Tageszähler oder feste kWh-Werte haben Vorrang. Mehrere Sensoren können summiert werden. Sonst werden Langzeitstatistiken verwendet.','Optional dedicated daily meters or fixed kWh values take precedence. Multiple sensors can be summed. Otherwise use long-term statistics.'],
+ month:['mdi:calendar-month','Monatszähler','Monthly meters','Optional: eigene Monatszähler oder feste kWh-Werte als Alternative zu Langzeitstatistiken; auch mehrere Sensoren sind möglich.','Optional monthly meters or fixed kWh values instead of long-term statistics; multiple sensors are supported.'],
+ battery:['mdi:battery-outline','Batterie & Modi','Battery & modes','Optionale Batterie-Messwerte und Steuerentitäten. Die Winter-Reserve beeinflusst nur die geschätzte Ladezeit, wenn der Wintermodus den Zustand on meldet.','Optional battery readings and controls. Winter reserve only affects estimated charging time when the winter mode state is on.'],
+ tech:['mdi:solar-panel','Anlagen-Kennzahlen','Plant specifications','Speicherkapazität als Entität oder fester Wh-Wert; überschreibt den kWh-Wert unter Batterie.','Storage capacity as an entity or fixed Wh value; overrides the kWh value under Battery.'],
+ plant:['mdi:solar-panel','Anlagendaten','Plant specifications','Für die Amortisationsanzeige sind Inbetriebnahme und Investitionskosten hilfreich.','Commissioning date and investment cost help calculate payback.'],
+ meters:['mdi:chart-box-outline','Gesamterzeugung','Total generation','Wähle die kumulativen Erzeugungszähler oder einen festen Gesamtwert in kWh.','Choose cumulative generation meters or a fixed total in kWh.'],
+ hardware:['mdi:information-outline','Geräteinformationen','Device information','Optionale Modell-, Versions- und Seriennummern.','Optional model, version and serial number details.'],
+ devices:['mdi:power-plug-outline','Verbraucher','Consumers','Ein Leistungssensor pro Gerät (W oder kW). Name und Symbol sind optional. Die fünf stärksten aktiven Verbraucher werden nach Leistung sortiert.','One power sensor per device (W or kW). Name and icon are optional. The five largest active loads are sorted by power.'],
+ amounts:['mdi:calculator-variant-outline','Eigene Euro-Werte','Custom currency values','Optional: eigene Euro-Werte haben Vorrang vor der Berechnung. Für Verlaufsvergleiche sind aufgezeichnete Entitäten nötig, keine festen Werte. Live in €/h.','Optional custom currency values override calculations. History comparisons require recorded entities, not fixed values. Live in €/h.'],
+ appearance:['mdi:palette-outline','Darstellung','Appearance','Titel, Zahlenformat, Sprache und weitere Anzeigeoptionen.','Title, number format, language and additional display options.'],
+ advanced:['mdi:tune-variant','Erweiterte Einstellungen','Advanced settings','Optionen für bestehende und ältere Konfigurationen.','Options for existing and legacy configurations.'],
+ quick:['mdi:auto-fix','Schnelleinrichtung','Quick setup','Übernimm passende Entitäten aus dem Energie-Dashboard in leere Felder. Bereits gesetzte Werte bleiben erhalten.','Import matching entities from Energy dashboard into empty fields. Existing values are preserved.'],
+ scale:['mdi:chart-bell-curve','Referenzwerte','Reference values','Optional: Referenzwerte der Anzeige.','Optional display reference values.']
+};
+const EDITOR_ORDER={details:['live','strings','battery','price','year','day','month','tech'],money:['price','live','strings','year','day','month','battery','amounts'],year:['year'],tech:['plant','meters','price','amounts','year','hardware'],cons:['devices'],ring:['live','strings','battery','price','year','day','month','devices','scale']};
+const EDITOR_EN={
+ 'Strompreis (€/kWh)':'Electricity price (€/kWh)','Einspeisevergütung (€/kWh)':'Feed-in tariff (€/kWh)','Installierte PV-Leistung (W)':'Installed PV power (W)','Batteriekapazität (Wh)':'Battery capacity (Wh)','Wechselrichter-Leistung (kW)':'Inverter power (kW)','Batterieladung heute (alternativer Zähler)':'Battery charge today (alternate meter)','Batterieentladung heute (alternativer Zähler)':'Battery discharge today (alternate meter)','Backup-Ladegrenze (%)':'Backup charge limit (%)','Sicherheits-Ladegrenze (%)':'Safety charge limit (%)','Batterie-Ladung heute':'Battery charge today','Batterie-Entladung heute':'Battery discharge today','Batterie-Ladestand (%)':'Battery level (%)','PV-Erzeugung (Gesamtleistung)':'PV generation (total power)','PV-Erzeugung – mehrere Statistik-IDs':'PV generation – multiple statistics','PV-Gesamterzeugung – Summe mehrerer Sensoren':'PV total generation – sum of meters','Netzleistung (Vorzeichen, + = Bezug)':'Grid power (signed, + = import)','Batterieleistung (Vorzeichen, + = entladen)':'Battery power (signed, + = discharge)','Inbetriebnahme (JJJJ-MM-TT)':'Commissioned (YYYY-MM-DD)','Einspeisebegrenzung (%)':'Export limit (%)','Statistik-ID':'Statistic ID','Gerät':'Device','Entität':'Entity','PV-Erzeugung heute':'PV generation today','Verbrauch heute':'Consumption today','Einspeisung heute':'Export today','PV-Erzeugung Monat':'PV generation this month','Verbrauch Monat':'Consumption this month','Netzbezug Monat':'Grid import this month','Einspeisung Monat':'Export this month','Batterie-Ladung Monat':'Battery charge this month','Batterie-Entladung Monat':'Battery discharge this month','Automatisch (Home-Assistant-Sprache)':'Automatic (Home Assistant language)','Zahlenformat (Locale)':'Number format (locale)','Energiewerte neben Euro-Beträgen anzeigen':'Show energy values beside currency amounts','Anzahl Strings':'Number of strings','Wechselrichter-Seriennr.':'Inverter serial number','Lademodus':'Charge mode','Backup-Modus':'Backup mode','Netzbezug heute':'Grid import today','Batterie-Status':'Battery status','Netzbezug (W)':'Grid import (W)','Netzeinspeisung (W)':'Grid export (W)','Batterie laden (W)':'Battery charge (W)','Batterie entladen (W)':'Battery discharge (W)','Leistungssensor':'Power sensor','Startjahr':'Start year','Startjahr (leer = vor 3 Jahren)':'Start year (default: 3 years ago)','Winter-Reserve (0–1; 0,2 = 20 %)':'Winter reserve (0–1; 0.2 = 20%)','Titel':'Title','Untertitel':'Subtitle','Sprache':'Language','Kartentyp':'Card type','Name':'Name','Icon':'Icon','Details (Verlaufsgrafen)':'Details (history)','Kosten- und Einspeisebilanz':'Cost and feed-in balance','Jahresvergleich':'Year comparison','Anlage (technische Daten)':'Plant (specifications)','Verbraucher (Geräteliste + Grafik)':'Consumers (device list + chart)'
+};
+const EDITOR_CSS = `:host{display:block;color:var(--primary-text-color);font-family:inherit;--ed-accent:var(--primary-color,#35658c);--ed-border:var(--divider-color,rgba(127,127,127,.23));--ed-surface:var(--card-background-color,var(--ha-card-background,#fff));--ed-sub:var(--secondary-text-color,#777);--ed-ok:var(--success-color,#327c62);--ed-warn:var(--warning-color,#a87330);--ed-bad:var(--error-color,#b63d47)}*{box-sizing:border-box}.wrap{display:flex;flex-direction:column;gap:12px;min-width:0}.hero{padding:4px 2px 0}.eyebrow{font-size:11px;letter-spacing:.065em;color:var(--ed-sub);font-weight:600}.headline{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;margin:4px 0 2px}.headline h2{font-size:19px;font-weight:650;margin:0}.hint,.ghint{font-size:13px;line-height:1.45;color:var(--ed-sub);margin:0}.hint{padding:3px 0}.identity{padding:0 2px}.grp{min-width:0;border:1px solid var(--ed-border);border-radius:12px;background:var(--ed-surface);overflow:visible}.grp>summary{cursor:pointer;min-height:48px;display:grid;grid-template-columns:22px minmax(0,1fr) auto 18px;gap:8px;align-items:center;padding:11px 12px;list-style:none;font-size:14px;font-weight:600}.grp>summary::-webkit-details-marker{display:none}.grp>summary ha-icon{--mdc-icon-size:20px;color:var(--ed-sub)}.grp>summary:after{content:'';border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;width:7px;height:7px;transform:rotate(45deg);margin:0 4px 4px;color:var(--ed-sub)}.grp[open]>summary:after{transform:rotate(225deg);margin-top:5px}.grp>summary .count{font-size:12px;font-weight:500;white-space:nowrap;color:var(--ed-sub)}.grp>summary .count.set{color:var(--ed-ok)}.body{padding:4px 12px 12px;display:grid;gap:12px;min-width:0}.body .ghint{padding:0 0 3px}.fieldblock{display:grid;gap:8px;min-width:0}ha-form{display:block;min-width:0;max-width:100%}.subhead{color:var(--ed-sub);font-size:12px;font-weight:600;margin:3px 0 0}.list{display:grid;gap:8px;min-width:0}.row{display:grid;gap:8px;border:1px solid var(--ed-border);border-radius:10px;padding:8px;min-width:0}.rowhead{display:flex;gap:4px;align-items:center;justify-content:space-between;min-width:0}.rowname{font-size:13px;font-weight:600;min-width:0;overflow-wrap:anywhere;flex:1}.rowtools{display:flex;gap:2px;flex:none}.rowtools button{width:36px;height:40px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--ed-sub)}.rowtools ha-icon{--mdc-icon-size:18px}.rowtools button:disabled{opacity:.3}.rowtools .del:hover{color:var(--ed-bad)}button,select,input{font:inherit}button{cursor:pointer;border:1px solid var(--ed-border);border-radius:8px;background:transparent;color:var(--primary-text-color);padding:10px;min-height:40px;line-height:1.3}button:disabled{cursor:default;opacity:.5}.impbtn,.add{font-weight:600;color:var(--ed-accent);display:flex;gap:6px;align-items:center;justify-content:center;text-align:center}.impbtn{width:100%;border-color:var(--ed-accent)}.add{border-style:dashed;width:100%}.strong{color:var(--ed-bad)}.impmsg{font-size:12px;color:var(--ed-sub);line-height:1.45;overflow-wrap:anywhere}.impmsg.ok{color:var(--ed-ok)}.implist{display:grid;gap:5px;margin:6px 0}.implist>div{display:grid;gap:2px}.implist span{font-weight:600}.implist code{white-space:normal;overflow-wrap:anywhere;color:var(--ed-sub)}.impnote{color:var(--ed-warn);margin-top:6px}.mixed{display:grid;gap:6px;min-width:0}.mixLabel{font-size:13px;font-weight:600}.switcher{display:flex;border:1px solid var(--ed-border);border-radius:8px;overflow:hidden}.switcher button{flex:1;border:0;border-radius:0;color:var(--ed-sub);min-width:0}.switcher button[aria-pressed=true]{color:var(--ed-accent);background:color-mix(in srgb,var(--ed-accent) 10%,transparent);font-weight:650}.fallback{display:grid;gap:8px}.fallback label{display:grid;gap:4px;font-size:12px;color:var(--ed-sub)}.fallback input:not([type=checkbox]),.fallback select{width:100%;min-width:0;border:1px solid var(--ed-border);border-radius:8px;padding:10px;background:var(--ed-surface);color:var(--primary-text-color);min-height:40px}.fallback input[type=checkbox]{justify-self:start}.notice{font-size:12px;color:var(--ed-sub);line-height:1.4}.reset{font-size:12px;margin:2px 0;align-self:start}.empty{font-size:13px;color:var(--ed-sub);padding:5px}.grp>summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ed-accent);outline-offset:2px}@media(max-width:350px){.grp>summary{padding:10px;gap:6px}.body{padding:4px 10px 10px}.rowtools button{width:32px}.rowname{font-size:12px}}`;
 
 class PowerLoopCardEditor extends HTMLElement {
   constructor() {
-    super();
-    this._config = {};
-    this._hass = null;
-    this._imp = '';
-    this._impOk = false;
-    this._open = {};
-    this.attachShadow({ mode: 'open' });
+    super(); this._config = {}; this._hass = null; this._imp = ''; this._impOk = false; this._open = {}; this._mix = {}; this._native = false; this._ready = false; this.attachShadow({ mode: 'open' });
   }
-
+  _l(de,en){ return this.__lang==='en'?en:de; }
+  _label(t){if(this.__lang!=='en') return t; if(EDITOR_EN[t])return EDITOR_EN[t]; if(t.startsWith('Ersparnis · ')||t.startsWith('Vergütung · '))return t.replace('Ersparnis','Savings').replace('Vergütung','Revenue').replace('Heute','Today').replace('Monat','Month').replace('Jahr','Year').replace('Gesamt','Total'); return T(t,this.__lang); }
   set hass(h) {
-    this._hass = h;
-    const l = resolveLang(this._config, h);
-    if (l !== LANG) { LANG = l; this.__lang = l; this._build(); return; }
-    if (!this._built) this._build();
-    else this.shadowRoot.querySelectorAll('ha-form').forEach(f => { f.hass = h; });
+    this._hass=h; const lang=resolveLang(this._config,h); const first=!this._seenHass; this._seenHass=!!h;
+    if(this._ready && (!this._built||first||lang!==this.__lang||(!this._native&&!!customElements.get('ha-form')))) {this.__lang=lang;this._build();}
+    else this.shadowRoot.querySelectorAll('ha-form').forEach(f=>{f.hass=h;});
   }
-
   setConfig(c) {
-    this._config = clone(c);
-    if (!this._config.section && this._config.type) {
-      const byType = TYPE_SECTION[String(this._config.type)];
-      if (byType) this._config.section = byType;
-    }
-    LANG = resolveLang(this._config, this._hass);
-    this.__lang = LANG;
+    const next=clone(c);const same=JSON.stringify(next)===JSON.stringify(this._config);if(same&&this._ready)return;
+    const old=this._section(); this._config=next; this._ready=true;this.__lang=resolveLang(next,this._hass);
+    if(old!==this._section()){this._open={};this._mix={};this._imp='';}
     this._build();
   }
-
-  _emit() {
-    this.dispatchEvent(new CustomEvent('config-changed', { detail: { config: clone(this._config) }, bubbles: true, composed: true }));
-  }
-
-  _form(schema, data, onChange) {
-    const f = document.createElement('ha-form');
-    f.hass = this._hass;
-    f.schema = schema.map(s => (s.selector ? Object.assign({}, s, { selector: trSchema(s.selector) }) : s));
-    f.data = data;
-    f.computeLabel = s => T(s.label || s.name);
-    f.addEventListener('value-changed', ev => {
-      ev.stopPropagation();
-      onChange(ev.detail.value);
-    });
-    return f;
-  }
-
-  _src(obj) { return obj ? (this._config[obj] || {}) : this._config; }
-
-  _valueOf(g) {
-    const src = this._src(g.obj);
-    const out = {};
-    g.fields.forEach(f => {
-      const v = src[f.k];
-      out[f.k] = v === undefined && DEFAULTS[f.k] !== undefined ? DEFAULTS[f.k] : v;
-    });
-    return out;
-  }
-
-  _apply(g, v) {
-    const secBefore = this._section();
-    const c = clone(this._config);
-    const put = (o, k, val) => { if (isEmpty(val)) delete o[k]; else o[k] = val; };
-    if (!g.obj) { g.fields.forEach(f => put(c, f.k, v[f.k])); }
-    else {
-      const o = Object.assign({}, c[g.obj] || {});
-      g.fields.forEach(f => put(o, f.k, v[f.k]));
-      if (Object.keys(o).length) c[g.obj] = o; else delete c[g.obj];
+  _emit() { this._updateCounts(); this.dispatchEvent(new CustomEvent('config-changed',{detail:{config:clone(this._config)},bubbles:true,composed:true})); }
+  _form(schema,data,onChange) {
+    let last=Object.assign({},data);
+    const change=v=>{if(!v||typeof v!=='object')return; const diff={};for(const field of schema){const k=field.name;const cur=v[k];if(JSON.stringify(cur)!==JSON.stringify(last[k]))diff[k]=cur;}last=Object.assign({},v);if(Object.keys(diff).length)onChange(diff);};
+    if(customElements.get('ha-form')){
+      const f=document.createElement('ha-form');f.hass=this._hass;
+      f.schema=schema.map(s=>s.selector?Object.assign({},s,{selector:s.selector.select?{...s.selector,select:{...s.selector.select,options:s.selector.select.options.map(o=>({...o,label:this._label(o.label)}))}}:s.selector}):s);
+      f.data=data;f.computeLabel=s=>this._label(s.label||s.name);f.addEventListener('value-changed',ev=>{ev.stopPropagation();change(ev.detail?.value);});return f;
     }
-    this._config = c;
-    this._emit();
-    if (this._section() !== secBefore) this._build();
+    const box=document.createElement('div');box.className='fallback';let dl=this.shadowRoot.getElementById('pl-entity-list');if(!dl&&schema.some(f=>f.selector?.entity)){dl=document.createElement('datalist');dl.id='pl-entity-list';for(const eid of Object.keys(this._hass?.states||{})){const o=document.createElement('option');o.value=eid;o.label=this._hass.states[eid].attributes?.friendly_name||eid;dl.append(o);}this.shadowRoot.append(dl);}
+    schema.forEach(field=>{const k=field.name,sel=field.selector||{},label=document.createElement('label');label.textContent=this._label(field.label||k);let el;
+      if(sel.select){el=document.createElement('select');sel.select.options.forEach(o=>{const opt=document.createElement('option');opt.value=o.value;opt.textContent=this._label(o.label);el.append(opt);});el.value=data[k]??'';}else{el=document.createElement('input');el.type=sel.boolean?'checkbox':sel.number?'number':sel.date?'date':'text';if(sel.boolean)el.checked=!!data[k];else el.value=data[k]??'';if(sel.entity&&dl&&!sel.entity.multiple)el.setAttribute('list',dl.id);if(sel.entity?.multiple){el.value=Array.isArray(data[k])?data[k].join(', '):data[k]??'';el.placeholder=this._l('Entitäten, durch Komma getrennt','Entity IDs, comma-separated');};if(sel.number){for(const x of ['min','max','step'])if(sel.number[x]!==undefined)el[x]=sel.number[x];}}
+      el.addEventListener('change',()=>{if(!el.checkValidity())return;const val=sel.boolean?el.checked:sel.number?(el.value===''?undefined:Number(el.value)):sel.entity?.multiple?(el.value.split(',').map(x=>x.trim()).filter(Boolean)):el.value;change({...last,[k]:val});});label.append(el);box.append(label);
+    });return box;
   }
-
-  _arr(g, key) {
-    return (this._src(g.obj)[key] || []).slice();
+  _src(obj) { return obj ? (this._config[obj] && typeof this._config[obj]==='object' ? this._config[obj]:{}) : this._config; }
+  _valueOf(g) {const src=this._src(g.obj),out={};g.fields.forEach(f=>{const v=src[f.k];out[f.k]=v===undefined&&f.k==='section'?this._section():v===undefined&&DEFAULTS[f.k]!==undefined?DEFAULTS[f.k]:v;});return out;}
+  _apply(g,v) {
+    const secBefore=this._section(),langBefore=this.__lang,c=clone(this._config);const target=g.obj?{...this._src(g.obj)}:c;
+    for(const f of g.fields){if(!Object.prototype.hasOwnProperty.call(v,f.k))continue;const val=v[f.k];if(isEmpty(val))delete target[f.k];else target[f.k]=val;}
+    if(g.obj){if(Object.keys(target).length)c[g.obj]=target;else delete c[g.obj];}
+    if(JSON.stringify(c)===JSON.stringify(this._config))return;this._config=c;this.__lang=resolveLang(c,this._hass);this._emit();if(this._section()!==secBefore||this.__lang!==langBefore)this._build();
   }
-
-  _setArr(g, key, list) {
-    const c = clone(this._config);
-    if (g.obj) {
-      const o = Object.assign({}, c[g.obj] || {});
-      if (list.length) o[key] = list; else delete o[key];
-      if (Object.keys(o).length) c[g.obj] = o; else delete c[g.obj];
-    } else if (list.length) c[key] = list; else delete c[key];
-    this._config = c;
-    this._emit();
+  _arr(g,key){const x=this._src(g.obj)[key];return Array.isArray(x)?x.slice():isEmpty(x)?[]:[x];}
+  _setArr(g,key,list){ const c=clone(this._config),o=g.obj?{...this._src(g.obj)}:c;if(list.length)o[key]=list;else delete o[key];if(g.obj){if(Object.keys(o).length)c[g.obj]=o;else delete c[g.obj];}this._config=c;this._emit(); }
+  _rowButton(icon,label,disabled,fn){const b=document.createElement('button');b.type='button';b.disabled=disabled;b.title=label;b.setAttribute('aria-label',label);const i=document.createElement('ha-icon');i.setAttribute('icon',icon);i.setAttribute('aria-hidden','true');b.append(i);b.addEventListener('click',fn);return b;}
+  _list(g,key,itemFields,addLabel){
+    const box=document.createElement('div');box.className='list';const arr=this._arr(g,key),schema=itemFields.map(f=>({name:f.k,label:f.label,selector:f.sel})),single=itemFields.length===1;
+    if(!arr.length){const e=document.createElement('div');e.className='empty';e.textContent=this._l('Noch keine Einträge.','No entries yet.');box.append(e);}
+    arr.forEach((item,i)=>{const row=document.createElement('div');row.className='row';row.dataset.listKey=key;row.dataset.index=i;const head=document.createElement('div');head.className='rowhead';const name=document.createElement('span');name.className='rowname';name.textContent=(item&&typeof item==='object'?(item.name||item.entity):item)||this._label(addLabel||'Eintrag')+' '+(i+1);head.append(name);const tools=document.createElement('div');tools.className='rowtools';
+      const move=delta=>{const list=this._arr(g,key);const j=i+delta;if(j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];this._setArr(g,key,list);this._build();this.shadowRoot.querySelector(`[data-list-key="${key}"][data-index="${j}"] .rowtools button:not(:disabled)`)?.focus();};
+      tools.append(this._rowButton('mdi:chevron-up',this._l('Nach oben','Move up'),i===0,()=>move(-1)),this._rowButton('mdi:chevron-down',this._l('Nach unten','Move down'),i===arr.length-1,()=>move(1)));const del=this._rowButton('mdi:close',this._l('Entfernen','Remove'),false,()=>{const list=this._arr(g,key);list.splice(i,1);this._setArr(g,key,list);this._build();this.shadowRoot.querySelector(`[data-add-key="${key}"]`)?.focus();});del.classList.add('del');tools.append(del);head.append(tools);row.append(head);
+      const isStr=typeof item!=='object'||item===null;const data=isStr?{[single?itemFields[0].k:'entity']:item}:{...item};
+      const apply=v=>{const list=this._arr(g,key),previous=list[i];if(single){const k=itemFields[0].k;if(!Object.prototype.hasOwnProperty.call(v,k))return;const value=isEmpty(v[k])?'':v[k];list[i]=previous&&typeof previous==='object'?{...previous,[k]:value}:value;name.textContent=String(value===0?0:value||this._label(addLabel||'Eintrag')+' '+(i+1));}else{const entry=previous&&typeof previous==='object'?{...previous}:{entity:previous||''};itemFields.forEach(f=>{if(!Object.prototype.hasOwnProperty.call(v,f.k))return;if(isEmpty(v[f.k]))delete entry[f.k];else entry[f.k]=v[f.k];});list[i]=entry;name.textContent=entry.name||entry.entity||this._label(addLabel||'Eintrag')+' '+(i+1);}this._setArr(g,key,list);};
+      if(single&&itemFields[0].numericItems){const key0=itemFields[0].k,sw=document.createElement('div'),fields=document.createElement('div');sw.className='switcher';let numeric=typeof data[key0]==='number'||(typeof data[key0]==='string'&&data[key0].trim()!==''&&Number.isFinite(Number(data[key0])));let mode=numeric?'number':'entity';const render=()=>{sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));const raw=this._arr(g,key)[i],current=typeof raw==='object'&&raw?raw[key0]:raw,asNumber=typeof current==='number'||(typeof current==='string'&&current.trim()!==''&&Number.isFinite(Number(current)));const selector=mode==='number'?{number:{mode:'box',step:'any',min:0,max:1000000000,unit_of_measurement:'kWh'}}:itemFields[0].sel;fields.replaceChildren(this._form([{name:key0,label:mode==='number'?this._l('Fester Wert','Fixed value'):itemFields[0].label,selector}],{[key0]:mode==='number'?(asNumber?Number(current):undefined):asNumber?undefined:current},apply));};for(const [m,title] of [['entity',this._l('Entität','Entity')],['number',this._l('Fester Wert','Fixed value')]]){const b=document.createElement('button');b.type='button';b.textContent=title;b.dataset.mode=m;b.addEventListener('click',()=>{mode=m;render();});sw.append(b);}row.append(sw,fields);render();}else row.append(this._form(schema,data,apply));box.append(row);
+    });const add=document.createElement('button');add.type='button';add.className='add';add.dataset.addKey=key;add.textContent=this._l('+ '+(addLabel||'Eintrag')+' hinzufügen','+ Add '+this._label(addLabel||'entry'));add.addEventListener('click',()=>{const list=this._arr(g,key);list.push(single?'':{});this._setArr(g,key,list);this._build();this.shadowRoot.querySelector(`[data-list-key="${key}"][data-index="${list.length-1}"]`)?.scrollIntoView?.({block:'nearest'});});box.append(add);return box;
   }
-
-  _list(g, key, itemFields, addLabel) {
-    const box = document.createElement('div');
-    const arr = this._arr(g, key);
-    const schema = itemFields.map(f => ({ name: f.k, label: f.label, selector: f.sel }));
-    const single = itemFields.length === 1;
-
-    if (!arr.length) {
-      const e = document.createElement('div');
-      e.className = 'empty';
-      e.textContent = 'Noch keine Einträge.';
-      box.appendChild(e);
-    }
-
-    arr.forEach((item, i) => {
-      const row = document.createElement('div');
-      row.className = 'row';
-      const isStr = typeof item !== 'object' || item === null;
-      const data = isStr ? { [itemFields[0].k]: item } : Object.assign({}, item);
-      row.appendChild(this._form(schema, data, v => {
-        const list = this._arr(g, key);
-        if (single) list[i] = v[itemFields[0].k] || '';
-        else {
-          const clean = Object.assign({}, v);
-          Object.keys(clean).forEach(k => { if (isEmpty(clean[k])) delete clean[k]; });
-          list[i] = clean;
-        }
-        this._setArr(g, key, list);
-      }));
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'del';
-      del.textContent = '\u2715';
-      del.title = L('Entfernen', 'Remove');
-      del.setAttribute('aria-label', L('Entfernen', 'Remove'));
-      del.addEventListener('click', () => {
-        const list = this._arr(g, key);
-        list.splice(i, 1);
-        this._setArr(g, key, list);
-        this._build();
-      });
-      row.appendChild(del);
-      box.appendChild(row);
-    });
-
-    const add = document.createElement('button');
-    add.type = 'button';
-    add.className = 'add';
-    add.textContent = L('+ ' + (addLabel || 'Eintrag') + ' hinzufügen', 'Add ' + T(addLabel || 'entry'));
-    add.addEventListener('click', () => {
-      const list = this._arr(g, key);
-      list.push(single ? '' : {});
-      this._setArr(g, key, list);
-      this._build();
-    });
-    box.appendChild(add);
-    return box;
+  _mixed(g,f){
+    const wrap=document.createElement('div');wrap.className='mixed';const key=(g.obj||'')+'.'+f.k;const label=document.createElement('span');label.className='mixLabel';label.textContent=this._label(f.label);wrap.append(label);const sw=document.createElement('div');sw.className='switcher';const current=this._src(g.obj)[f.k];const isNumber=v=>typeof v==='number'||(typeof v==='string'&&v.trim()!==''&&Number.isFinite(Number(v)));const type=v=>Array.isArray(v)?'multiple':isNumber(v)?'number':'entity';let mode=this._mix[key]||type(current);const content=document.createElement('div');const hint=document.createElement('div');hint.className='notice';
+    const modes=[['entity',this._l('Entität','Entity')],...(f.multi?[['multiple',this._l('Summe','Sum')]]:[]),['number',this._l('Fester Wert','Fixed value')]];if(!modes.some(([m])=>m===mode))mode='entity';
+    const redraw=()=>{sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));const raw=this._src(g.obj)[f.k],rawMode=type(raw),nsel={number:{mode:'box',step:'any',min:-1000000000,max:1000000000,unit_of_measurement:f.mixed}},selector=mode==='number'?nsel:mode==='multiple'?{entity:{...(f.sel.entity||{}),multiple:true}}:f.sel;const compat=mode===rawMode;const data=compat?(mode==='number'?Number(raw):raw):undefined;if(mode==='multiple'&&compat&&Array.isArray(raw)&&raw.some(v=>typeof v!=='string'||isNumber(v))){content.replaceChildren(this._list(g,f.k,[{k:'entity',label:'Entität',sel:f.sel,numericItems:true}],'Sensor'));hint.textContent=this._l('Gemischte Liste aus Sensoren und kWh-Werten.','Mixed list of sensors and kWh amounts.');return;}hint.textContent=!isEmpty(raw)&&!compat?this._l('Bisheriger Wert bleibt bis zur Eingabe erhalten.','Previous value stays until you enter a replacement.'):mode==='multiple'?this._l('Die Werte dieser Sensoren werden addiert, sofern alle verfügbar sind.','These sensors are summed when all values are available.'):'';content.replaceChildren(this._form([{name:f.k,label:mode==='number'?this._l('Fester Wert','Fixed value'):mode==='multiple'?this._l('Entitäten','Entities'):this._l('Entität','Entity'),selector}],{[f.k]:data},v=>{this._apply({...g,fields:[f]},v);hint.textContent=mode==='multiple'?this._l('Alle Werte müssen verfügbar sein.','All values must be available.'):'';}));};
+    for(const [m,title] of modes){const b=document.createElement('button');b.type='button';b.dataset.mode=m;b.textContent=title;b.addEventListener('click',()=>{mode=m;this._mix[key]=m;redraw();});sw.append(b);}wrap.append(sw,content,hint);redraw();return wrap;
   }
+  _fields(g,body){if(g.id==='live'){const sets=[['PV & Hausverbrauch','Solar & household',['pv','load']],['Netz','Grid',['grid','grid_import','grid_export']],['Batterie','Battery',['battery','battery_in','battery_out','soc']],['Weitere Optionen','Other options',['max_power']]];for(const [de,en,keys] of sets){const fields=g.fields.filter(f=>keys.includes(f.k));if(!fields.length)continue;const sub=document.createElement('div');sub.className='subhead';sub.textContent=this._l(de,en);body.append(sub);this._fields({...g,id:'live-sub',fields},body);}return;}if(g.list){body.append(this._list(g,g.list,g.fields,g.itemLabel));return;}let run=[];const flush=()=>{if(!run.length)return;const fields=run;body.append(this._form(fields.map(f=>({name:f.k,label:f.label,selector:f.sel})),this._valueOf({...g,fields}),v=>this._apply({...g,fields},v)));run=[];};const fields=g.id==='year'?[...g.fields.filter(x=>x.list),...g.fields.filter(x=>!x.list)]:g.fields;
+    for(const f of fields){if(f.list){flush();const h=document.createElement('div');h.className='subhead';h.textContent=this._label(f.label);body.append(h,this._list(g,f.k,[{k:'entity',label:f.sel.statistic?'Statistik-ID':'Entität',sel:f.sel,numericItems:f.numericItems}],f.addLabel));}else if(f.mixed){flush();body.append(this._mixed(g,f));}else run.push(f);}flush();}
 
   async _importEnergy() {
-    if (!this._hass) return;
+    if (!this._hass || this._importing) return;
+    this._importing=true;
     this._impRan = true;
     const btn = this.shadowRoot.getElementById('pl-imp');
-    if (btn) btn.disabled = true;
+    if (btn) {btn.disabled = true;btn.setAttribute('aria-busy','true');}
+    const initialSection=this._section();
     let prefs;
     try {
       prefs = await this._hass.callWS({ type: 'energy/get_prefs' });
     } catch (e) {
+      this._importing=false; LANG=this.__lang;
       this._imp = L('Das Energie-Dashboard ist nicht eingerichtet – es wurde nichts übernommen.', 'The Energy dashboard is not set up – nothing was imported.');
       this._impOk = false;
       this._build();
       return;
     }
 
+    this._importing=false;if(this._section()!==initialSection)return; LANG=this.__lang;
     const src = (prefs && prefs.energy_sources) || [];
     const pick = (v) => (Array.isArray(v) ? v.map(x => x && (x.stat_energy_from || x.stat_energy_to || x.entity_energy_price)) : [])
       .filter(Boolean);
@@ -3860,13 +4068,13 @@ class PowerLoopCardEditor extends HTMLElement {
       .map((s, i) => ({ name: 'String ' + (i + 1), entity: s.stat_rate }));
 
     const wanted = [
-      ['price', importPrice || importNum, L('Strompreis', 'Electricity price')],
-      ['feed_in_price', exportPrice || exportNum, L('Einspeisevergütung', 'Feed-in tariff')],
+      ['price', importPrice ?? importNum, L('Strompreis', 'Electricity price')],
+      ['feed_in_price', exportPrice ?? exportNum, L('Einspeisevergütung', 'Feed-in tariff')],
       ['grid', gridRate, L('Netzleistung', 'Grid power')],
       ['battery', battRate, L('Batterieleistung', 'Battery power')],
       ['soc', battSoc, L('Batterie-Ladestand', 'Battery level')],
       ['battery_capacity', battCap, L('Batteriekapazität', 'Battery capacity')],
-      ['pv_strings', pvStrings.length ? pvStrings : null, L('PV-Strings', 'PV strings')],
+      ['pv_strings', pvStrings.length ? (initialSection==='money'?pvStrings.map(s=>s.entity):pvStrings) : null, L('PV-Strings', 'PV strings')],
       PROFILE === 'extra' ? ['pv_total_entities', solar.length ? solar.slice() : null, L('PV-Gesamterzeugung', 'PV total')] : null,
       ['year.pv', solar.length ? solar.slice() : null, L('Jahr · PV', 'Year · PV')],
       ['year.buy', gf.stat_energy_from, L('Jahr · Netzbezug', 'Year · grid import')],
@@ -3895,7 +4103,7 @@ class PowerLoopCardEditor extends HTMLElement {
       return keys[0] === '*' || keys.indexOf(key) >= 0;
     };
     const marker = (c._energy_import && typeof c._energy_import === 'object') ? c._energy_import : {};
-    const nextMark = {};
+    const nextMark = {...marker};
     const getDeep = (o, path) => path.split('.').reduce((a, k) => (a && typeof a === 'object' && a[k] !== undefined) ? a[k] : undefined, o);
     const putDeep = (o, path, v) => { const p = path.split('.'); let t = o; for (let i = 0; i < p.length - 1; i++) { if (!t[p[i]] || typeof t[p[i]] !== 'object') t[p[i]] = {}; t = t[p[i]]; } t[p[p.length - 1]] = v; };
     const dropDeep = (o, path) => { const p = path.split('.'); let t = o; for (let i = 0; i < p.length - 1; i++) { t = t[p[i]]; if (!t) return; } delete t[p[p.length - 1]]; };
@@ -3903,13 +4111,12 @@ class PowerLoopCardEditor extends HTMLElement {
 
     wanted.forEach(([path, val, label]) => {
       if (!allow(path)) { skipped++; return; }
+      if ((path==='grid'&&(c.grid_import||c.grid_export))||(path==='battery'&&(c.battery_in||c.battery_out))||(path==='battery_capacity'&&c.battery_capacity_entity)){kept++;return;}
       const cur = getDeep(c, path);
       const prev = marker[path];
       if (!isEmpty(val)) {
-        if (isEmpty(cur) || (prev !== undefined && same(cur, prev))) { putDeep(c, path, val); done.push({ label, val }); nextMark[path] = val; }
+        if (isEmpty(cur) || (Array.isArray(cur) && !cur.length)) { putDeep(c, path, val); done.push({ label, val }); nextMark[path] = val; }
         else kept++;
-      } else if (prev !== undefined && same(cur, prev)) {
-        dropDeep(c, path); removed.push(label);
       }
     });
 
@@ -3930,7 +4137,7 @@ class PowerLoopCardEditor extends HTMLElement {
         if (!pick) {
           const e = reg[stat], dev = e && e.device_id; if (!dev) return;
           const cands = (pwByDev[dev] || []).filter(id => id !== stat); if (!cands.length) return;
-          pick = cands.find(id => /power$|_power_|leistung/i.test(id)) || cands[0];
+          const preferred=cands.filter(id=>/power$|_power_|leistung/i.test(id));pick=preferred.length===1?preferred[0]:cands.length===1?cands[0]:null;if(!pick)return;
         }
         if (pick === stat || seen[pick]) return;
         seen[pick] = 1;
@@ -3939,27 +4146,9 @@ class PowerLoopCardEditor extends HTMLElement {
         offered.push({ name: nm || stat, entity: pick });
       });
       if (offered.length) {
-        const prevIds = Array.isArray(marker.devices) ? marker.devices : [];
-        const offeredIds = offered.map(d => d.entity);
-        const list = (Array.isArray(c.devices) ? c.devices.slice() : []).filter(d => {
-          const id = typeof d === 'string' ? d : d.entity;
-          if (prevIds.indexOf(id) < 0) return true;
-          if (offeredIds.indexOf(id) >= 0) return true;
-          removed.push(L('Gerät ', 'device ') + id);
-          return false;
-        });
-        offered.forEach(d => { if (!list.some(x => (typeof x === 'string' ? x : x.entity) === d.entity)) { list.push(d); done.push({ label: L('Gerät', 'Device'), val: d.name + ' → ' + d.entity }); } });
-        c.devices = list;
-        nextMark.devices = offeredIds;
-      } else if (Array.isArray(marker.devices) && marker.devices.length) {
-        const prevIds = marker.devices;
-        c.devices = (Array.isArray(c.devices) ? c.devices : []).filter(d => {
-          const id = typeof d === 'string' ? d : d.entity;
-          if (prevIds.indexOf(id) < 0) return true;
-          removed.push(L('Gerät ', 'device ') + id);
-          return false;
-        });
-        if (!c.devices.length) delete c.devices;
+        const offeredIds=offered.map(d=>d.entity);const list=Array.isArray(c.devices)?c.devices.slice():[];
+        offered.forEach(d=>{if(!list.some(x=>(typeof x==='string'?x:x?.entity)===d.entity)){list.push(d);done.push({label:L('Gerät','Device'),val:d.name+' → '+d.entity});}});
+        c.devices=list;nextMark.devices=[...new Set([...(Array.isArray(marker.devices)?marker.devices:[]),...offeredIds])];
       }
     }
 
@@ -4011,105 +4200,24 @@ class PowerLoopCardEditor extends HTMLElement {
     this._build();
   }
 
-  _autoMini() {
-    if (this._autoTried || !this._hass) return;
-    const c = this._config || {};
-    if (c._auto !== true || !isBareConfig(c)) return;
-    this._autoTried = true;
-    this._hass.callWS({ type: 'energy/get_prefs' }).then(prefs => {
-      const mini = miniFromPrefs(prefs);
-      if (!mini) return;
-      this._config = Object.assign({}, this._config, mini);
-      this._emit();
-      this._build();
-    }).catch(() => {});
+  _section(){return PROFILE==='core'?'ring':(this._config.section||TYPE_SECTION[this._config.type]||DEFAULTS.section);}
+  _editorGroups(){const sec=this._section();let groups=groupsFor(sec).filter(g=>g.id!=='general');if(sec==='money')groups=groups.map(g=>g.id==='strings'?{...g,fields:g.fields.filter(f=>f.k==='entity')}:g);if(sec==='tech'){const g=groups.find(g=>g.id==='tech');if(g){groups=groups.filter(x=>x!==g);const split=(id,keys)=>({...g,id,fields:g.fields.filter(f=>keys.includes(f.k))});groups.push(split('plant',['commissioned','cost','pv_capacity_entity','battery_capacity_entity','inverter_power_entity','strings']),split('meters',['pv_total_entities']),split('hardware',['inverter_model_entity','inverter_serial_entity','battery_type_entity','feed_limit_entity','pms_version_entity','pms_build_entity','pcs_version_entity','bms_version_entity']));}}
+    const general=groupsFor(sec).find(g=>g.id==='general');const order=EDITOR_ORDER[sec]||[];groups.sort((a,b)=>(order.indexOf(a.id)<0?99:order.indexOf(a.id))-(order.indexOf(b.id)<0?99:order.indexOf(b.id)));if(general)groups.push({...general,id:'appearance',fields:general.fields.filter(f=>f.k!=='title'&&f.k!=='section')},{...general,id:'advanced',fields:general.fields.filter(f=>f.k==='section')});return groups;
+  }
+  _groupCount(g){if(g.list)return this._arr(g,g.list).filter(x=>typeof x==='string'?x:!!x?.entity).length;const o=this._src(g.obj);return g.fields.filter(f=>f.list?this._arr(g,f.k).some(x=>!isEmpty(x)):!isEmpty(o[f.k])).length;}
+  _updateCounts(){if(!this._panels)return;for(const [g,span] of this._panels){const n=this._groupCount(g);span.textContent=n?this._l(n+' gesetzt',n+' set'):this._l('Optional','Optional');span.classList.toggle('set',!!n);if(!n&&g.primary)span.textContent=this._l('Einrichten','Set up');}}
+  _panel(id,open,meta){meta=meta||EDITOR_PANELS[id]||['mdi:tune',id,id,'',''];const d=document.createElement('details');d.className='grp';d.dataset.group=id;d.open=this._open[id]??open;d.addEventListener('toggle',()=>{if(d.isConnected)this._open[id]=d.open;});const sum=document.createElement('summary');const icon=document.createElement('ha-icon');icon.setAttribute('icon',meta[0]);icon.setAttribute('aria-hidden','true');const title=document.createElement('span');title.textContent=this._l(meta[1],meta[2]);const count=document.createElement('span');count.className='count';sum.append(icon,title,count);d.append(sum);const body=document.createElement('div');body.className='body';if(meta[3]){const hint=document.createElement('p');hint.className='ghint';hint.textContent=this._l(meta[3],meta[4]);body.append(hint);}d.append(body);return {d,body,count};}
+  _build(){
+    this._built=true;this._native=!!customElements.get('ha-form');this.__lang=resolveLang(this._config,this._hass);LANG=this.__lang;const sec=this._section(),meta=EDITOR_META[sec]||EDITOR_META.details;
+    this.shadowRoot.innerHTML='<style>'+EDITOR_CSS+'</style><div class="wrap"><div class="hero"><div class="eyebrow">POWERLOOP EXTRA</div><div class="headline"><h2>'+esc(this._l(meta[0],meta[1]))+'</h2></div><p class="hint">'+esc(this._l(meta[2],meta[3]))+'</p></div><div class="identity"></div></div>';
+    const wrap=this.shadowRoot.querySelector('.wrap'),identity=this.shadowRoot.querySelector('.identity');const title={k:'title',label:'Titel',sel:{text:{}}};this._fields({id:'identity',fields:[title]},identity);this._panels=[];
+    // Quick setup is opt-in. No write on opening or merely switching editor UI.
+    const q=this._panel('quick',false);q.count.textContent=this._l('Optional','Optional');const btn=document.createElement('button');btn.type='button';btn.className='impbtn';btn.id='pl-imp';btn.textContent=this._l('Aus Energie-Dashboard übernehmen','Import from Energy dashboard');btn.disabled=!this._hass||!!this._importing;btn.addEventListener('click',()=>this._importEnergy());const msg=document.createElement('div');msg.className='impmsg'+(this._impOk?' ok':'');msg.id='pl-impmsg';msg.setAttribute('role','status');if(this._imp)msg.innerHTML=this._imp;q.body.append(btn,msg);wrap.append(q.d);
+    const primary={details:'live',money:'price',year:'year',tech:'plant',cons:'devices',ring:'live'}[sec];
+    for(const g of this._editorGroups()){if(!g.fields?.length)continue;g.primary=g.id===primary;const metaOverride=sec==='money'&&g.id==='battery'?['mdi:battery-outline','Batterie-Tageszähler','Battery daily meter','Optionale ältere Zähler für Laden und Entladen heute. Neue Tagesfelder haben Vorrang.','Optional legacy charge/discharge daily meters. New daily fields take precedence.']:null;const p=this._panel(g.id,g.primary,metaOverride);this._panels.push([g,p.count]);this._fields(g,p.body);if(g.id==='advanced'){const reset=document.createElement('button');reset.type='button';reset.className='reset strong';reset.textContent=this._l('Quellen dieser Karte leeren','Clear this card’s sources');reset.addEventListener('click',()=>{if(reset.dataset.armed!=='yes'){reset.dataset.armed='yes';reset.textContent=this._l('Leeren bestätigen','Confirm clear');return;}const c=clone(this._config);for(const section of this._editorGroups().filter(x=>!['appearance','advanced'].includes(x.id))){const target=section.obj?{...this._src(section.obj)}:c;if(section.list)delete target[section.list];else section.fields.forEach(f=>delete target[f.k]);if(section.obj){if(Object.keys(target).length)c[section.obj]=target;else delete c[section.obj];}}this._config=c;this._imp='';this._emit();this._build();});p.body.append(reset);}wrap.append(p.d);}
+    this._updateCounts();
   }
 
-  _reset() {
-    const c = this._config || {};
-    const out = {};
-    ['type', 'section', 'title', 'subtitle', 'locale', 'language', 'show_periods', 'show_energy_values', 'bg_spiral', 'max_power'].forEach(k => { if (c[k] !== undefined) out[k] = c[k]; });
-    this._config = out;
-    this._impRan = false;
-    this._imp = '';
-    this._emit();
-    this._build();
-  }
-
-  _section() {
-    return PROFILE === 'core' ? 'ring' : (this._config.section || DEFAULTS.section);
-  }
-
-  _build() {
-    installTr(this);
-    this._built = true;
-    this._autoMini();
-    const st = statusItems(this._config, this._section());
-    const chips = st.map(it => '<span class="chip' + (it.ok ? ' ok' : (this._impRan ? ' miss' : '')) + '">' + (it.ok ? '\u2713 ' : '\u2013 ') + esc(it.label) + (it.val ? ' <i>' + esc(it.val) + '</i>' : '') + '</span>').join('');
-    const nOk = st.filter(x => x.ok).length;
-    let intro;
-    if (!nOk) intro = L('Die Karte ist noch leer. <b>Aus Energie-Dashboard übernehmen</b> holt alles – oder wähle die Entitäten unten selbst.', 'The card is still empty. <b>Import from Energy dashboard</b> pulls everything – or pick the entities below yourself.');
-    else if (nOk >= st.length) intro = L('Alles Wesentliche ist gesetzt. Du kannst jede Entität jederzeit ändern.', 'Everything essential is set. You can change any entity at any time.');
-    else intro = L('Ein Teil ist schon gesetzt – <b>Aus Energie-Dashboard übernehmen</b> ergänzt den Rest, oder du wählst die Entitäten unten.', 'Part of it is set – <b>Import from Energy dashboard</b> fills the rest, or pick the entities below.');
-    this.shadowRoot.innerHTML = '<style>' + EDITOR_CSS + '</style><div class="wrap">'
-      + '<div class="hint">' + intro + '</div>'
-      + '<div class="st">' + chips + '</div>'
-      + '<div class="imp"><div class="improw"><button id="pl-imp" class="impbtn" type="button"><ha-icon icon="mdi:lightning-bolt"></ha-icon><span>' + L('Aus Energie-Dashboard übernehmen', 'Import from Energy dashboard') + '</span></button><button id="pl-rst" class="rstbtn" type="button">' + L('RESET', 'Reset') + '</button></div>'
-      + '<div class="impmsg' + (this._impOk ? ' ok' : '') + '" id="pl-impmsg">' + (this._imp || L('Holt PV, Netz, Batterie, Speicherstand und Preise automatisch. Vorhandene Werte bleiben unverändert.', 'Fetches PV, grid, battery, state of charge and prices automatically. Existing values stay unchanged.')) + '</div></div>'
-      + '</div>';
-    const wrap = this.shadowRoot.querySelector('.wrap');
-    const imp = this.shadowRoot.getElementById('pl-imp');
-    if (imp) imp.addEventListener('click', () => this._importEnergy());
-    const rst = this.shadowRoot.getElementById('pl-rst');
-    if (rst) rst.addEventListener('click', () => this._reset());
-
-    const hasYear = !!(this._config.year && (this._config.year.pv || this._config.year.buy));
-    const needOpen = {};
-    const okOf = {};
-    st.forEach(x => { okOf[x.label] = x.ok; });
-    if (okOf['PV'] === false || okOf[L('Verbrauch', 'Consumption')] === false) needOpen.live = true;
-    if (okOf[L('Preise', 'Prices')] === false) needOpen.price = true;
-    groupsFor(this._section())
-      .filter(g => (g.id !== 'day' || this._config.day || !hasYear) && (g.id !== 'month' || this._config.month || !hasYear))
-      .forEach(g => {
-      const d = document.createElement('details');
-      d.className = 'grp';
-      if (this._open[g.id] === undefined) this._open[g.id] = !!needOpen[g.id];
-      d.open = !!this._open[g.id];
-      d.addEventListener('toggle', () => { this._open[g.id] = d.open; });
-      const s = document.createElement('summary');
-      s.textContent = T(g.title);
-      d.appendChild(s);
-      if (GROUP_HINTS[g.id]) {
-        const gh = document.createElement('div');
-        gh.className = 'ghint';
-        gh.innerHTML = T(GROUP_HINTS[g.id]);
-        d.appendChild(gh);
-      }
-
-      if (g.list) {
-        d.appendChild(this._list(g, g.list, g.fields, g.itemLabel));
-      } else {
-        const plain = g.fields.filter(f => !f.list);
-        const lists = g.fields.filter(f => f.list);
-        if (plain.length) {
-          d.appendChild(this._form(
-            plain.map(f => ({ name: f.k, label: f.label, selector: f.sel })),
-            this._valueOf(g),
-            v => this._apply(g, v)
-          ));
-        }
-        lists.forEach(f => {
-          const h = document.createElement('div');
-          h.style.cssText = 'font-size:12px;font-weight:600;margin:10px 2px 2px';
-          h.textContent = f.label;
-          d.appendChild(h);
-          d.appendChild(this._list(g, f.k, [{ k: 'entity', label: 'Entität', sel: f.sel }], f.addLabel));
-        });
-      }
-      wrap.appendChild(d);
-    });
-  }
 }
 
 if (!customElements.get('powerloop-extra-card-editor')) customElements.define('powerloop-extra-card-editor', PowerLoopCardEditor);
@@ -4117,7 +4225,7 @@ if (!customElements.get('powerloop-extra-card-editor')) customElements.define('p
 const defineCard = (tag, sec) => {
 if (customElements.get(tag)) return;
 customElements.define(tag, class extends PowerLoopCard {
-constructor() { super(); this._sec = sec; }
+constructor() { super(); this._sec = sec; this._defaultSection=sec; }
 static getStubConfig(hass) {
 const c = PowerLoopCard.getStubConfig(hass);
 c.type = 'custom:' + tag;
