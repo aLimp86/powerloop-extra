@@ -1,5 +1,78 @@
 # Changelog
 
+## 3.2.0 – 2027-01-02
+
+### Added
+
+- **PowerLoop Charge:** a new read-only EV and wallbox card, with optional charging/session, vehicle, power-source and electrical measurements; four embedded anonymous EV silhouettes; no external artwork or demo data.
+- Card-specific visual editors with grouped sources, native HA selectors, supported energy statistics and one-click import of relevant empty fields.
+
+### Improved
+
+- Details charts share stable positions, unobtrusive axes and smooth reduced-motion-aware transitions. Nominal power ratings no longer appear as artificial limits on the live views.
+- Cost and plant energy values align with their corresponding monetary values. Money and year views keep chart and selector positions stable even with missing comparison data.
+- Battery mode pills support mutually exclusive touch selection and show pending feedback until Home Assistant confirms the actual mode. Existing optional controls and safety confirmation are retained.
+- Consumer graphs replay on selection (including cached data), support configured icons, and accept legacy string entity IDs without duplicate counting.
+- Audited every entity field in all six cards; preserved existing configuration while supporting relevant optional inputs, summed energy overrides, accurate units and recorded statistics.
+- Energy dashboard import respects existing signed/split power sources and does not overwrite configured selections.
+
+### Compatibility & testing
+
+- Existing five Extra card tags and their YAML remain compatible. The new EV card is `custom:powerloop-charge-card`; no separate resource is needed.
+- Bundled release tested with the full model and browser regression suite using simulated Home Assistant data.
+
+## 3.2.0-beta.12 – 2027-01-02
+
+- Audit configuration sources across all five Extra cards: remove unused Details options, expose battery winter reserve controls, honor Consumer icons and legacy string IDs, and show recorded statistics selectors.
+- Support single, multiple or fixed daily/monthly energy readings and technology total generation sources, preserve original config, and use only valid recorded IDs for historical comparisons.
+- Energy dashboard import now preserves explicitly configured split power sensors and imports only relevant fields.
+
+## 3.2.0-beta.11 – 2027-01-02
+
+- Reserve the Year comparison summary, legend and year-selector slots when comparison data is missing or loading, avoiding layout jumps while switching metrics.
+
+- Redesign all five companion card editors with card-specific source groups, visual setup hints, compact collapsible sections, native selectors, accessible device and sensor list reordering, and responsive layouts.
+- Add editing for fixed tariffs and custom currency sensors, plus optional installation statistics. Preserve unrecognised YAML keys and existing values on import; no automatic configuration write from opening an editor.
+
+## 3.2.0-beta.10 – 2027-01-02
+
+- Reveal the consumer chart smoothly along the time axis on every consumer or period selection, including cached data. Keep ongoing updates and reduced-motion rendering animation-free.
+- Match battery mode pill text to the other segment controls whenever space permits, with tighter sizing in narrow groups.
+
+## 3.2.0-beta.9 – 2027-01-02
+
+- Battery mode pills support touch-drag and a spring thumb with responsive width and semantic colors. Requested modes pulse pending actual Home Assistant confirmation; the previous selection remains authoritative until the entity reports the new state. Failed or timed-out requests leave the actual mode selected.
+- Align money comparison labels to the same baseline as their currency amounts.
+
+## 3.2.0-beta.8 – 2027-01-02
+
+- Present battery charging and backup modes as compact, mutually exclusive segmented controls, with responsive columns, accessible selection state and the existing backup confirmation.
+- Stabilize the Money card height and chart/period-selector positions while switching time ranges and loading comparisons.
+
+## 3.2.0-beta.7 – 2027-01-01
+
+- Label the household consumption overview status LIVE instead of NOW.
+
+## 3.2.0-beta.6 – 2027-01-01
+
+- Do not display arbitrary chart scales or PV nameplate/storage capacity as live power limits. Keep actual ratings in the plant card, battery time estimates and measured power uncapped.
+
+## 3.2.0-beta.5 – 2027-01-01
+
+- Show current household consumption as the overview hero, match the chart geometry across all four Details tabs, and redraw the selected chart with a short, reduced-motion-aware transition.
+
+## 3.2.0-beta.4 – 2027-01-01
+
+- Frame Details charts subtly, using live-value rows as the series key rather than duplicating their legend. Preserve tooltips, data and responsive layout.
+
+## 3.2.0-beta.3 – 2027-01-01
+
+- Integrate the four Details history charts directly into each tab, with quieter axes, monotone curves, subtle fills and a theme-aware legend. Keep exact tooltips, keyboard and touch inspection, missing-data gaps and accessibility tables.
+
+## 3.2.0-beta.2 – 2027-01-01
+
+- Display monetary values and the corresponding power/energy on the same row in Money and Tech, and pair daily grid import/export energy with cost/revenue in Details, with responsive labels. Keep charging session energy and cost adjacent at narrow widths.
+
 ## 3.2.0-beta.1 – 2027-01-01
 
 - Add the new read-only PowerLoop Charge card, with optional wallbox and car sensor configuration, four embedded anonymous EV silhouettes, charging session and source metrics, and a visual editor.
